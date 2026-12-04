@@ -4,8 +4,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 S="$ROOT/scripts"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
-mkdir -p "$TMP/proj/.pitcrew" "$TMP/plain"
-printf '{"commands":{"validate":"exit 1"},"planFile":"PLAN.md","language":"pt-BR"}' > "$TMP/proj/.pitcrew/config.json"
+mkdir -p "$TMP/proj/.beltcrew" "$TMP/plain"
+printf '{"commands":{"validate":"exit 1"},"planFile":"PLAN.md","language":"pt-BR"}' > "$TMP/proj/.beltcrew/config.json"
 echo "# plan" > "$TMP/proj/PLAN.md"
 
 fail=0
@@ -32,6 +32,6 @@ check "session context"        "$P" session-start.sh '{}' 'additionalContext' 0
 check "plain project: no-op"   "$TMP/plain" guard-bash.sh '{"tool_input":{"command":"sed -i x f"}}' '' 0
 check "plain project: secrets" "$TMP/plain" protect-secrets.sh '{"tool_name":"Read","tool_input":{"file_path":"/a/.env"}}' '' 0
 
-printf '{"commands":{"validate":"true"}}' > "$P/.pitcrew/config.json"
+printf '{"commands":{"validate":"true"}}' > "$P/.beltcrew/config.json"
 check "push passes when valid" "$P" guard-bash.sh '{"tool_input":{"command":"git push"}}' '' 0
 exit $fail

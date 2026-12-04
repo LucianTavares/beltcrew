@@ -1,10 +1,12 @@
-# Pitcrew
+# Beltcrew
 
 **English** · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-> An open-source, stack-agnostic AI engineering harness. Start any project with an AI crew that is ready to work the way a good team works.
+> A crew on the production belt: specialists working in one continuous line, from request to production, with a check at every stage.
 
-Pitcrew turns your AI coding assistant into a crew: **Product Owner, Architect, Tech Lead, full-cycle Developer and QA**. You approve the scope of a block of work **once**; the crew plans, splits it into tasks, implements, reviews and verifies, and only stops for what really needs you. Nothing is reported as done without evidence.
+An open-source, stack-agnostic AI engineering harness. Start any project with an AI crew that is ready to work the way a good team works.
+
+Beltcrew turns your AI coding assistant into a crew: **Product Owner, Architect, Tech Lead, full-cycle Developer and QA**. You approve the scope of a block of work **once**; the crew plans, splits it into tasks, implements, reviews and verifies, and only stops for what really needs you. Nothing is reported as done without evidence.
 
 It started as a working method refined over months of building mobile apps with Claude Code. Every rule carries the reason it exists, often an incident it prevents.
 
@@ -22,27 +24,27 @@ It started as a working method refined over months of building mobile apps with 
 
 ```bash
 # 1. Add the marketplace and install the plugin
-claude plugin marketplace add LucianTavares/pitcrew
-claude plugin install pitcrew@pitcrew
+claude plugin marketplace add LucianTavares/beltcrew
+claude plugin install beltcrew@beltcrew
 
 # 2. In your project, start Claude Code and run
-/pitcrew:init
+/beltcrew:init
 
 # 3. Ask for something
-/pitcrew:start add a login screen with email and password
+/beltcrew:start add a login screen with email and password
 ```
 
-`/pitcrew:init` detects your stack, shows a preview, and writes nothing until you approve. It never commits.
+`/beltcrew:init` detects your stack, shows a preview, and writes nothing until you approve. It never commits.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `/pitcrew:init` | Sets up Pitcrew in the project: profiles, `AGENTS.md`, `CLAUDE.md`, permissions, area rules, plan and adapters |
-| `/pitcrew:start <request>` | Proposes the mode, builds the block proposal with the crew, and drives the approved block task by task |
-| `/pitcrew:close-block` | Runs the full validation, collects QA's report, updates the plan and suggests the next block |
-| `/pitcrew:release` | Version bump, release checklist and "what changes for users" notes |
-| `/pitcrew:update` | Updates the project's Pitcrew files to the installed version, with a diff for approval |
+| `/beltcrew:init` | Sets up Beltcrew in the project: profiles, `AGENTS.md`, `CLAUDE.md`, permissions, area rules, plan and adapters |
+| `/beltcrew:start <request>` | Proposes the mode, builds the block proposal with the crew, and drives the approved block task by task |
+| `/beltcrew:close-block` | Runs the full validation, collects QA's report, updates the plan and suggests the next block |
+| `/beltcrew:release` | Version bump, release checklist and "what changes for users" notes |
+| `/beltcrew:update` | Updates the project's Beltcrew files to the installed version, with a diff for approval |
 
 ## How a block flows
 

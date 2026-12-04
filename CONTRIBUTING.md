@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Pitcrew is small on purpose: every rule must earn its place.
+Thanks for helping. Beltcrew is small on purpose: every rule must earn its place.
 
 ## Principles
 1. **Every rule has a "Why".** Prefer a real incident or a measured problem. A rule without a reason will not be merged.

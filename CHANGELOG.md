@@ -1,6 +1,11 @@
 # Changelog
 
-Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [SemVer](https://semver.org/). `/pitcrew:update` reads this file to explain what changes in a project.
+Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [SemVer](https://semver.org/). `/beltcrew:update` reads this file to explain what changes in a project.
+
+## [0.2.0] - 2026-12-04
+
+### Changed
+- Renamed the project from Pitcrew to **Beltcrew**, to avoid a clash with an existing project of the same name. Commands are now `/beltcrew:init`, `/beltcrew:start` and so on; the project folder is `.beltcrew/` and the config key is `beltcrewVersion`. Projects set up with 0.1 should rename `.pitcrew/` to `.beltcrew/` and re-run `/beltcrew:update`.
 
 ## [0.1.0] - 2026-12-04
 

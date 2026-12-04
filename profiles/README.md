@@ -1,8 +1,8 @@
 # Profiles
 
-A profile tells Pitcrew how a stack fills in the core's command roles ("test", "validate", "run in a real environment") and what extra rules and scenarios it needs. The core never names a tool; profiles do.
+A profile tells Beltcrew how a stack fills in the core's command roles ("test", "validate", "run in a real environment") and what extra rules and scenarios it needs. The core never names a tool; profiles do.
 
-`/pitcrew:init` detects the stack, proposes one or more profiles, and merges them: a profile's `extends` are applied first, then the profile itself overrides them. A monorepo can use several profiles, each scoped to its folder through `area_rules` paths.
+`/beltcrew:init` detects the stack, proposes one or more profiles, and merges them: a profile's `extends` are applied first, then the profile itself overrides them. A monorepo can use several profiles, each scoped to its folder through `area_rules` paths.
 
 ## Fields
 
@@ -10,7 +10,7 @@ A profile tells Pitcrew how a stack fills in the core's command roles ("test", "
 | --- | --- |
 | `id`, `name` | Identifier and display name |
 | `extends` | Profiles merged before this one |
-| `detect` | Hints `/pitcrew:init` looks for (files, or `file:text` meaning the file contains the text) |
+| `detect` | Hints `/beltcrew:init` looks for (files, or `file:text` meaning the file contains the text) |
 | `commands` | `test`, `typecheck`, `lint`, `validate` run without approval; `build_real`, `audit` always need approval. `validate` must be what the pre-push hook runs |
 | `real_env` | Where real-environment proof happens |
 | `platforms` | Platforms and versions to cover in scenarios |

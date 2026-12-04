@@ -1,5 +1,5 @@
 #!/bin/sh
-# Repository checks for Pitcrew. Usage: sh scripts/check.sh
+# Repository checks for Beltcrew. Usage: sh scripts/check.sh
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT" || exit 1
 fail=0

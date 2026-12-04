@@ -1,12 +1,12 @@
 ---
 name: close-block
-description: Close the current Pitcrew block. Runs the full suite, type check and lint, collects QA's scenario report, updates the plan, and presents the closing summary with the suggested next block. Use when all tasks of a block are done, or when the user asks to close the block.
+description: Close the current Beltcrew block. Runs the full suite, type check and lint, collects QA's scenario report, updates the plan, and presents the closing summary with the suggested next block. Use when all tasks of a block are done, or when the user asks to close the block.
 argument-hint: "[block id]"
 ---
 
 Close block $ARGUMENTS (if empty, the block marked in progress in the plan).
 
-1. Read `.pitcrew/config.json`, the plan, and `.pitcrew/work/<block-id>/` (block, tasks, qa-report).
+1. Read `.beltcrew/config.json`, the plan, and `.beltcrew/work/<block-id>/` (block, tasks, qa-report).
 2. Check every task is **done**. If not, list what is open and ask the user whether to finish it or close with it pending.
 3. Run the consolidated validation from the config: `test`, `typecheck`, `lint` (they need no approval). Keep the real output.
 4. Ask `qa` for the final scenario report of the block: every scenario covered, by which means, or pending with the reason.

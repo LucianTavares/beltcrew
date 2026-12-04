@@ -1,12 +1,12 @@
-# Pitcrew
+# Beltcrew
 
 [English](README.md) · [Português](README.pt-BR.md) · **Español**
 
-> Pitcrew significa "equipo de boxes": el equipo de especialistas que deja el auto listo, rápido y con verificación.
+> Beltcrew significa "equipo de la cinta": un equipo de especialistas en una línea continua, del pedido a producción, con verificación en cada etapa.
 
 Un harness de ingeniería con IA, de código abierto y agnóstico de stack. Empieza cualquier proyecto con un equipo de IA listo para trabajar como trabaja un buen equipo.
 
-Pitcrew convierte tu asistente de código en un equipo: **Product Owner, Arquitecto, Tech Lead, Desarrollador full-cycle y QA**. Apruebas el alcance de un bloque de trabajo **una sola vez**; el equipo planifica, lo divide en tareas, implementa, revisa y verifica, y solo se detiene en lo que realmente te necesita. Nada se declara terminado sin evidencia.
+Beltcrew convierte tu asistente de código en un equipo: **Product Owner, Arquitecto, Tech Lead, Desarrollador full-cycle y QA**. Apruebas el alcance de un bloque de trabajo **una sola vez**; el equipo planifica, lo divide en tareas, implementa, revisa y verifica, y solo se detiene en lo que realmente te necesita. Nada se declara terminado sin evidencia.
 
 Nació de un método de trabajo refinado durante meses desarrollando apps móviles con Claude Code. Cada regla trae el motivo por el que existe, muchas veces un incidente que evita.
 
@@ -24,27 +24,27 @@ Nació de un método de trabajo refinado durante meses desarrollando apps móvil
 
 ```bash
 # 1. Agrega el marketplace e instala el plugin
-claude plugin marketplace add LucianTavares/pitcrew
-claude plugin install pitcrew@pitcrew
+claude plugin marketplace add LucianTavares/beltcrew
+claude plugin install beltcrew@beltcrew
 
 # 2. En tu proyecto, abre Claude Code y ejecuta
-/pitcrew:init
+/beltcrew:init
 
 # 3. Pide algo
-/pitcrew:start agregar una pantalla de login con correo y contraseña
+/beltcrew:start agregar una pantalla de login con correo y contraseña
 ```
 
-`/pitcrew:init` detecta tu stack, muestra una vista previa y no escribe nada hasta que apruebes. Nunca hace commit.
+`/beltcrew:init` detecta tu stack, muestra una vista previa y no escribe nada hasta que apruebes. Nunca hace commit.
 
 ## Comandos
 
 | Comando | Qué hace |
 | --- | --- |
-| `/pitcrew:init` | Configura Pitcrew en el proyecto: perfiles, `AGENTS.md`, `CLAUDE.md`, permisos, reglas por área, plan y adaptadores |
-| `/pitcrew:start <pedido>` | Propone el modo, arma la propuesta de bloque con el equipo y conduce el bloque aprobado tarea por tarea |
-| `/pitcrew:close-block` | Ejecuta la validación completa, reúne el informe de QA, actualiza el plan y sugiere el siguiente bloque |
-| `/pitcrew:release` | Versión, checklist de producción y notas de "qué cambia para quien lo usa" |
-| `/pitcrew:update` | Actualiza los archivos de Pitcrew del proyecto a la versión instalada, con un diff para aprobar |
+| `/beltcrew:init` | Configura Beltcrew en el proyecto: perfiles, `AGENTS.md`, `CLAUDE.md`, permisos, reglas por área, plan y adaptadores |
+| `/beltcrew:start <pedido>` | Propone el modo, arma la propuesta de bloque con el equipo y conduce el bloque aprobado tarea por tarea |
+| `/beltcrew:close-block` | Ejecuta la validación completa, reúne el informe de QA, actualiza el plan y sugiere el siguiente bloque |
+| `/beltcrew:release` | Versión, checklist de producción y notas de "qué cambia para quien lo usa" |
+| `/beltcrew:update` | Actualiza los archivos de Beltcrew del proyecto a la versión instalada, con un diff para aprobar |
 
 Más detalles en [docs/es/equipo.md](docs/es/equipo.md) y [docs/es/primeros-pasos.md](docs/es/primeros-pasos.md).
 
