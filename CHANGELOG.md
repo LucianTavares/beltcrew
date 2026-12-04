@@ -2,6 +2,12 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [SemVer](https://semver.org/). `/beltcrew:update` reads this file to explain what changes in a project.
 
+## [Unreleased]
+
+### Added
+- Security policy, code of conduct, issue templates (bug, new profile, rule proposal) and pull request template.
+- Plugin icon: the five crew members on the production belt.
+
 ## [0.2.0] - 2026-12-04
 
 ### Changed

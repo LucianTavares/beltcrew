@@ -1,0 +1,33 @@
+name: Rule proposal
+description: Propose a new rule or a change to a core rule.
+labels: ["rule"]
+body:
+  - type: markdown
+    attributes:
+      value: Every Beltcrew rule carries its reason. Rules without a real problem behind them are not merged.
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule
+      description: As it would read in AGENTS.md.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The problem it prevents. A real incident or a measured slowdown is best.
+    validations:
+      required: true
+  - type: textarea
+    id: enforce
+    attributes:
+      label: Can it be enforced?
+      description: Could a hook or a permission check it, instead of relying on the assistant to remember?
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options: [Core (any stack), A specific profile, An agent or skill]
+    validations:
+      required: true

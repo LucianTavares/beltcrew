@@ -1,0 +1,35 @@
+name: New stack profile
+description: Propose a profile for a stack Beltcrew does not cover yet.
+labels: ["profile"]
+body:
+  - type: markdown
+    attributes:
+      value: See profiles/README.md for the fields. A profile is accepted with one real project where it was tried.
+  - type: input
+    id: stack
+    attributes:
+      label: Stack
+      placeholder: Rails 8, Kotlin Multiplatform, Laravel...
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands
+      description: test, typecheck, lint, validate (what the pre-push hook or CI runs), build_real, audit.
+    validations:
+      required: true
+  - type: textarea
+    id: real-env
+    attributes:
+      label: Real environment and release
+      description: Where real-environment proof happens, the release artifact, the version file, unique build codes.
+  - type: textarea
+    id: rules
+    attributes:
+      label: Stack-specific rules and scenarios
+      description: Only what the core does not already cover. Give the reason for each rule.
+  - type: input
+    id: tried-on
+    attributes:
+      label: Project where you tried it

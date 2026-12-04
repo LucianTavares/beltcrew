@@ -48,6 +48,10 @@ claude plugin install beltcrew@beltcrew
 
 Más detalles en [docs/es/equipo.md](docs/es/equipo.md) y [docs/es/primeros-pasos.md](docs/es/primeros-pasos.md).
 
+## Contribuciones y seguridad
+
+Las contribuciones son bienvenidas: consulta [CONTRIBUTING.md](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Los issues y PRs pueden escribirse en español. Las vulnerabilidades se reportan en privado, como explica [SECURITY.md](SECURITY.md).
+
 ## Licencia
 
 [MIT](LICENSE)
