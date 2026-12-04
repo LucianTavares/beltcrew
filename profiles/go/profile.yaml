@@ -1,0 +1,21 @@
+id: go
+name: Go
+extends: []
+detect: ["go.mod"]
+commands:
+  test: go test ./...
+  typecheck: go vet ./...
+  lint: golangci-lint run
+  validate: go vet ./... && go test ./...
+  audit: govulncheck ./...
+real_env: staging environment
+platforms: the Go version in go.mod; the target OS/architectures
+release:
+  artifact: binary or container image
+  version_file: git tag
+  unique_build_code: false
+area_rules:
+  backend:
+    paths: ["internal/**", "cmd/**", "pkg/**"]
+docs:
+  - https://pkg.go.dev/std (match the go.mod version)

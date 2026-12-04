@@ -1,0 +1,79 @@
+# Pitcrew
+
+**English** · [Português](README.pt-BR.md) · [Español](README.es.md)
+
+> An open-source, stack-agnostic AI engineering harness. Start any project with an AI crew that is ready to work the way a good team works.
+
+Pitcrew turns your AI coding assistant into a crew: **Product Owner, Architect, Tech Lead, full-cycle Developer and QA**. You approve the scope of a block of work **once**; the crew plans, splits it into tasks, implements, reviews and verifies, and only stops for what really needs you. Nothing is reported as done without evidence.
+
+It started as a working method refined over months of building mobile apps with Claude Code. Every rule carries the reason it exists, often an incident it prevents.
+
+## What you get
+
+- **A crew of five roles** as Claude Code subagents, and a Conductor (your main conversation) that proposes the mode for each task, **full** or **lean**, and asks if you agree.
+- **Blocks approved once.** Scope is approved, not every step. The crew stops only for design decisions, scope growth, build commands or failures it cannot solve.
+- **Test scenarios before code**, each with how it will be proven (automated, real environment, or your own hands), and simulated evidence always labeled as such.
+- **Guardrails that are enforced, not just written:** permissions that let reading and tests run freely, hooks that send scripted edits to approval, block a push when validation fails, and keep secrets out of the conversation.
+- **Stack profiles:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` and `generic`. The core never names a tool; profiles do.
+- **Works beyond Claude Code:** the generated `AGENTS.md` is read by Codex, Cursor, GitHub Copilot and Gemini CLI.
+- **Docs in English, Portuguese and Spanish.** The crew talks to you in the language you choose.
+
+## Quick start (Claude Code)
+
+```bash
+# 1. Add the marketplace and install the plugin
+claude plugin marketplace add LucianTavares/pitcrew
+claude plugin install pitcrew@pitcrew
+
+# 2. In your project, start Claude Code and run
+/pitcrew:init
+
+# 3. Ask for something
+/pitcrew:start add a login screen with email and password
+```
+
+`/pitcrew:init` detects your stack, shows a preview, and writes nothing until you approve. It never commits.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `/pitcrew:init` | Sets up Pitcrew in the project: profiles, `AGENTS.md`, `CLAUDE.md`, permissions, area rules, plan and adapters |
+| `/pitcrew:start <request>` | Proposes the mode, builds the block proposal with the crew, and drives the approved block task by task |
+| `/pitcrew:close-block` | Runs the full validation, collects QA's report, updates the plan and suggests the next block |
+| `/pitcrew:release` | Version bump, release checklist and "what changes for users" notes |
+| `/pitcrew:update` | Updates the project's Pitcrew files to the installed version, with a diff for approval |
+
+## How a block flows
+
+```text
+You ──► Product Owner ──► Architect (only for design decisions) ──► Tech Lead + QA
+                                                                        │ block proposal
+                                                              You approve once
+                                                                        │
+         Closing ◄── QA verifies ◄── Tech Lead reviews ◄── Developer, task by task
+                         │ scenario failed          │ task returned
+                         └──────────► back to the Developer
+```
+
+Read more in [docs/en/crew.md](docs/en/crew.md) and [docs/en/getting-started.md](docs/en/getting-started.md).
+
+## Repository layout
+
+```text
+core/        AGENTS.base.md (the rules), area rules, templates, adapters for each tool
+agents/      product-owner, architect, tech-lead, developer, qa
+skills/      init, start, close-block, release, update, test-scenarios
+hooks/       hooks.json; scripts/ holds the hook scripts
+profiles/    one folder per stack
+evals/       scenarios that check the harness behaves as intended
+docs/        en, pt-BR, es
+```
+
+## Status
+
+Early version (0.1). Tried first on mobile apps with Expo. Feedback and new profiles are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)

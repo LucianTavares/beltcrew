@@ -1,0 +1,28 @@
+id: web-next
+name: Web app with Next.js
+extends: [node]
+detect: ["next.config.js", "next.config.mjs", "next.config.ts", "package.json:\"next\""]
+commands:
+  build_real: npm run build
+real_env: a preview deployment, checked in the supported browsers
+platforms: latest Chrome, Safari and Firefox; one mobile browser; the smallest supported viewport
+release:
+  artifact: production deployment
+  version_file: package.json
+  unique_build_code: false
+scenarios_extra:
+  - server rendering and client navigation both work for the changed routes
+  - slow network and JavaScript errors show a recoverable state
+  - keyboard navigation and screen reader on the changed UI
+  - Core Web Vitals do not regress on the changed pages
+area_rules:
+  ui:
+    paths: ["app/**", "components/**", "src/**/*.tsx"]
+  backend:
+    paths: ["app/api/**", "server/**", "src/server/**"]
+ui:
+  native_dialogs: "window.alert, window.confirm, window.prompt"
+  dialog_component: <the project's dialog component>
+rules: [rules/next.md]
+docs:
+  - https://nextjs.org/docs (check the version banner matches the project)

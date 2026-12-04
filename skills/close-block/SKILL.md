@@ -1,0 +1,18 @@
+---
+name: close-block
+description: Close the current Pitcrew block. Runs the full suite, type check and lint, collects QA's scenario report, updates the plan, and presents the closing summary with the suggested next block. Use when all tasks of a block are done, or when the user asks to close the block.
+argument-hint: "[block id]"
+---
+
+Close block $ARGUMENTS (if empty, the block marked in progress in the plan).
+
+1. Read `.pitcrew/config.json`, the plan, and `.pitcrew/work/<block-id>/` (block, tasks, qa-report).
+2. Check every task is **done**. If not, list what is open and ask the user whether to finish it or close with it pending.
+3. Run the consolidated validation from the config: `test`, `typecheck`, `lint` (they need no approval). Keep the real output.
+4. Ask `qa` for the final scenario report of the block: every scenario covered, by which means, or pending with the reason.
+5. If the block closes a milestone, check the real-environment proof exists. If it does not, tell the user what must be proven and prepare the walkthrough; building or installing needs approval.
+6. Have `tech-lead` update the plan: 3 to 5 lines for the block, the status table, and the epic's credit (only for accepted results with evidence). In lean mode, update it yourself.
+7. Present the closing with the block closing template: changes, results, scenarios (✅ / ⏳), open items, suggested next block (one line of value), improvement suggestions (what, gain, cost).
+8. Ask the user whether to continue with the suggested next block.
+
+Do not commit or push unless the user asks. If they ask for "commit and push", run the validation command first, push without hiding `error` or `rejected`, and open the PR with the PR template.

@@ -1,0 +1,22 @@
+id: api-node
+name: Node.js API / backend service
+extends: [node]
+detect: ["package.json:\"express\"", "package.json:\"fastify\"", "package.json:\"@nestjs/core\"", "package.json:\"hono\""]
+commands:
+  build_real: npm run build
+real_env: staging environment with production-like data shape
+platforms: the Node.js version in .nvmrc / engines; the production database version
+release:
+  artifact: container image or deployment
+  version_file: package.json
+  unique_build_code: false
+scenarios_extra:
+  - backward-compatible API for current clients; contract tests for changed endpoints
+  - database migration forward on a copy of production-shaped data, and rollback
+  - timeouts, retries and idempotency for external calls
+  - authorization on every new endpoint
+area_rules:
+  backend:
+    paths: ["src/**", "api/**", "server/**"]
+docs:
+  - https://nodejs.org/docs/<node-version>/api/
