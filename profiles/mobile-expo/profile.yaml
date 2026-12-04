@@ -1,0 +1,15 @@
+id: mobile-expo
+name: React Native with Expo
+extends: [node, mobile]
+detect: ["app.json:expo", "app.config.ts", "app.config.js", "package.json:\"expo\""]
+commands:
+  build_real: eas build --profile preview --platform <android|ios>
+release:
+  version_file: app.json (expo.version, android.versionCode, ios.buildNumber)
+ui:
+  native_dialogs: "Alert.alert, window.alert"
+  dialog_component: <the project's dialog component or hook>
+rules: [rules/expo.md]
+docs:
+  - https://docs.expo.dev/versions/<expo-sdk-version>/
+  - https://reactnative.dev/docs/<react-native-version>/getting-started

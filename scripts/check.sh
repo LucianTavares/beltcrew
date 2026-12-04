@@ -1,0 +1,56 @@
+#!/bin/sh
+# Repository checks for Pitcrew. Usage: sh scripts/check.sh
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+cd "$ROOT" || exit 1
+fail=0
+err() { echo "FAIL $1"; fail=1; }
+
+# JSON files parse
+for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json hooks/hooks.json core/adapters/settings.json core/adapters/config.json; do
+  python3 -I -c 'import json,sys; json.load(open(sys.argv[1]))' "$f" 2>/dev/null || err "invalid JSON: $f"
+done
+
+# Plugin and marketplace names match
+pn=$(python3 -I -c 'import json; print(json.load(open(".claude-plugin/plugin.json"))["name"])')
+mn=$(python3 -I -c 'import json; print(json.load(open(".claude-plugin/marketplace.json"))["plugins"][0]["name"])')
+[ "$pn" = "$mn" ] || err "plugin name ($pn) differs from marketplace entry ($mn)"
+
+# Agents: frontmatter with name and description
+for f in agents/*.md; do
+  head -1 "$f" | grep -q '^---$' || err "$f: missing frontmatter"
+  grep -q '^name: ' "$f" || err "$f: missing name"
+  grep -q '^description: ' "$f" || err "$f: missing description"
+done
+
+# Skills: one SKILL.md per folder with a description
+for d in skills/*/; do
+  [ -f "$d/SKILL.md" ] || { err "$d: missing SKILL.md"; continue; }
+  grep -q '^description: ' "$d/SKILL.md" || err "$d/SKILL.md: missing description"
+done
+
+# Profiles: id matches folder; listed rule files exist
+for f in profiles/*/profile.yaml; do
+  dir=$(basename "$(dirname "$f")")
+  grep -q "^id: $dir\$" "$f" || err "$f: id must be '$dir'"
+  for r in $(sed -n 's/^rules: \[\(.*\)\]$/\1/p' "$f" | tr ',' ' '); do
+    [ -f "profiles/$dir/$r" ] || err "$f: rule file not found: $r"
+  done
+done
+
+# Hook scripts exist and are executable
+for s in $(grep -o 'scripts/[a-z-]*\.sh' hooks/hooks.json | sort -u); do
+  [ -x "$s" ] || err "$s: missing or not executable"
+done
+
+# Translations exist for every English doc
+for f in README.md; do
+  [ -f README.pt-BR.md ] && [ -f README.es.md ] || err "README translations missing"
+done
+n_en=$(ls docs/en | wc -l); n_pt=$(ls docs/pt-BR | wc -l); n_es=$(ls docs/es | wc -l)
+[ "$n_en" = "$n_pt" ] && [ "$n_en" = "$n_es" ] || err "docs: en has $n_en files, pt-BR $n_pt, es $n_es"
+
+# Hook tests
+sh tests/hooks.test.sh || err "hook tests"
+
+[ $fail -eq 0 ] && echo "All checks passed."
+exit $fail

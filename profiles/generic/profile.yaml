@@ -1,0 +1,22 @@
+id: generic
+name: Generic (any stack)
+extends: []
+detect: []
+commands:
+  test: <ask the user>
+  typecheck: <ask the user, or none>
+  lint: <ask the user, or none>
+  validate: <ask the user: the command the pre-push hook or CI runs>
+  build_real: <ask the user>
+  audit: <ask the user, or none>
+real_env: <ask the user: staging, a device, a browser...>
+platforms: <ask the user>
+release:
+  artifact: <ask the user>
+  version_file: <ask the user>
+  unique_build_code: false
+scenarios_extra: []
+area_rules: {}
+rules: []
+docs: []
+max_files_per_delivery: 20

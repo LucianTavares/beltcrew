@@ -1,0 +1,38 @@
+# Primeiros passos
+
+## 1. Instalar
+```bash
+claude plugin marketplace add LucianTavares/pitcrew
+claude plugin install pitcrew@pitcrew
+```
+Enquanto o repositório for privado, suas credenciais do GitHub precisam ter acesso a ele.
+
+Para testar uma cópia local sem instalar: `claude --plugin-dir /caminho/para/pitcrew`.
+
+## 2. Configurar um projeto
+Abra o Claude Code no projeto (novo ou existente) e rode `/pitcrew:init`. Ele vai:
+1. ler o projeto (manifestos, scripts, CI, hooks do git, instruções de IA existentes);
+2. propor os perfis de stack e os comandos que rodam sem aprovação;
+3. fazer algumas perguntas de uma vez: seu idioma, política de commit, arquivo de plano, outras ferramentas de IA, hook de pre-push;
+4. mostrar uma prévia e esperar sua aprovação;
+5. gravar os arquivos, juntando com o que já existe, e listá-los. Ele nunca faz commit.
+
+| Criado | Para quê |
+| --- | --- |
+| `AGENTS.md` | As regras, lidas por qualquer ferramenta de IA |
+| `CLAUDE.md` | Importa o `AGENTS.md` e acrescenta o que é específico do Claude Code |
+| `.claude/settings.json` | Permissões: leitura e validação livres; commit, push e remoções pedem OK; segredos bloqueados |
+| `.claude/rules/` | Regras que só carregam nos arquivos correspondentes (interface, backend, stack) |
+| `.pitcrew/config.json` | Idioma, perfis, comandos, arquivo de plano |
+| `.pitcrew/templates/` | Modelos de bloco, task, ADR, PR, incidente e release |
+| `.pitcrew/work/` | Uma pasta por bloco com história, plano, tasks e relatório do QA |
+| `PLAN.md` | Só o estado vigente |
+
+## 3. Trabalhar
+```text
+/pitcrew:start <o que você quer>
+```
+O Condutor propõe o modo **completo** ou **enxuto** e pergunta se você concorda. Depois traz uma proposta de bloco para você aprovar e conduz o bloco até o `/pitcrew:close-block`.
+
+## Outras ferramentas de IA
+Codex e Cursor leem o `AGENTS.md` direto. O `/pitcrew:init` cria o `GEMINI.md` para o Gemini CLI e o `.github/copilot-instructions.md` para o GitHub Copilot quando você os escolhe. Nessas ferramentas não há subagents: o assistente faz cada papel por vez, seguindo a seção 5 do `AGENTS.md`.

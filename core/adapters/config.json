@@ -1,0 +1,18 @@
+{
+  "pitcrewVersion": "{{PITCREW_VERSION}}",
+  "language": "{{LANGUAGE}}",
+  "codeLanguage": "{{CODE_LANGUAGE}}",
+  "profiles": [],
+  "commands": {
+    "test": "{{CMD_TEST}}",
+    "typecheck": "{{CMD_TYPECHECK}}",
+    "lint": "{{CMD_LINT}}",
+    "validate": "{{CMD_VALIDATE}}"
+  },
+  "planFile": "{{PLAN_FILE}}",
+  "historyFile": "{{HISTORY_FILE}}",
+  "templatesDir": "{{TEMPLATES_DIR}}",
+  "validateBeforePush": true,
+  "blockScriptEdits": true,
+  "protectSecrets": true
+}

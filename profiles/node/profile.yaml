@@ -1,0 +1,14 @@
+id: node
+name: Node.js base
+extends: []
+detect: ["package.json"]
+commands:
+  test: npm test
+  typecheck: npm run typecheck
+  lint: npm run lint
+  validate: npm run validate
+  audit: npm audit --omit=dev
+# init reads package.json scripts and the lockfile: use pnpm/yarn/bun equivalents and only scripts that exist.
+rules: []
+docs: []
+max_files_per_delivery: 20

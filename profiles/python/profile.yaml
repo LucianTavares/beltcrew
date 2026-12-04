@@ -1,0 +1,22 @@
+id: python
+name: Python
+extends: []
+detect: ["pyproject.toml", "requirements.txt", "setup.py"]
+commands:
+  test: pytest
+  typecheck: mypy . (or pyright, if configured)
+  lint: ruff check .
+  validate: ruff check . && pytest
+  audit: pip-audit
+# init reads pyproject.toml: use uv/poetry/hatch runners when the project uses them.
+real_env: staging environment
+platforms: the Python versions declared in pyproject.toml
+release:
+  artifact: package, container image or deployment
+  version_file: pyproject.toml
+  unique_build_code: false
+area_rules:
+  backend:
+    paths: ["src/**", "app/**"]
+docs:
+  - https://docs.python.org/<python-version>/

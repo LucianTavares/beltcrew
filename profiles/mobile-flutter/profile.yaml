@@ -1,0 +1,18 @@
+id: mobile-flutter
+name: Flutter
+extends: [mobile]
+detect: ["pubspec.yaml"]
+commands:
+  test: flutter test
+  typecheck: flutter analyze
+  lint: dart format --output=none --set-exit-if-changed .
+  validate: flutter analyze && flutter test
+  build_real: flutter build <apk|appbundle|ipa> --flavor <flavor>
+  audit: flutter pub outdated
+release:
+  version_file: pubspec.yaml (version: X.Y.Z+buildCode)
+ui:
+  native_dialogs: "raw showDialog / AlertDialog calls outside the design system"
+  dialog_component: <the project's dialog widget>
+docs:
+  - https://docs.flutter.dev/release/archive (match the pinned Flutter version)

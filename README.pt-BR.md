@@ -1,0 +1,53 @@
+# Pitcrew
+
+[English](README.md) · **Português** · [Español](README.es.md)
+
+> Pitcrew significa "equipe de box": o time de especialistas que deixa o carro pronto, rápido e com checagem.
+
+Um harness de engenharia com IA, open source e agnóstico de stack. Comece qualquer projeto com uma equipe de IA pronta para trabalhar do jeito que um bom time trabalha.
+
+O Pitcrew transforma seu assistente de código em uma equipe: **Product Owner, Arquiteto, Tech Lead, Desenvolvedor full-cycle e QA**. Você aprova o escopo de um bloco de trabalho **uma única vez**; a equipe planeja, quebra em tasks, implementa, revisa e verifica, e só para no que realmente precisa de você. Nada é declarado pronto sem evidência.
+
+Nasceu de um método de trabalho refinado em meses de desenvolvimento de apps mobile com o Claude Code. Cada regra traz o motivo de existir, muitas vezes um incidente que ela evita.
+
+## O que você recebe
+
+- **Uma equipe de cinco papéis** como subagents do Claude Code, e um Condutor (sua conversa principal) que propõe o modo de cada tarefa, **completo** ou **enxuto**, e pergunta se você concorda.
+- **Blocos aprovados uma vez.** Você aprova o escopo, não cada passo. A equipe só para por decisão de desenho, escopo crescendo, comandos de build ou falhas que não consegue resolver.
+- **Cenários de teste antes do código**, cada um com o meio de prova (automatizado, ambiente real ou suas próprias mãos), e evidência simulada sempre declarada como simulada.
+- **Garantias aplicadas, não só escritas:** permissões que deixam leitura e testes rodarem livres, hooks que mandam edição por script para aprovação, bloqueiam o push quando a validação falha e mantêm segredos fora da conversa.
+- **Perfis de stack:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` e `generic`. O núcleo nunca cita ferramenta; os perfis citam.
+- **Funciona além do Claude Code:** o `AGENTS.md` gerado é lido por Codex, Cursor, GitHub Copilot e Gemini CLI.
+- **Documentação em inglês, português e espanhol.** A equipe fala com você no idioma que você escolher.
+
+## Começo rápido (Claude Code)
+
+```bash
+# 1. Adicione o marketplace e instale o plugin
+claude plugin marketplace add LucianTavares/pitcrew
+claude plugin install pitcrew@pitcrew
+
+# 2. No seu projeto, abra o Claude Code e rode
+/pitcrew:init
+
+# 3. Peça algo
+/pitcrew:start adicionar uma tela de login com e-mail e senha
+```
+
+O `/pitcrew:init` detecta sua stack, mostra uma prévia e não grava nada antes da sua aprovação. Ele nunca faz commit.
+
+## Comandos
+
+| Comando | O que faz |
+| --- | --- |
+| `/pitcrew:init` | Configura o Pitcrew no projeto: perfis, `AGENTS.md`, `CLAUDE.md`, permissões, regras por área, plano e adaptadores |
+| `/pitcrew:start <pedido>` | Propõe o modo, monta a proposta de bloco com a equipe e conduz o bloco aprovado task por task |
+| `/pitcrew:close-block` | Roda a validação completa, junta o relatório do QA, atualiza o plano e sugere o próximo bloco |
+| `/pitcrew:release` | Versão, roteiro de produção e notas de "o que muda para quem usa" |
+| `/pitcrew:update` | Atualiza os arquivos do Pitcrew no projeto para a versão instalada, com diff para aprovação |
+
+Mais detalhes em [docs/pt-BR/equipe.md](docs/pt-BR/equipe.md) e [docs/pt-BR/primeiros-passos.md](docs/pt-BR/primeiros-passos.md).
+
+## Licença
+
+[MIT](LICENSE)

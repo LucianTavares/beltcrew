@@ -1,0 +1,21 @@
+id: mobile
+name: Mobile app base
+extends: []
+detect: []
+real_env: a physical device with the newest Android and iOS versions supported
+platforms: at least one device on the newest Android and one on the newest iOS; the oldest supported versions
+release:
+  artifact: store build (Play Store / App Store), including internal test tracks
+  unique_build_code: true
+  store_notes_limit: 500
+scenarios_extra:
+  - upgrade over the version published in the store, with local data preserved
+  - cold start on a real device after install
+  - app sent to background and restored; process killed and restored
+  - offline and flaky network
+  - light and dark theme, every supported language, screen reader, large text
+area_rules:
+  ui:
+    paths: ["app/**", "src/**/*.tsx", "lib/**/*.dart"]
+rules: [rules/mobile-release.md]
+max_files_per_delivery: 20
