@@ -1,7 +1,7 @@
 #!/bin/sh
 # SessionStart: give the Conductor the current state of the plan.
 . "$(dirname "$0")/lib.sh"
-is_pitcrew_project || exit 0
+is_beltcrew_project || exit 0
 
 plan=$(config_get planFile)
 [ -n "$plan" ] || plan="PLAN.md"
@@ -13,7 +13,7 @@ else
   state="(the plan file $plan does not exist yet)"
 fi
 
-text="This is a Pitcrew project. The user's language is ${lang:-not set}. New work starts with /pitcrew:start. Current plan ($plan):
+text="This is a Beltcrew project. The user's language is ${lang:-not set}. New work starts with /beltcrew:start. Current plan ($plan):
 $state"
 
 if command -v python3 >/dev/null 2>&1; then

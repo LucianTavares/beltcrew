@@ -1,12 +1,20 @@
 {
-  "name": "pitcrew",
-  "version": "0.1.0",
+  "name": "beltcrew",
+  "version": "0.2.0",
   "description": "Stack-agnostic AI engineering harness: a crew of PO, Architect, Tech Lead, full-cycle Developer and QA that works in approved blocks, with evidence before every claim.",
   "author": {
     "name": "Lucian Tavares"
   },
-  "homepage": "https://github.com/LucianTavares/pitcrew",
-  "repository": "https://github.com/LucianTavares/pitcrew",
+  "homepage": "https://github.com/LucianTavares/beltcrew",
+  "repository": "https://github.com/LucianTavares/beltcrew",
   "license": "MIT",
-  "keywords": ["harness", "multi-agent", "subagents", "workflow", "full-cycle", "qa", "agents-md"]
+  "keywords": [
+    "harness",
+    "multi-agent",
+    "subagents",
+    "workflow",
+    "full-cycle",
+    "qa",
+    "agents-md"
+  ]
 }

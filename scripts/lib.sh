@@ -1,8 +1,8 @@
 #!/bin/sh
-# Shared helpers for Pitcrew hooks. POSIX sh; reads JSON with jq, python3 or node, whichever exists.
+# Shared helpers for Beltcrew hooks. POSIX sh; reads JSON with jq, python3 or node, whichever exists.
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(pwd)}"
-CONFIG="$PROJECT_DIR/.pitcrew/config.json"
+CONFIG="$PROJECT_DIR/.beltcrew/config.json"
 
 # json_get <json-string> <dot.path>  -> prints the value, or nothing
 json_get() {
@@ -26,8 +26,8 @@ if(d!==undefined&&d!==null)console.log(String(d))}catch(e){}})' "$2" 2>/dev/null
   fi
 }
 
-# Not a Pitcrew project: hooks do nothing.
-is_pitcrew_project() { [ -f "$CONFIG" ]; }
+# Not a Beltcrew project: hooks do nothing.
+is_beltcrew_project() { [ -f "$CONFIG" ]; }
 
 config_get() { json_get "$(cat "$CONFIG")" "$1"; }
 

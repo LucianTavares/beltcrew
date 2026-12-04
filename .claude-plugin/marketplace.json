@@ -1,12 +1,12 @@
 {
-  "name": "pitcrew",
-  "description": "Pitcrew: an AI engineering crew for any project.",
+  "name": "beltcrew",
+  "description": "Beltcrew: an AI engineering crew for any project.",
   "owner": {
     "name": "Lucian Tavares"
   },
   "plugins": [
     {
-      "name": "pitcrew",
+      "name": "beltcrew",
       "source": "./",
       "description": "Stack-agnostic AI engineering harness with PO, Architect, Tech Lead, full-cycle Developer and QA agents."
     }

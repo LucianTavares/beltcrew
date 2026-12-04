@@ -1,18 +1,18 @@
 ---
 name: init
-description: Set up Pitcrew in the current project - detect the stack, choose profiles, generate AGENTS.md, CLAUDE.md, permissions, area rules, plan and adapters for other AI tools, with a preview before writing anything.
+description: Set up Beltcrew in the current project - detect the stack, choose profiles, generate AGENTS.md, CLAUDE.md, permissions, area rules, plan and adapters for other AI tools, with a preview before writing anything.
 disable-model-invocation: true
 argument-hint: "[profile ids, optional]"
 ---
 
-Set up Pitcrew in this project. Profiles requested: $ARGUMENTS (empty means detect them).
+Set up Beltcrew in this project. Profiles requested: $ARGUMENTS (empty means detect them).
 
 The plugin's files are under `${CLAUDE_PLUGIN_ROOT}`: the core rules (`core/AGENTS.base.md`), area rules (`core/rules/`), templates (`core/templates/`), adapters (`core/adapters/`) and profiles (`profiles/<id>/profile.yaml`, see `profiles/README.md`).
 
 Treat this as one block: read, propose, get **one** approval, write, report. Do not commit or push.
 
 ## 1. Read the project
-Read, when present: `README`, the manifest files (`package.json`, `pubspec.yaml`, `pyproject.toml`, `go.mod`, `app.json`, ...), lockfiles, scripts for test, lint, type check and build, CI workflows, git hooks (`.githooks/`, `.husky/`, `lefthook.yml`), and existing AI instructions (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursorrules`, `.cursor/rules/`). If `.pitcrew/config.json` already exists, stop and suggest `/pitcrew:update`.
+Read, when present: `README`, the manifest files (`package.json`, `pubspec.yaml`, `pyproject.toml`, `go.mod`, `app.json`, ...), lockfiles, scripts for test, lint, type check and build, CI workflows, git hooks (`.githooks/`, `.husky/`, `lefthook.yml`), and existing AI instructions (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursorrules`, `.cursor/rules/`). If `.beltcrew/config.json` already exists, stop and suggest `/beltcrew:update`.
 
 If the project is empty or new, ask the user which stack they plan to use and go on with that.
 
@@ -31,10 +31,10 @@ With your question tool, ask together:
 - Values the profiles leave in `<angle brackets>` (main flows, monitoring and analytics tools, dialog component...). "Not yet" is a valid answer: write `<to be defined>`.
 
 ## 4. Preview and approve
-Show the user, in their language: the profiles, the resolved commands (which run without approval), the files that will be created or merged, and anything in existing AI instructions that conflicts with Pitcrew's rules. Ask once: "Apply this setup?"
+Show the user, in their language: the profiles, the resolved commands (which run without approval), the files that will be created or merged, and anything in existing AI instructions that conflicts with Beltcrew's rules. Ask once: "Apply this setup?"
 
 ## 5. Write
-Fill every `{{PLACEHOLDER}}` from the decisions; none may remain. Merge, never overwrite: when a file exists, keep the project's own rules and add Pitcrew's, then show the diff.
+Fill every `{{PLACEHOLDER}}` from the decisions; none may remain. Merge, never overwrite: when a file exists, keep the project's own rules and add Beltcrew's, then show the diff.
 
 | File | From |
 | --- | --- |
@@ -42,9 +42,9 @@ Fill every `{{PLACEHOLDER}}` from the decisions; none may remain. Merge, never o
 | `CLAUDE.md` | `core/adapters/CLAUDE.md` |
 | `.claude/settings.json` | `core/adapters/settings.json`; `{{ALLOW_VALIDATION_COMMANDS}}` becomes one `Bash(<command>:*)` entry per existing test, typecheck, lint and validate command. Merge with existing permissions. |
 | `.claude/rules/` | the core area rules the profiles list (`ui.md`, `backend.md`) with their `paths`, plus each profile's `rules` files |
-| `.pitcrew/config.json` | `core/adapters/config.json`, with `profiles` filled |
-| `.pitcrew/templates/` | every file in `core/templates/` (so any AI tool can use them) |
-| `.pitcrew/work/.gitkeep`, `docs/architecture/decisions/.gitkeep` | empty |
+| `.beltcrew/config.json` | `core/adapters/config.json`, with `profiles` filled |
+| `.beltcrew/templates/` | every file in `core/templates/` (so any AI tool can use them) |
+| `.beltcrew/work/.gitkeep`, `docs/architecture/decisions/.gitkeep` | empty |
 | plan file | `core/templates/plan.md`; `{{VERSION_CODES_TABLE}}` becomes a "Version codes" table (code, version, branch, track, content) when a profile has unique build codes, otherwise nothing |
 | history file | a title and one line saying old records live here and are never rewritten |
 | `GEMINI.md` | `core/adapters/GEMINI.md`, only if Gemini CLI was chosen |
@@ -55,6 +55,6 @@ Codex and Cursor read `AGENTS.md` directly. Before writing an adapter, check tha
 The pre-push hook, if chosen: write `.githooks/pre-push` running the validate command, then show the command `git config core.hooksPath .githooks` with its effect and run it only after approval.
 
 ## 6. Report
-List the files created and merged, what was removed or left `<to be defined>`, and the next step: "Describe what you want to build and run `/pitcrew:start <request>`". Suggest a commit message; the user commits.
+List the files created and merged, what was removed or left `<to be defined>`, and the next step: "Describe what you want to build and run `/beltcrew:start <request>`". Suggest a commit message; the user commits.
 
-The crew agents come from the plugin (`pitcrew:product-owner`, `pitcrew:architect`, `pitcrew:tech-lead`, `pitcrew:developer`, `pitcrew:qa`). If the user wants to customize them for this project, copy them to `.claude/agents/` with the same names: the Conductor prefers the project's copies.
+The crew agents come from the plugin (`beltcrew:product-owner`, `beltcrew:architect`, `beltcrew:tech-lead`, `beltcrew:developer`, `beltcrew:qa`). If the user wants to customize them for this project, copy them to `.claude/agents/` with the same names: the Conductor prefers the project's copies.

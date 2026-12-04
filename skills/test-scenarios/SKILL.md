@@ -1,6 +1,6 @@
 ---
 name: test-scenarios
-description: Pitcrew checklist of test scenarios and verification means. Reference for planning and verifying any block or task.
+description: Beltcrew checklist of test scenarios and verification means. Reference for planning and verifying any block or task.
 user-invocable: false
 ---
 

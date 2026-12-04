@@ -1,7 +1,7 @@
 #!/bin/sh
 # PreToolUse(Bash): scripted file edits need explicit approval; `git push` runs the project's validation first.
 . "$(dirname "$0")/lib.sh"
-is_pitcrew_project || exit 0
+is_beltcrew_project || exit 0
 
 input=$(cat)
 cmd=$(json_get "$input" "tool_input.command")
@@ -10,7 +10,7 @@ cmd=$(json_get "$input" "tool_input.command")
 # 1. File edits by script (AGENTS.md section 2).
 if [ "$(config_get blockScriptEdits)" != "false" ]; then
   if printf '%s' "$cmd" | grep -Eq '(^|[;&| ])(sed|gsed)[[:space:]]([^;&|]*[[:space:]])?-[a-zA-Z]*i|(^|[;&| ])perl[[:space:]]([^;&|]*[[:space:]])?-[a-zA-Z]*i'; then
-    decide ask "Pitcrew: this edits files by script (AGENTS.md section 2). Prefer the editing tools; run it only with the user's explicit approval of this exact command."
+    decide ask "Beltcrew: this edits files by script (AGENTS.md section 2). Prefer the editing tools; run it only with the user's explicit approval of this exact command."
   fi
 fi
 
@@ -22,7 +22,7 @@ if printf '%s' "$cmd" | grep -Eq '(^|[;&| ])git([[:space:]]+-[^[:space:]]+)*[[:s
     out=$(cd "$PROJECT_DIR" && sh -c "$validate" 2>&1)
     status=$?
     if [ $status -ne 0 ]; then
-      printf 'Pitcrew: push blocked because the validation failed (`%s`, exit %s). Fix it before pushing. Last lines:\n%s\n' \
+      printf 'Beltcrew: push blocked because the validation failed (`%s`, exit %s). Fix it before pushing. Last lines:\n%s\n' \
         "$validate" "$status" "$(printf '%s' "$out" | tail -n 40)" >&2
       exit 2
     fi
