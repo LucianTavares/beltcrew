@@ -2,6 +2,10 @@
 
 Thanks for helping. Beltcrew is small on purpose: every rule must earn its place.
 
+By taking part you agree to the [code of conduct](CODE_OF_CONDUCT.md). Security problems are reported privately, as [SECURITY.md](SECURITY.md) explains. Issues and pull requests can be written in English, Portuguese or Spanish.
+
+To propose something, open an issue with the matching template: bug report, new stack profile, or rule proposal.
+
 ## Principles
 1. **Every rule has a "Why".** Prefer a real incident or a measured problem. A rule without a reason will not be merged.
 2. **The core never names a tool.** Stack-specific commands, rules and scenarios go into a profile.

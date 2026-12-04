@@ -48,6 +48,10 @@ O `/beltcrew:init` detecta sua stack, mostra uma prévia e não grava nada antes
 
 Mais detalhes em [docs/pt-BR/equipe.md](docs/pt-BR/equipe.md) e [docs/pt-BR/primeiros-passos.md](docs/pt-BR/primeiros-passos.md).
 
+## Contribuições e segurança
+
+Contribuições são bem-vindas: veja o [CONTRIBUTING.md](CONTRIBUTING.md) e o [código de conduta](CODE_OF_CONDUCT.md). Issues e PRs podem ser escritos em português. Falhas de segurança são reportadas em privado, como explica o [SECURITY.md](SECURITY.md).
+
 ## Licença
 
 [MIT](LICENSE)

@@ -76,6 +76,10 @@ docs/        en, pt-BR, es
 
 Early version (0.1). Tried first on mobile apps with Expo. Feedback and new profiles are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Contributing and security
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately, as [SECURITY.md](SECURITY.md) explains.
+
 ## License
 
 [MIT](LICENSE)
