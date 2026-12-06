@@ -5,7 +5,7 @@ S="$ROOT/scripts"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/proj/.beltcrew" "$TMP/plain"
-printf '{"commands":{"validate":"exit 1"},"planFile":"PLAN.md","language":"pt-BR"}' > "$TMP/proj/.beltcrew/config.json"
+printf '{"commands":{"validate":"exit 1"},"planFile":"PLAN.md","language":"pt-BR","blockScriptEdits":true}' > "$TMP/proj/.beltcrew/config.json"
 echo "# plan" > "$TMP/proj/PLAN.md"
 
 fail=0
@@ -34,4 +34,5 @@ check "plain project: secrets" "$TMP/plain" protect-secrets.sh '{"tool_name":"Re
 
 printf '{"commands":{"validate":"true"}}' > "$P/.beltcrew/config.json"
 check "push passes when valid" "$P" guard-bash.sh '{"tool_input":{"command":"git push"}}' '' 0
+check "sed -i passes by default" "$P" guard-bash.sh '{"tool_input":{"command":"sed -i s/a/b/ f"}}' '' 0
 exit $fail

@@ -4,7 +4,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+### Changed
+- **Fewer approvals: decide what is low risk, record it, review at the end.** `AGENTS.md` section 2 now classifies every decision and command. Low risk (reversible, local, inside the goal, outside high-risk areas) is decided the way the crew would recommend and recorded in `.beltcrew/work/<block-id>/decisions.md`. High risk (irreversible, external, changes the goal, high-risk areas, new dependencies) still needs approval, batched into the block proposal when known while planning.
+- The Conductor chooses the mode instead of asking; it is the first assumed decision and the user can change it when approving the block.
+- The Product Owner and the Architect answer low-risk questions themselves; only goal-changing or high-risk ones reach the user, with a recommendation.
+- Stop triggers inside a block reduced to: a high-risk item the block approval did not cover, or a failure that cannot be solved within scope. Local builds and project scripts no longer stop the block.
+- The block closing and the PR template list the assumed decisions for the reviewer.
+- `blockScriptEdits` is now off by default for new projects; the hook asks only when a project turns it on. `/beltcrew:init` allows the project's low-risk local scripts in `.claude/settings.json`. Projects on 0.2 keep their current setting until `/beltcrew:update`.
+
 ### Added
+- Decision log template (`core/templates/decision-log.md`).
 - Security policy, code of conduct, issue templates (bug, new profile, rule proposal) and pull request template.
 - Plugin icon: the five crew members on the production belt.
 

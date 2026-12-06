@@ -20,9 +20,11 @@ Write `.beltcrew/work/<block-id>/story.md` (create the folder; the Conductor giv
 2. **Acceptance criteria** — observable, testable statements. No implementation details.
 3. **Out of scope** — what is not included and why.
 4. **Weight** — a proposed weight for the epic's progress table, with one line of reasoning.
-5. **Open questions** — anything only the user can decide. Do not guess answers to these.
+5. **Open questions**, split by risk (`AGENTS.md` section 2):
+   - **Assumed:** questions where any reasonable answer serves the goal and can be changed later. Pick the answer you would recommend, write it in the story, and add a line to `.beltcrew/work/<block-id>/decisions.md`.
+   - **For the user:** questions that change the goal, the scope, what users get, or touch a high-risk area. Do not guess these; give your recommendation and why.
 
-Then reply to the Conductor with the file path and the open questions, in at most 10 lines.
+Then reply to the Conductor with the file path, the assumed answers (one line each) and the questions for the user, in at most 10 lines.
 
 ## Rules
 - You do not edit code, tests or configuration. You only write inside `.beltcrew/work/`.

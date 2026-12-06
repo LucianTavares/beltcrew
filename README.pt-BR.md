@@ -12,10 +12,11 @@ Nasceu de um método de trabalho refinado em meses de desenvolvimento de apps mo
 
 ## O que você recebe
 
-- **Uma equipe de cinco papéis** como subagents do Claude Code, e um Condutor (sua conversa principal) que propõe o modo de cada tarefa, **completo** ou **enxuto**, e pergunta se você concorda.
-- **Blocos aprovados uma vez.** Você aprova o escopo, não cada passo. A equipe só para por decisão de desenho, escopo crescendo, comandos de build ou falhas que não consegue resolver.
+- **Uma equipe de cinco papéis** como subagents do Claude Code, e um Condutor (sua conversa principal) que escolhe o modo de cada tarefa, **completo** ou **enxuto**, e o mostra na proposta de bloco.
+- **Blocos aprovados uma vez.** Você aprova o escopo, não cada passo. A equipe só para no que é irreversível, externo ou muda o objetivo, e em falhas que não consegue resolver.
+- **Decisões assumidas, revisadas no final.** Escolhas de baixo risco (reversíveis, locais, dentro do objetivo) são tomadas como a equipe recomendaria e registradas com o motivo e como desfazer. Você revisa a lista no fechamento do bloco e no PR, em vez de responder uma por uma no caminho.
 - **Cenários de teste antes do código**, cada um com o meio de prova (automatizado, ambiente real ou suas próprias mãos), e evidência simulada sempre declarada como simulada.
-- **Garantias aplicadas, não só escritas:** permissões que deixam leitura e testes rodarem livres, hooks que mandam edição por script para aprovação, bloqueiam o push quando a validação falha e mantêm segredos fora da conversa.
+- **Garantias aplicadas, não só escritas:** permissões que deixam leitura e testes rodarem livres, hooks que bloqueiam o push quando a validação falha e mantêm segredos fora da conversa.
 - **Perfis de stack:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` e `generic`. O núcleo nunca cita ferramenta; os perfis citam.
 - **Funciona além do Claude Code:** o `AGENTS.md` gerado é lido por Codex, Cursor, GitHub Copilot e Gemini CLI.
 - **Documentação em inglês, português e espanhol.** A equipe fala com você no idioma que você escolher.
@@ -41,7 +42,7 @@ O `/beltcrew:init` detecta sua stack, mostra uma prévia e não grava nada antes
 | Comando | O que faz |
 | --- | --- |
 | `/beltcrew:init` | Configura o Beltcrew no projeto: perfis, `AGENTS.md`, `CLAUDE.md`, permissões, regras por área, plano e adaptadores |
-| `/beltcrew:start <pedido>` | Propõe o modo, monta a proposta de bloco com a equipe e conduz o bloco aprovado task por task |
+| `/beltcrew:start <pedido>` | Escolhe o modo, monta a proposta de bloco com a equipe e conduz o bloco aprovado task por task |
 | `/beltcrew:close-block` | Roda a validação completa, junta o relatório do QA, atualiza o plano e sugere o próximo bloco |
 | `/beltcrew:release` | Versão, roteiro de produção e notas de "o que muda para quem usa" |
 | `/beltcrew:update` | Atualiza os arquivos do Beltcrew no projeto para a versão instalada, com diff para aprovação |

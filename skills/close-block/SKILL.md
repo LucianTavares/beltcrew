@@ -12,7 +12,7 @@ Close block $ARGUMENTS (if empty, the block marked in progress in the plan).
 4. Ask `qa` for the final scenario report of the block: every scenario covered, by which means, or pending with the reason.
 5. If the block closes a milestone, check the real-environment proof exists. If it does not, tell the user what must be proven and prepare the walkthrough; building or installing needs approval.
 6. Have `tech-lead` update the plan: 3 to 5 lines for the block, the status table, and the epic's credit (only for accepted results with evidence). In lean mode, update it yourself.
-7. Present the closing with the block closing template: changes, results, scenarios (✅ / ⏳), open items, suggested next block (one line of value), improvement suggestions (what, gain, cost).
+7. Present the closing with the block closing template: changes, results, scenarios (✅ / ⏳), the **assumed decisions to review** from `decisions.md`, open items, suggested next block (one line of value), improvement suggestions (what, gain, cost).
 8. Ask the user whether to continue with the suggested next block.
 
-Do not commit or push unless the user asks. If they ask for "commit and push", run the validation command first, push without hiding `error` or `rejected`, and open the PR with the PR template.
+Do not commit or push unless the user asks. If they ask for "commit and push", run the validation command first, push without hiding `error` or `rejected`, and open the PR with the PR template, copying the assumed decisions into its review section.

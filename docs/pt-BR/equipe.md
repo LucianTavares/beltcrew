@@ -4,7 +4,7 @@ O valor de uma equipe não é "mais IA". É que **quem escreve não é quem veri
 
 | Papel | Entra quando | Entrega |
 | --- | --- | --- |
-| Condutor (conversa principal) | Sempre | Proposta de modo, proposta de bloco, status, fechamento. O único que fala com você |
+| Condutor (conversa principal) | Sempre | Escolha de modo, proposta de bloco, registro de decisões, status, fechamento. O único que fala com você |
 | Product Owner | Todo pedido novo no modo completo | `story.md`: valor, critérios de aceite, fora do escopo, peso |
 | Arquiteto | Só com decisão de desenho ou risco alto | ADRs com alternativas e quando reavaliar |
 | Tech Lead | Depois da história; depois da aprovação; depois de cada task | `block.md`, `tasks.md`, o plano, revisão das tasks |
@@ -12,7 +12,7 @@ O valor de uma equipe não é "mais IA". É que **quem escreve não é quem veri
 | QA | Antes (cenários) e depois (verificação) | `qa-report.md`, roteiros manuais para você |
 
 ## Modos
-Não há padrão. Para cada pedido o Condutor propõe um, com o motivo, e pergunta se você concorda:
+Não há padrão. Para cada pedido o Condutor escolhe um e registra a escolha, com o motivo, como a primeira decisão assumida. A proposta de bloco mostra o modo, e você pode trocá-lo ao aprovar:
 - **Completo:** feature nova ou épico, decisão de arquitetura, mudança de alto risco ou várias áreas.
 - **Enxuto:** correção ou entrega pequena numa área. Condutor + Desenvolvedor + QA.
 

@@ -1,6 +1,6 @@
 ## Block X: <name>
 
-**Mode:** full | lean (confirmed by the user on <date>)
+**Mode:** full | lean, because <one line> (assumed by the Conductor; change it when approving)
 
 **Value:** <2 to 4 lines: what changes for users or for the product>
 
@@ -26,4 +26,8 @@
 
 **Validation:** targeted tests per delivery; full suite, type check and lint at closing; real-environment proof at milestone <...>.
 
-**Stop points:** <decisions that belong to the user, build commands>
+**Questions for you:** <only high-risk items (AGENTS.md section 2), each with the crew's recommendation; answered together with this approval. "None" when there are none>
+
+**Assumed so far:** <low-risk decisions already taken while planning, also in `decisions.md`>
+
+**Stop points:** <high-risk commands or decisions expected during the block>

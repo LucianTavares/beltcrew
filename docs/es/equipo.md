@@ -4,7 +4,7 @@ El valor de un equipo no es "más IA". Es que **quien escribe no es quien verifi
 
 | Rol | Entra cuando | Entrega |
 | --- | --- | --- |
-| Conductor (conversación principal) | Siempre | Propuesta de modo, propuesta de bloque, estado, cierre. El único que te habla |
+| Conductor (conversación principal) | Siempre | Elección de modo, propuesta de bloque, registro de decisiones, estado, cierre. El único que te habla |
 | Product Owner | Cada pedido nuevo en modo completo | `story.md`: valor, criterios de aceptación, fuera de alcance, peso |
 | Arquitecto | Solo con decisiones de diseño o riesgo alto | ADRs con alternativas y cuándo revisarlas |
 | Tech Lead | Después de la historia; después de la aprobación; después de cada tarea | `block.md`, `tasks.md`, el plan, revisión de tareas |
@@ -12,7 +12,7 @@ El valor de un equipo no es "más IA". Es que **quien escribe no es quien verifi
 | QA | Antes (escenarios) y después (verificación) | `qa-report.md`, guías manuales para ti |
 
 ## Modos
-No hay modo por defecto. Para cada pedido el Conductor propone uno, con el motivo, y te pregunta si estás de acuerdo:
+No hay modo por defecto. Para cada pedido el Conductor elige uno y lo registra, con el motivo, como la primera decisión asumida. La propuesta de bloque lo muestra, y puedes cambiarlo al aprobar:
 - **Completo:** feature nueva o épica, decisión de arquitectura, cambio de alto riesgo o varias áreas.
 - **Ligero:** una corrección o entrega pequeña en un área. Conductor + Desarrollador + QA.
 

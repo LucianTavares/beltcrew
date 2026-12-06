@@ -4,7 +4,7 @@ The value of a crew is not "more AI". It is that **whoever writes is not whoever
 
 | Role | Joins when | Produces |
 | --- | --- | --- |
-| Conductor (main conversation) | Always | Mode proposal, block proposal, status, closing. The only one who talks to you |
+| Conductor (main conversation) | Always | Mode choice, block proposal, decision log, status, closing. The only one who talks to you |
 | Product Owner | Every new request in full mode | `story.md`: value, acceptance criteria, out of scope, weight |
 | Architect | Only for design decisions or high risk | ADRs with alternatives and when to revisit |
 | Tech Lead | After the story; after approval; after each task | `block.md`, `tasks.md`, the plan, task reviews |
@@ -12,7 +12,7 @@ The value of a crew is not "more AI". It is that **whoever writes is not whoever
 | QA | Before (scenarios) and after (verification) | `qa-report.md`, manual walkthroughs for you |
 
 ## Modes
-There is no default. For each request the Conductor proposes one, with a reason, and asks if you agree:
+There is no default. For each request the Conductor chooses one and records it, with the reason, as the first assumed decision. The block proposal shows it, and you can change it when you approve:
 - **Full:** new feature or epic, architecture decision, high-risk change, or several areas.
 - **Lean:** a fix or small delivery in one area. Conductor + Developer + QA.
 
