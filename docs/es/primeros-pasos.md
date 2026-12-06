@@ -13,7 +13,7 @@ Para probar una copia local sin instalar: `claude --plugin-dir /ruta/a/beltcrew`
 Abre Claude Code en el proyecto (nuevo o existente) y ejecuta `/beltcrew:init`. Va a:
 1. leer el proyecto (manifiestos, scripts, CI, hooks de git, instrucciones de IA existentes);
 2. proponer los perfiles de stack y los comandos que se ejecutan sin aprobación;
-3. hacer algunas preguntas de una vez: tu idioma, política de commit, archivo de plan, otras herramientas de IA, hook de pre-push;
+3. hacer algunas preguntas de una vez: tu idioma, política de commit, archivo de plan, preset de costo (ver [costo.md](costo.md)), otras herramientas de IA, hook de pre-push;
 4. mostrar una vista previa y esperar tu aprobación;
 5. escribir los archivos, combinándolos con lo que ya existe, y listarlos. Nunca hace commit.
 
@@ -23,7 +23,7 @@ Abre Claude Code en el proyecto (nuevo o existente) y ejecuta `/beltcrew:init`. 
 | `CLAUDE.md` | Importa `AGENTS.md` y agrega lo específico de Claude Code |
 | `.claude/settings.json` | Permisos: lectura y validación libres; commit, push y borrados piden aprobación; secretos bloqueados |
 | `.claude/rules/` | Reglas que solo se cargan en los archivos correspondientes (interfaz, backend, stack) |
-| `.beltcrew/config.json` | Idioma, perfiles, comandos, archivo de plan |
+| `.beltcrew/config.json` | Idioma, perfiles, comandos, archivo de plan, modelo por rol |
 | `.beltcrew/templates/` | Plantillas de bloque, tarea, ADR, PR, incidente y release |
 | `.beltcrew/work/` | Una carpeta por bloque con la historia, el plan, las tareas y el informe de QA |
 | `PLAN.md` | Solo el estado actual |

@@ -5,7 +5,8 @@ disable-model-invocation: true
 ---
 
 1. Read `.beltcrew/config.json` and compare its `beltcrewVersion` with `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`. Read `${CLAUDE_PLUGIN_ROOT}/CHANGELOG.md` for the versions in between.
-2. For each generated file (`AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `.claude/rules/`, `.beltcrew/templates/`, adapters), rebuild what the new version would generate with the project's current config, and compare it with the file in the project.
+2. For each generated file (`AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `.claude/rules/`, `.beltcrew/templates/`, adapters, and project copies of crew agents in `.claude/agents/`), rebuild what the new version would generate with the project's current config, and compare it with the file in the project.
 3. Separate the differences into: changes from the new Beltcrew version (proposed), and changes the project made itself (always kept). Never drop a project rule or decision.
+   When the new version adds config keys the project does not have (for example `costPreset`, `models` and `escalation` in 0.3), propose them with their defaults (the **balanced** preset from `/beltcrew:init`) and ask the user's choice in the same approval.
 4. Show the user a summary per file and the diffs, with the changelog entries that explain them. Ask once for approval; the user may accept per file.
 5. Apply the approved changes, bump `beltcrewVersion` in the config, and list what changed. Do not commit.

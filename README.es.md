@@ -19,6 +19,7 @@ Nació de un método de trabajo refinado durante meses desarrollando apps móvil
 - **Salvaguardas aplicadas, no solo escritas:** permisos que dejan correr lecturas y pruebas libremente, hooks que bloquean el push cuando la validación falla y mantienen los secretos fuera de la conversación.
 - **Perfiles de stack:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` y `generic`. El núcleo nunca nombra herramientas; los perfiles sí.
 - **Funciona más allá de Claude Code:** el `AGENTS.md` generado lo leen Codex, Cursor, GitHub Copilot y Gemini CLI.
+- **Costo bajo control:** cada rol corre en el modelo definido para él (QA en un modelo pequeño por defecto), escalando a uno más fuerte cuando una verificación tiene dudas o falla repetidamente. Presets **economy**, **balanced** y **quality**; ver [docs/es/costo.md](docs/es/costo.md).
 - **Documentación en inglés, portugués y español.** El equipo te habla en el idioma que elijas.
 
 ## Inicio rápido (Claude Code)

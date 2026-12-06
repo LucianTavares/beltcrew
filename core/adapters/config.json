@@ -12,6 +12,18 @@
   "planFile": "{{PLAN_FILE}}",
   "historyFile": "{{HISTORY_FILE}}",
   "templatesDir": "{{TEMPLATES_DIR}}",
+  "costPreset": "{{COST_PRESET}}",
+  "models": {
+    "product-owner": "{{MODEL_PRODUCT_OWNER}}",
+    "architect": "{{MODEL_ARCHITECT}}",
+    "tech-lead": "{{MODEL_TECH_LEAD}}",
+    "developer": "{{MODEL_DEVELOPER}}",
+    "qa": "{{MODEL_QA}}"
+  },
+  "escalation": {
+    "model": "opus",
+    "afterFailedChecks": 2
+  },
   "validateBeforePush": true,
   "blockScriptEdits": false,
   "protectSecrets": true

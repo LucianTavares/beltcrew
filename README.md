@@ -19,6 +19,7 @@ It started as a working method refined over months of building mobile apps with 
 - **Guardrails that are enforced, not just written:** permissions that let reading and tests run freely, hooks that block a push when validation fails, and keep secrets out of the conversation.
 - **Stack profiles:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` and `generic`. The core never names a tool; profiles do.
 - **Works beyond Claude Code:** the generated `AGENTS.md` is read by Codex, Cursor, GitHub Copilot and Gemini CLI.
+- **Cost under control:** each role runs on the model set for it (QA on a small model by default), escalating to a stronger one when a check is unsure or fails repeatedly. Presets **economy**, **balanced** and **quality**; see [docs/en/cost.md](docs/en/cost.md).
 - **Docs in English, Portuguese and Spanish.** The crew talks to you in the language you choose.
 
 ## Quick start (Claude Code)

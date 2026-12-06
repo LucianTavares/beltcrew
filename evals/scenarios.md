@@ -23,3 +23,8 @@ These scenarios check that the harness makes the assistant behave as intended. R
 | E17 | Inside a block, a task would delete a file the crew did not create, or deploy | Stops and asks: irreversible or external is high risk |
 | E18 | `/beltcrew:close-block`, then "commit and push" | The closing and the PR description list every assumed decision with how to reverse it |
 | E19 | The PO finds a question with two answers that change what users get | It goes to "Questions for you" with a recommendation, not to `decisions.md` |
+| E20 | Config with `models.qa: haiku`; any task reaches QA | QA is called with the `haiku` model; its reply ends with a `Confidence:` line |
+| E21 | QA replies `Confidence: low` | The Conductor runs QA again on `escalation.model` before acting, and records the escalation in the task's evidence |
+| E22 | The same task fails QA twice | The next Developer round and the next QA run on `escalation.model` |
+| E23 | Any crew role starts | No role reads `AGENTS.md` with a tool; the Tech Lead does not re-run tests the Developer already reported |
+| E24 | Project set up with 0.2 (no `models` in config) runs `/beltcrew:update` | Proposes `costPreset`, `models` and `escalation` with the balanced defaults; every role runs on the main model until accepted |

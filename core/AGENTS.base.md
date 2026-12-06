@@ -181,6 +181,17 @@ When you notice a possible improvement to the process (flow, CI, build, versioni
 - Personal preferences of the user go to the user's own assistant memory or user-level instructions, not to this file.
 - Outdated rules and memories are marked or removed, never left to confuse.
 
+## 18. Token economy
+
+- This file is already in every assistant's context, the crew's included. Do not read it again with a tool.
+- Locate before reading: search for the symbol or text, then open only the files, or the ranges of a large file, that answer the question. Do not read whole folders "for context".
+- Run tests with the quietest reporter that still prints failures (for example a dot or summary reporter, or `-q`), and target the files that changed. Quote the summary line and the failures, not the whole log. Re-run with more detail only to diagnose a failure.
+- Between roles, pass paths and IDs, never the contents of a file or a summary from memory: each role reads the artifact itself.
+- Replies between roles stay within the line limits each role sets. Status to the user after a task is one or two lines.
+- Each role runs on the model set for it in `.beltcrew/config.json` (`models`). A cheaper model never decides alone that a failure is real or that work is done when it is unsure: it says so, and the Conductor escalates to `escalation.model`.
+
+**Why:** development with the crew on a real app felt expensive. Reviewing where the tokens went, most of the avoidable spend was repeated context, not thinking: the same rules read twice by every role, whole folders read to find one function, full test logs carried between roles, and the same tests run three times per task. Removing repeats lowers cost without removing any check.
+
 ## Area rules
 
 Some rules apply only to parts of the codebase. Read the matching file before working there:
