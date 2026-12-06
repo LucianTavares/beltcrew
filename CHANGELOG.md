@@ -4,6 +4,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-06
+
+**Updating a project from 0.2:** run `claude plugin marketplace update beltcrew` and `claude plugin update beltcrew@beltcrew` in your shell, restart Claude Code, then run `/beltcrew:update` in the project.
+
 ### Changed
 - **Fewer approvals: decide what is low risk, record it, review at the end.** `AGENTS.md` section 2 now classifies every decision and command. Low risk (reversible, local, inside the goal, outside high-risk areas) is decided the way the crew would recommend and recorded in `.beltcrew/work/<block-id>/decisions.md`. High risk (irreversible, external, changes the goal, high-risk areas, new dependencies) still needs approval, batched into the block proposal when known while planning.
 - The Conductor chooses the mode instead of asking; it is the first assumed decision and the user can change it when approving the block.
@@ -21,6 +25,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 - Security policy, code of conduct, issue templates (bug, new profile, rule proposal) and pull request template.
 - Plugin icon: the five crew members on the production belt.
 - Product and usage presentation in Portuguese: `docs/apresentacao/beltcrew-visao-de-produto.pptx`.
+- README section on updating the plugin and existing projects.
 
 ## [0.2.0] - 2026-12-04
 
@@ -39,3 +44,6 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 - Templates: block proposal and closing, task, ADR, plan, PR, incident, release notes, walkthrough, command approval.
 - Adapters for Claude Code, Gemini CLI and GitHub Copilot; Codex and Cursor read `AGENTS.md` directly.
 - Documentation in English, Portuguese (Brazil) and Spanish.
+
+[Unreleased]: https://github.com/LucianTavares/beltcrew/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/LucianTavares/beltcrew/releases/tag/v0.3.0
