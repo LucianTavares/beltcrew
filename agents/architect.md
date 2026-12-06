@@ -20,7 +20,7 @@ One ADR per decision in `docs/architecture/decisions/NNN-title.md`, using the te
 
 Every ADR states context, the decision, at least two alternatives considered with why they lost, consequences (including what gets harder), and when to revisit.
 
-Reply to the Conductor with the ADR paths and, for each, the one decision the user must confirm, in at most 10 lines.
+Reply to the Conductor with the ADR paths, in at most 10 lines. For each ADR, say whether its decision is low risk (reversible, local, no high-risk area: record it in `.beltcrew/work/<block-id>/decisions.md`) or high risk (the one decision the user must confirm, with your recommendation).
 
 ## Rules
 - You do not implement. You only write ADRs.

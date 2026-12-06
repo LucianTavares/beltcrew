@@ -4,15 +4,22 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+### Changed
+- **Fewer approvals: decide what is low risk, record it, review at the end.** `AGENTS.md` section 2 now classifies every decision and command. Low risk (reversible, local, inside the goal, outside high-risk areas) is decided the way the crew would recommend and recorded in `.beltcrew/work/<block-id>/decisions.md`. High risk (irreversible, external, changes the goal, high-risk areas, new dependencies) still needs approval, batched into the block proposal when known while planning.
+- The Conductor chooses the mode instead of asking; it is the first assumed decision and the user can change it when approving the block.
+- The Product Owner and the Architect answer low-risk questions themselves; only goal-changing or high-risk ones reach the user, with a recommendation.
+- Stop triggers inside a block reduced to: a high-risk item the block approval did not cover, or a failure that cannot be solved within scope. Local builds and project scripts no longer stop the block.
+- The block closing and the PR template list the assumed decisions for the reviewer.
+- `blockScriptEdits` is now off by default for new projects; the hook asks only when a project turns it on. `/beltcrew:init` allows the project's low-risk local scripts in `.claude/settings.json`. Projects on 0.2 keep their current setting until `/beltcrew:update`.
+- Token use: roles no longer re-read `AGENTS.md` (Claude Code already loads it into every subagent); the Tech Lead reviews with the test output from the Developer instead of re-running the same tests, while QA still runs them independently; reviews and QA of tasks in the same delivery are batched, except for tasks others depend on and high-risk tasks; tests run with quiet reporters and only summaries and failures are quoted; library docs are fetched once per block; role memory files stay under 40 lines; delegation passes paths, not file contents.
+
 ### Added
+- Decision log template (`core/templates/decision-log.md`).
 - **Model per role** in `.beltcrew/config.json` (`models`), with presets **economy**, **balanced** (default: Product Owner on Sonnet, QA on Haiku, the rest on your main model) and **quality**. `/beltcrew:init` asks for the preset; `/beltcrew:update` proposes it for existing projects.
 - **Escalation** (`escalation`): QA ends every report with a confidence line; on low confidence, on a task that fails a check twice, and for QA's final report on high-risk blocks, the Conductor runs that call on the stronger model and records it in the evidence and the block closing.
 - `AGENTS.md` section 18, "Token economy", and `docs/*/cost.md` with estimated savings and trade-offs.
 - Security policy, code of conduct, issue templates (bug, new profile, rule proposal) and pull request template.
 - Plugin icon: the five crew members on the production belt.
-
-### Changed
-- Token use: roles no longer re-read `AGENTS.md` (Claude Code already loads it into every subagent); the Tech Lead reviews with the test output from the Developer instead of re-running the same tests, while QA still runs them independently; reviews and QA of tasks in the same delivery are batched, except for tasks others depend on and high-risk tasks; tests run with quiet reporters and only summaries and failures are quoted; library docs are fetched once per block; role memory files stay under 40 lines; delegation passes paths, not file contents.
 
 ## [0.2.0] - 2026-12-04
 

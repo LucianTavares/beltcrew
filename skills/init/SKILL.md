@@ -43,7 +43,7 @@ With your question tool, ask together:
 `inherit` means the model of the user's main conversation. Every preset uses `escalation.model: opus` and `escalation.afterFailedChecks: 2`. Write the preset name to `costPreset` and the role models to `models`; the user may edit any single value later.
 
 ## 4. Preview and approve
-Show the user, in their language: the profiles, the resolved commands (which run without approval), the cost preset and the model of each role, the files that will be created or merged, and anything in existing AI instructions that conflicts with Beltcrew's rules. Ask once: "Apply this setup?"
+Show the user, in their language: the profiles, the resolved commands and local scripts (which run without approval), the cost preset and the model of each role, the files that will be created or merged, and anything in existing AI instructions that conflicts with Beltcrew's rules. Ask once: "Apply this setup?"
 
 ## 5. Write
 Fill every `{{PLACEHOLDER}}` from the decisions; none may remain. Merge, never overwrite: when a file exists, keep the project's own rules and add Beltcrew's, then show the diff.
@@ -52,7 +52,7 @@ Fill every `{{PLACEHOLDER}}` from the decisions; none may remain. Merge, never o
 | --- | --- |
 | `AGENTS.md` | `core/AGENTS.base.md`. `{{VERSIONING_EXTRA}}`: when a profile has `unique_build_code: true`, add the build code rule from that profile's rules; otherwise remove the line. `{{AREA_RULES_INDEX}}`: one line per installed rule file, "`<paths>` → `.claude/rules/<file>`". `{{PROJECT_DECISIONS}}`: the decisions from step 3, dated. Remove sections that do not apply (for example UI rules in a CLI) and tell the user what was removed. |
 | `CLAUDE.md` | `core/adapters/CLAUDE.md` |
-| `.claude/settings.json` | `core/adapters/settings.json`; `{{ALLOW_VALIDATION_COMMANDS}}` becomes one `Bash(<command>:*)` entry per existing test, typecheck, lint and validate command. Merge with existing permissions. |
+| `.claude/settings.json` | `core/adapters/settings.json`; `{{ALLOW_VALIDATION_COMMANDS}}` becomes one `Bash(<command>:*)` entry per existing test, typecheck, lint and validate command, plus the project's low-risk local scripts (`AGENTS.md` section 2: build, dev server, format, codegen). Never allow scripts that deploy, publish, release, migrate data or install new packages. Merge with existing permissions. |
 | `.claude/rules/` | the core area rules the profiles list (`ui.md`, `backend.md`) with their `paths`, plus each profile's `rules` files |
 | `.beltcrew/config.json` | `core/adapters/config.json`, with `profiles` filled and `costPreset`, `models` from the chosen cost preset |
 | `.beltcrew/templates/` | every file in `core/templates/` (so any AI tool can use them) |

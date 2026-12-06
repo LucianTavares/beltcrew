@@ -25,6 +25,6 @@
     "afterFailedChecks": 2
   },
   "validateBeforePush": true,
-  "blockScriptEdits": true,
+  "blockScriptEdits": false,
   "protectSecrets": true
 }

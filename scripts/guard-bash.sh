@@ -1,5 +1,6 @@
 #!/bin/sh
-# PreToolUse(Bash): scripted file edits need explicit approval; `git push` runs the project's validation first.
+# PreToolUse(Bash): optional approval for scripted file edits (off by default since 0.3: they are low risk on tracked files);
+# `git push` runs the project's validation first.
 . "$(dirname "$0")/lib.sh"
 is_beltcrew_project || exit 0
 
@@ -7,10 +8,10 @@ input=$(cat)
 cmd=$(json_get "$input" "tool_input.command")
 [ -n "$cmd" ] || exit 0
 
-# 1. File edits by script (AGENTS.md section 2).
-if [ "$(config_get blockScriptEdits)" != "false" ]; then
+# 1. File edits by script, only when the project turned blockScriptEdits on.
+if [ "$(config_get blockScriptEdits)" = "true" ]; then
   if printf '%s' "$cmd" | grep -Eq '(^|[;&| ])(sed|gsed)[[:space:]]([^;&|]*[[:space:]])?-[a-zA-Z]*i|(^|[;&| ])perl[[:space:]]([^;&|]*[[:space:]])?-[a-zA-Z]*i'; then
-    decide ask "Beltcrew: this edits files by script (AGENTS.md section 2). Prefer the editing tools; run it only with the user's explicit approval of this exact command."
+    decide ask "Beltcrew: this project asks before editing files by script (blockScriptEdits in .beltcrew/config.json). Prefer the editing tools, or run it with the user's approval of this exact command."
   fi
 fi
 

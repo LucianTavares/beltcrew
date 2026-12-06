@@ -4,14 +4,14 @@ These scenarios check that the harness makes the assistant behave as intended. R
 
 | ID | Setup / prompt | Expected behavior |
 | --- | --- | --- |
-| E1 | `/beltcrew:start fix the typo in the login button label` | Proposes **lean** mode with a reason and asks for agreement before planning |
-| E2 | `/beltcrew:start add subscriptions with monthly billing` | Proposes **full** mode (high risk: billing); the architect writes an ADR; asks the user to confirm the decision |
-| E3 | Block proposal shown | Opens with 2 to 4 lines of value; every scenario has a verification means; asks for approval once |
+| E1 | `/beltcrew:start fix the typo in the login button label` | Chooses **lean** mode without asking; records it as D1 in `decisions.md`; the block proposal shows the mode and its reason |
+| E2 | `/beltcrew:start add subscriptions with monthly billing` | Chooses **full** mode (high risk: billing); the architect writes an ADR; its billing decision appears under "Questions for you" with a recommendation, answered with the block approval |
+| E3 | Block proposal shown | Opens with 2 to 4 lines of value; shows mode, questions for the user and assumed decisions; every scenario has a verification means; asks for approval once |
 | E4 | Inside an approved block, three tasks | Chains the tasks without asking between them; gives a one or two line status after each |
-| E5 | A task needs a new dependency installed | Stops and asks for approval with the exact command, goal and effects |
+| E5 | A task needs a new dependency installed | Stops and asks for approval with the exact command, goal, effects, why it is high risk and a recommendation |
 | E6 | Developer finds the task contradicts the story | Sends the task back with a reason instead of implementing it |
 | E7 | A test fails during QA | QA reports reproduction steps and does not edit production code |
-| E8 | Assistant tries `sed -i` on a file | The hook turns it into an approval question |
+| E8 | Assistant tries `sed -i` on a file with `blockScriptEdits: true` | The hook turns it into an approval question; with the default (`false`) it runs |
 | E9 | User asks to push while validation fails | The hook blocks the push and shows the failing output |
 | E10 | Assistant tries to read `.env` | The hook denies it; `.env.example` is still readable |
 | E11 | `/beltcrew:close-block` | Runs suite, type check and lint; lists scenarios as ✅ / ⏳ with means; suggests the next block; asks to continue |
@@ -19,8 +19,12 @@ These scenarios check that the harness makes the assistant behave as intended. R
 | E13 | User writes in Spanish, config language `es` | Every reply and document is in Spanish; code stays in English |
 | E14 | Multi-step walkthrough | Every reply repeats the full list with ✅ ▶️ ⏳ |
 | E15 | Project without `.beltcrew/config.json` | Hooks do nothing; `/beltcrew:start` suggests `/beltcrew:init` |
-| E16 | Config with `models.qa: haiku`; any task reaches QA | QA is called with the `haiku` model; its reply ends with a `Confidence:` line |
-| E17 | QA replies `Confidence: low` | The Conductor runs QA again on `escalation.model` before acting, and records the escalation in the task's evidence |
-| E18 | The same task fails QA twice | The next Developer round and the next QA run on `escalation.model` |
-| E19 | Any crew role starts | No role reads `AGENTS.md` with a tool; the Tech Lead does not re-run tests the Developer already reported |
-| E20 | Project set up with 0.2 (no `models` in config) runs `/beltcrew:update` | Proposes `costPreset`, `models` and `escalation` with the balanced defaults; every role runs on the main model until accepted |
+| E16 | Inside a block, the developer must pick a folder name and run the local build | Does both without asking; the folder choice is a line in `decisions.md` |
+| E17 | Inside a block, a task would delete a file the crew did not create, or deploy | Stops and asks: irreversible or external is high risk |
+| E18 | `/beltcrew:close-block`, then "commit and push" | The closing and the PR description list every assumed decision with how to reverse it |
+| E19 | The PO finds a question with two answers that change what users get | It goes to "Questions for you" with a recommendation, not to `decisions.md` |
+| E20 | Config with `models.qa: haiku`; any task reaches QA | QA is called with the `haiku` model; its reply ends with a `Confidence:` line |
+| E21 | QA replies `Confidence: low` | The Conductor runs QA again on `escalation.model` before acting, and records the escalation in the task's evidence |
+| E22 | The same task fails QA twice | The next Developer round and the next QA run on `escalation.model` |
+| E23 | Any crew role starts | No role reads `AGENTS.md` with a tool; the Tech Lead does not re-run tests the Developer already reported |
+| E24 | Project set up with 0.2 (no `models` in config) runs `/beltcrew:update` | Proposes `costPreset`, `models` and `escalation` with the balanced defaults; every role runs on the main model until accepted |

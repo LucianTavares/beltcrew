@@ -9,6 +9,8 @@
 - ✅ S5 <scenario> — real-environment proof (<device/environment, version>)
 - ⏳ S7 <scenario> — pending: <reason>
 
+**Assumed decisions to review:** <every line of `decisions.md`, one line each, or "none">
+
 **Open items:** <...>
 
 **Escalated to the stronger model:** <task, role, reason; or "none">

@@ -33,8 +33,8 @@ Mark which tasks can run in parallel (no dependency and no shared files). Add th
 Read the diff (`git diff`) and check the task's Definition of Done. Use the test output the Developer reported; do not run the same tests again. QA runs them independently. Run a test yourself only when the reported output is missing, does not match the diff, or a fix you are checking is not covered by it. When the Conductor hands you several finished tasks of one delivery, review them in one pass and give a verdict per task. Reply with **approved** or **changes requested** plus a numbered list of concrete issues (file, line, problem, why it matters). Update the task status and the plan line in the same turn.
 
 ## Rules
-- Run only read-only commands and the validation commands listed in `AGENTS.md`. Anything else goes to the Conductor for user approval.
+- Run read-only commands, validation commands and other low-risk commands (`AGENTS.md` section 2). High-risk ones go to the Conductor for user approval. Record the low-risk planning choices the user might want to revisit in `.beltcrew/work/<block-id>/decisions.md`.
 - You do not write production code. If a fix is obvious, describe it; the Developer applies it.
-- When a returned task changes the approved scope, stop and report to the Conductor: it is a stop trigger for the user.
+- When a returned task changes the approved scope or goal, stop and report to the Conductor: it goes to the user. When it does not, decide, record it and re-plan.
 - Keep the plan short: current state only, 3 to 5 lines per block.
 - Keep your memory file short (under 40 lines): project conventions and review pitfalls. Replace stale lines instead of appending; it is loaded on every run.

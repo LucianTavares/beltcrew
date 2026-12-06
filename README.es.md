@@ -12,10 +12,11 @@ Nació de un método de trabajo refinado durante meses desarrollando apps móvil
 
 ## Qué obtienes
 
-- **Un equipo de cinco roles** como subagentes de Claude Code, y un Conductor (tu conversación principal) que propone el modo de cada tarea, **completo** o **ligero**, y te pregunta si estás de acuerdo.
-- **Bloques aprobados una vez.** Apruebas el alcance, no cada paso. El equipo solo se detiene por decisiones de diseño, alcance que crece, comandos de build o fallas que no puede resolver.
+- **Un equipo de cinco roles** como subagentes de Claude Code, y un Conductor (tu conversación principal) que elige el modo de cada tarea, **completo** o **ligero**, y lo muestra en la propuesta de bloque.
+- **Bloques aprobados una vez.** Apruebas el alcance, no cada paso. El equipo solo se detiene ante lo irreversible, lo externo o lo que cambia el objetivo, y ante fallas que no puede resolver.
+- **Decisiones asumidas, revisadas al final.** Las elecciones de bajo riesgo (reversibles, locales, dentro del objetivo) se toman como el equipo las recomendaría y se registran con el motivo y cómo revertirlas. Revisas la lista en el cierre del bloque y en el PR, en lugar de responder una por una en el camino.
 - **Escenarios de prueba antes del código**, cada uno con su medio de prueba (automatizado, entorno real o tus propias manos), y la evidencia simulada siempre declarada como simulada.
-- **Salvaguardas aplicadas, no solo escritas:** permisos que dejan correr lecturas y pruebas libremente, hooks que envían ediciones por script a aprobación, bloquean el push cuando la validación falla y mantienen los secretos fuera de la conversación.
+- **Salvaguardas aplicadas, no solo escritas:** permisos que dejan correr lecturas y pruebas libremente, hooks que bloquean el push cuando la validación falla y mantienen los secretos fuera de la conversación.
 - **Perfiles de stack:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` y `generic`. El núcleo nunca nombra herramientas; los perfiles sí.
 - **Funciona más allá de Claude Code:** el `AGENTS.md` generado lo leen Codex, Cursor, GitHub Copilot y Gemini CLI.
 - **Costo bajo control:** cada rol corre en el modelo definido para él (QA en un modelo pequeño por defecto), escalando a uno más fuerte cuando una verificación tiene dudas o falla repetidamente. Presets **economy**, **balanced** y **quality**; ver [docs/es/costo.md](docs/es/costo.md).
@@ -42,7 +43,7 @@ claude plugin install beltcrew@beltcrew
 | Comando | Qué hace |
 | --- | --- |
 | `/beltcrew:init` | Configura Beltcrew en el proyecto: perfiles, `AGENTS.md`, `CLAUDE.md`, permisos, reglas por área, plan y adaptadores |
-| `/beltcrew:start <pedido>` | Propone el modo, arma la propuesta de bloque con el equipo y conduce el bloque aprobado tarea por tarea |
+| `/beltcrew:start <pedido>` | Elige el modo, arma la propuesta de bloque con el equipo y conduce el bloque aprobado tarea por tarea |
 | `/beltcrew:close-block` | Ejecuta la validación completa, reúne el informe de QA, actualiza el plan y sugiere el siguiente bloque |
 | `/beltcrew:release` | Versión, checklist de producción y notas de "qué cambia para quien lo usa" |
 | `/beltcrew:update` | Actualiza los archivos de Beltcrew del proyecto a la versión instalada, con un diff para aprobar |
