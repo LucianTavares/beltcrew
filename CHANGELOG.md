@@ -7,6 +7,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 ### Added
 - Security policy, code of conduct, issue templates (bug, new profile, rule proposal) and pull request template.
 - Plugin icon: the five crew members on the production belt.
+- Product and usage presentation in Portuguese: `docs/apresentacao/beltcrew-visao-de-produto.pptx`.
 
 ## [0.2.0] - 2026-12-04
 
