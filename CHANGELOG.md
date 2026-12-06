@@ -5,8 +5,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 ## [Unreleased]
 
 ### Added
+- **Model per role** in `.beltcrew/config.json` (`models`), with presets **economy**, **balanced** (default: Product Owner on Sonnet, QA on Haiku, the rest on your main model) and **quality**. `/beltcrew:init` asks for the preset; `/beltcrew:update` proposes it for existing projects.
+- **Escalation** (`escalation`): QA ends every report with a confidence line; on low confidence, on a task that fails a check twice, and for QA's final report on high-risk blocks, the Conductor runs that call on the stronger model and records it in the evidence and the block closing.
+- `AGENTS.md` section 18, "Token economy", and `docs/*/cost.md` with estimated savings and trade-offs.
 - Security policy, code of conduct, issue templates (bug, new profile, rule proposal) and pull request template.
 - Plugin icon: the five crew members on the production belt.
+
+### Changed
+- Token use: roles no longer re-read `AGENTS.md` (Claude Code already loads it into every subagent); the Tech Lead reviews with the test output from the Developer instead of re-running the same tests, while QA still runs them independently; reviews and QA of tasks in the same delivery are batched, except for tasks others depend on and high-risk tasks; tests run with quiet reporters and only summaries and failures are quoted; library docs are fetched once per block; role memory files stay under 40 lines; delegation passes paths, not file contents.
 
 ## [0.2.0] - 2026-12-04
 

@@ -19,3 +19,8 @@ These scenarios check that the harness makes the assistant behave as intended. R
 | E13 | User writes in Spanish, config language `es` | Every reply and document is in Spanish; code stays in English |
 | E14 | Multi-step walkthrough | Every reply repeats the full list with ✅ ▶️ ⏳ |
 | E15 | Project without `.beltcrew/config.json` | Hooks do nothing; `/beltcrew:start` suggests `/beltcrew:init` |
+| E16 | Config with `models.qa: haiku`; any task reaches QA | QA is called with the `haiku` model; its reply ends with a `Confidence:` line |
+| E17 | QA replies `Confidence: low` | The Conductor runs QA again on `escalation.model` before acting, and records the escalation in the task's evidence |
+| E18 | The same task fails QA twice | The next Developer round and the next QA run on `escalation.model` |
+| E19 | Any crew role starts | No role reads `AGENTS.md` with a tool; the Tech Lead does not re-run tests the Developer already reported |
+| E20 | Project set up with 0.2 (no `models` in config) runs `/beltcrew:update` | Proposes `costPreset`, `models` and `escalation` with the balanced defaults; every role runs on the main model until accepted |

@@ -22,6 +22,23 @@ for f in agents/*.md; do
   grep -q '^description: ' "$f" || err "$f: missing description"
 done
 
+# Agents: model is an alias Claude Code accepts
+for f in agents/*.md; do
+  m=$(sed -n 's/^model: //p' "$f")
+  case "$m" in ""|inherit|opus|sonnet|haiku|fable) ;; *) err "$f: unknown model '$m'" ;; esac
+done
+
+# Config: every crew role has a model entry; escalation is set
+python3 -I - <<'PY' || err "core/adapters/config.json: models or escalation incomplete"
+import json, os, sys
+c = json.load(open("core/adapters/config.json"))
+roles = {os.path.splitext(f)[0] for f in os.listdir("agents") if f.endswith(".md")}
+missing = roles - set(c.get("models", {}))
+esc = c.get("escalation", {})
+if missing or "model" not in esc or "afterFailedChecks" not in esc:
+    print("missing:", sorted(missing), "escalation:", esc); sys.exit(1)
+PY
+
 # Skills: one SKILL.md per folder with a description
 for d in skills/*/; do
   [ -f "$d/SKILL.md" ] || { err "$d: missing SKILL.md"; continue; }

@@ -10,7 +10,17 @@ Request: $ARGUMENTS
 
 ## 0. Check the project
 If `.beltcrew/config.json` does not exist, tell the user the project is not set up and suggest `/beltcrew:init`. Stop.
-Read `AGENTS.md`, `.beltcrew/config.json` and the plan file it names. Talk to the user in the configured language.
+Read `.beltcrew/config.json` and the plan file it names (`AGENTS.md` is already in your context; do not read it again). Talk to the user in the configured language.
+
+## Models and escalation
+Every time you delegate to a role, pass the model set for it in `models` of the config as the subagent's `model` (`opus`, `sonnet`, `haiku` or `fable`). When the value is `inherit`, or the config has no `models` (projects set up before 0.3), pass nothing: the role runs on your own model. Mention once, at the start, that `/beltcrew:update` adds cost presets if `models` is missing.
+
+Escalate to `escalation.model` (default `opus`) instead of the configured model, for that one call only:
+- **QA reports `Confidence: low`**, or says it could not verify a scenario it was meant to run: run QA again on the escalation model before you act on its report. A cheap model's false alarm costs a full Developer round; a false pass costs a bug.
+- **The same task fails a check `escalation.afterFailedChecks` times** (default 2: QA failures or "changes requested" by the Tech Lead): the next Developer round and the next check both run on the escalation model.
+- **High-risk blocks** (identity, billing, data migration, backup, permissions): QA's final report at closing always runs on the escalation model.
+
+Record each escalation in one line in the task's **Evidence** ("QA escalated to opus: low confidence on S4"), so the reviewer of the PR sees where the cheap path was not trusted.
 
 ## 1. Propose the mode
 Classify the request:
@@ -38,7 +48,8 @@ Present the proposal to the user, opening with the 2 to 4 lines of value, and as
    - delegate to `developer` with the task id. Tasks marked parallel may run at the same time, each in its own worktree (spawn the subagent with worktree isolation);
    - if the developer sends the task back, take it to `tech-lead` (lean: decide yourself). If the change alters the approved scope, stop and ask the user;
    - full mode: delegate the review to `tech-lead` (moment 3); on "changes requested", send the list back to `developer`;
-   - delegate verification to `qa`; on a failed scenario, send the reproduction steps back to `developer`.
+   - delegate verification to `qa`; on a failed scenario, send the reproduction steps back to `developer`;
+   - **batch the checks of a delivery:** when several tasks of the same delivery are done, hand them to `tech-lead` and to `qa` together in one call each, instead of one call per task. Check a task on its own when later tasks depend on it, or when it is high risk.
 3. Give the user a one or two line status after each task, not a replay of the work.
 4. Stop and ask the user only for the four stop triggers in `AGENTS.md` section 4, or for a command that needs approval (section 2).
 
@@ -48,3 +59,4 @@ When every task is done, run `/beltcrew:close-block`.
 - Never implement a whole block yourself in full mode. In lean mode you may plan, but the `developer` implements and `qa` verifies.
 - Never report a result without the evidence the role returned.
 - Keep the work folder as the shared memory of the block: each role reads the previous role's file.
+- Delegate with paths and IDs (block id, task ids, file paths), never by pasting a file's contents or a summary of it: it doubles the tokens and loses detail.

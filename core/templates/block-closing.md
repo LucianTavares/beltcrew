@@ -11,6 +11,8 @@
 
 **Open items:** <...>
 
+**Escalated to the stronger model:** <task, role, reason; or "none">
+
 **Suggested next block:** <name and value in one line>
 
 **Improvement suggestions:** <what, gain, cost>
