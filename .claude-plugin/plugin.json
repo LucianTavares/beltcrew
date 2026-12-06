@@ -1,6 +1,6 @@
 {
   "name": "beltcrew",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Stack-agnostic AI engineering harness: a crew of PO, Architect, Tech Lead, full-cycle Developer and QA that works in approved blocks, with evidence before every claim.",
   "author": {
     "name": "Lucian Tavares"

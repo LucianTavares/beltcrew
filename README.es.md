@@ -38,6 +38,16 @@ claude plugin install beltcrew@beltcrew
 
 `/beltcrew:init` detecta tu stack, muestra una vista previa y no escribe nada hasta que apruebes. Nunca hace commit.
 
+### Actualizar
+
+```bash
+# En la terminal
+claude plugin marketplace update beltcrew
+claude plugin update beltcrew@beltcrew
+```
+
+Reinicia Claude Code y ejecuta `/beltcrew:update` en cada proyecto. Muestra un diff de lo que cambia la nueva versión y conserva las reglas propias del proyecto. El [CHANGELOG](CHANGELOG.md) lista lo que cambia cada versión.
+
 ## Comandos
 
 | Comando | Qué hace |
