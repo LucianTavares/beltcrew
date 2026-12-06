@@ -9,6 +9,12 @@
 | --- | --- | --- |
 | <S1> | automated test | ✅ |
 
+## Assumed decisions (please review)
+<!-- Low-risk decisions the crew took without asking, from `.beltcrew/work/<block-id>/decisions.md`. Reverse any you disagree with. -->
+| ID | Decision | Why | How to reverse |
+| --- | --- | --- | --- |
+| D1 | <...> | <...> | <...> |
+
 ## Rollback and monitoring
 <how to revert; what to watch after release>
 

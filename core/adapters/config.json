@@ -13,6 +13,6 @@
   "historyFile": "{{HISTORY_FILE}}",
   "templatesDir": "{{TEMPLATES_DIR}}",
   "validateBeforePush": true,
-  "blockScriptEdits": true,
+  "blockScriptEdits": false,
   "protectSecrets": true
 }

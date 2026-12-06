@@ -32,7 +32,7 @@ Open Claude Code in the project (new or existing) and run `/beltcrew:init`. It w
 ```text
 /beltcrew:start <what you want>
 ```
-The Conductor proposes **full** or **lean** mode and asks if you agree. It then brings you one block proposal to approve, and drives the block until `/beltcrew:close-block`.
+The Conductor chooses **full** or **lean** mode and brings you one block proposal to approve, with any questions that really need you. Inside the block, the crew takes the low-risk decisions itself (reversible, local, inside the goal) and records them in `decisions.md`; you review that list at the closing and in the PR. It asks only before anything irreversible, external or that changes the goal.
 
 ## Other AI tools
 Codex and Cursor read `AGENTS.md` directly. `/beltcrew:init` adds `GEMINI.md` for Gemini CLI and `.github/copilot-instructions.md` for GitHub Copilot when you choose them. In those tools there are no subagents: the assistant plays each role in turn, following section 5 of `AGENTS.md`.

@@ -12,10 +12,11 @@ It started as a working method refined over months of building mobile apps with 
 
 ## What you get
 
-- **A crew of five roles** as Claude Code subagents, and a Conductor (your main conversation) that proposes the mode for each task, **full** or **lean**, and asks if you agree.
-- **Blocks approved once.** Scope is approved, not every step. The crew stops only for design decisions, scope growth, build commands or failures it cannot solve.
+- **A crew of five roles** as Claude Code subagents, and a Conductor (your main conversation) that chooses the mode for each task, **full** or **lean**, and shows it in the block proposal.
+- **Blocks approved once.** Scope is approved, not every step. The crew stops only for what is irreversible, external or changes the goal, and failures it cannot solve.
+- **Assumed decisions, reviewed at the end.** Low-risk choices (reversible, local, inside the goal) are taken the way the crew would recommend and recorded with the reason and how to reverse them. You review the list at the block closing and in the PR, instead of answering each one along the way.
 - **Test scenarios before code**, each with how it will be proven (automated, real environment, or your own hands), and simulated evidence always labeled as such.
-- **Guardrails that are enforced, not just written:** permissions that let reading and tests run freely, hooks that send scripted edits to approval, block a push when validation fails, and keep secrets out of the conversation.
+- **Guardrails that are enforced, not just written:** permissions that let reading and tests run freely, hooks that block a push when validation fails, and keep secrets out of the conversation.
 - **Stack profiles:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` and `generic`. The core never names a tool; profiles do.
 - **Works beyond Claude Code:** the generated `AGENTS.md` is read by Codex, Cursor, GitHub Copilot and Gemini CLI.
 - **Docs in English, Portuguese and Spanish.** The crew talks to you in the language you choose.
@@ -41,7 +42,7 @@ claude plugin install beltcrew@beltcrew
 | Command | What it does |
 | --- | --- |
 | `/beltcrew:init` | Sets up Beltcrew in the project: profiles, `AGENTS.md`, `CLAUDE.md`, permissions, area rules, plan and adapters |
-| `/beltcrew:start <request>` | Proposes the mode, builds the block proposal with the crew, and drives the approved block task by task |
+| `/beltcrew:start <request>` | Chooses the mode, builds the block proposal with the crew, and drives the approved block task by task |
 | `/beltcrew:close-block` | Runs the full validation, collects QA's report, updates the plan and suggests the next block |
 | `/beltcrew:release` | Version bump, release checklist and "what changes for users" notes |
 | `/beltcrew:update` | Updates the project's Beltcrew files to the installed version, with a diff for approval |

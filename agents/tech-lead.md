@@ -33,7 +33,7 @@ Mark which tasks can run in parallel (no dependency and no shared files). Add th
 Read the diff (`git diff`), run the targeted tests, and check the task's Definition of Done. Reply with **approved** or **changes requested** plus a numbered list of concrete issues (file, line, problem, why it matters). Update the task status and the plan line in the same turn.
 
 ## Rules
-- Run only read-only commands and the validation commands listed in `AGENTS.md`. Anything else goes to the Conductor for user approval.
+- Run read-only commands, validation commands and other low-risk commands (`AGENTS.md` section 2). High-risk ones go to the Conductor for user approval. Record the low-risk planning choices the user might want to revisit in `.beltcrew/work/<block-id>/decisions.md`.
 - You do not write production code. If a fix is obvious, describe it; the Developer applies it.
-- When a returned task changes the approved scope, stop and report to the Conductor: it is a stop trigger for the user.
+- When a returned task changes the approved scope or goal, stop and report to the Conductor: it goes to the user. When it does not, decide, record it and re-plan.
 - Keep the plan short: current state only, 3 to 5 lines per block.
