@@ -4,7 +4,7 @@
 
 > Beltcrew significa "equipo de la cinta": un equipo de especialistas en una línea continua, del pedido a producción, con verificación en cada etapa.
 
-Un harness de ingeniería con IA, de código abierto y agnóstico de stack. Empieza cualquier proyecto con un equipo de IA listo para trabajar como trabaja un buen equipo.
+Un harness para agentes de código basados en LLM, de código abierto y agnóstico de stack. Empieza cualquier proyecto con un equipo de IA listo para trabajar como trabaja un buen equipo.
 
 Beltcrew convierte tu asistente de código en un equipo: **Product Owner, Arquitecto, Tech Lead, Desarrollador full-cycle y QA**. Apruebas el alcance de un bloque de trabajo **una sola vez**; el equipo planifica, lo divide en tareas, implementa, revisa y verifica, y solo se detiene en lo que realmente te necesita. Nada se declara terminado sin evidencia.
 
@@ -12,14 +12,14 @@ Nació de un método de trabajo refinado durante meses desarrollando apps móvil
 
 ## Qué obtienes
 
-- **Un equipo de cinco roles** como subagentes de Claude Code, y un Conductor (tu conversación principal) que elige el modo de cada tarea, **completo** o **ligero**, y lo muestra en la propuesta de bloque.
+- **Orquestación multiagente de LLMs:** un equipo de cinco roles como subagentes de Claude Code, cada uno con un contexto pequeño y enfocado, y un Conductor (tu conversación principal) que elige el modo de cada tarea, **completo** o **ligero**, y lo muestra en la propuesta de bloque.
 - **Bloques aprobados una vez.** Apruebas el alcance, no cada paso. El equipo solo se detiene ante lo irreversible, lo externo o lo que cambia el objetivo, y ante fallas que no puede resolver.
 - **Decisiones asumidas, revisadas al final.** Las elecciones de bajo riesgo (reversibles, locales, dentro del objetivo) se toman como el equipo las recomendaría y se registran con el motivo y cómo revertirlas. Revisas la lista en el cierre del bloque y en el PR, en lugar de responder una por una en el camino.
 - **Escenarios de prueba antes del código**, cada uno con su medio de prueba (automatizado, entorno real o tus propias manos), y la evidencia simulada siempre declarada como simulada.
 - **Salvaguardas aplicadas, no solo escritas:** permisos que dejan correr lecturas y pruebas libremente, hooks que bloquean el push cuando la validación falla y mantienen los secretos fuera de la conversación.
 - **Perfiles de stack:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` y `generic`. El núcleo nunca nombra herramientas; los perfiles sí.
 - **Funciona más allá de Claude Code:** el `AGENTS.md` generado lo leen Codex, Cursor, GitHub Copilot y Gemini CLI.
-- **Costo bajo control:** cada rol corre en el modelo definido para él (QA en un modelo pequeño por defecto), escalando a uno más fuerte cuando una verificación tiene dudas o falla repetidamente. Presets **economy**, **balanced** y **quality**; ver [docs/es/costo.md](docs/es/costo.md).
+- **Costo bajo control:** cada rol corre en el LLM definido para él (QA en un modelo pequeño por defecto), escalando a uno más fuerte cuando una verificación tiene dudas o falla repetidamente. Presets **economy**, **balanced** y **quality**; ver [docs/es/costo.md](docs/es/costo.md).
 - **Documentación en inglés, portugués y español.** El equipo te habla en el idioma que elijas.
 
 ## Inicio rápido (Claude Code)

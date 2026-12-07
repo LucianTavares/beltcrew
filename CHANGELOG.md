@@ -4,6 +4,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+### Changed
+- READMEs (English, Portuguese and Spanish) now name what Beltcrew is in plain terms: a harness for LLM coding agents with multi-agent orchestration and LLM behavior evals.
+
 ## [0.3.0] - 2026-12-06
 
 **Updating a project from 0.2:** run `claude plugin marketplace update beltcrew` and `claude plugin update beltcrew@beltcrew` in your shell, restart Claude Code, then run `/beltcrew:update` in the project.
