@@ -6,6 +6,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ### Changed
 - READMEs (English, Portuguese and Spanish) now name what Beltcrew is in plain terms: a harness for LLM coding agents with multi-agent orchestration and LLM behavior evals.
+- Product presentation (`docs/apresentacao/beltcrew-visao-de-produto.pptx`) updated for 0.3: the Conductor chooses the mode, approvals by risk with a decision log, a new slide on cost (model per role, escalation, leaner context, estimated savings) and the roadmap with 0.3 delivered.
 
 ## [0.3.0] - 2026-12-06
 
