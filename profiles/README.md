@@ -11,7 +11,7 @@ A profile tells Beltcrew how a stack fills in the core's command roles ("test", 
 | `id`, `name` | Identifier and display name |
 | `extends` | Profiles merged before this one |
 | `detect` | Hints `/beltcrew:init` looks for (files, or `file:text` meaning the file contains the text) |
-| `commands` | `test`, `typecheck`, `lint`, `validate` run without approval; `build_real`, `audit` always need approval. `validate` must be what the pre-push hook runs |
+| `commands` | `test`, `typecheck`, `lint`, `architecture`, `validate` run without approval (`architecture` checks dependency direction between layers and is set only when the project already has the tool); `build_real`, `audit` always need approval. `validate` must be what the pre-push hook runs |
 | `real_env` | Where real-environment proof happens |
 | `platforms` | Platforms and versions to cover in scenarios |
 | `release` | `artifact`, `version_file`, `unique_build_code` (adds the version codes table), `store_notes_limit` |

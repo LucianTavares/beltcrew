@@ -6,6 +6,7 @@ commands:
   test: pytest
   typecheck: mypy . (or pyright, if configured)
   lint: ruff check .
+  architecture: <only if configured: lint-imports (import-linter contracts); otherwise none>
   validate: ruff check . && pytest
   audit: pip-audit
 # init reads pyproject.toml: use uv/poetry/hatch runners when the project uses them.

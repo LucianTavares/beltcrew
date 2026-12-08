@@ -1,6 +1,6 @@
 ---
 name: start
-description: Start a new piece of work with the Beltcrew crew. Classifies the request, proposes full or lean mode for the user to confirm, and runs Product Owner, Architect, Tech Lead and QA to produce a block proposal, then drives the approved block task by task. Use when the user asks for a new feature, fix or change in a project set up with Beltcrew.
+description: Start a new piece of work with the Beltcrew crew. Classifies the request, proposes full or lean mode for the user to confirm, and runs Product Owner, Architect, Tech Lead and QA to produce a block proposal, then drives the approved block task by task, with a code review of every task. Use when the user asks for a new feature, fix or change in a project set up with Beltcrew.
 argument-hint: <what you want built, changed or fixed>
 ---
 
@@ -27,14 +27,14 @@ Throughout, follow `AGENTS.md` section 2: take low-risk decisions yourself, the 
 ## 1. Choose the mode
 Classify the request:
 - **full** (all roles) when it is a new feature or epic, needs a design or architecture decision, is high-risk (identity, billing, data migration, backup, permissions), or touches more than one area of the system;
-- **lean** (Conductor + developer + qa) when it is a fix or small delivery in one area with no design decision.
+- **lean** (Conductor + developer + tech-lead review + qa) when it is a fix or small delivery in one area with no design decision. Lean skips the PO, the Architect and the Tech Lead's planning, never the code review.
 
 Do not ask. Pick the block id (the next one after the last block in the plan, for example `B7`), create `.beltcrew/work/<block-id>/decisions.md` from the decision log template, and record the mode as **D1** with its reason. The block proposal shows it, and the user can change it when approving. When the classification is unclear, choose **full**: it costs more, but it misses less.
 
 ## 2. Build the block proposal
 **Full mode**
 1. Delegate to `product-owner` with the request and the block id. It answers the low-risk questions itself and records them; keep its **questions for the user** for the block proposal. Go on planning with the PO's recommended answer for each.
-2. If the story involves a design decision, a new dependency or pattern, or a high-risk change, delegate to `architect`. Low-risk ADR decisions are recorded as assumed; high-risk ones go to the block proposal's questions, with the architect's recommendation.
+2. If the story involves a design decision, a new module or area while the project has no architecture ADR, a new dependency or pattern, or a high-risk change, delegate to `architect`. Low-risk ADR decisions are recorded as assumed; high-risk ones go to the block proposal's questions, with the architect's recommendation.
 3. Delegate to `tech-lead` to plan the block (moment 1), then to `qa` to review the scenarios of `block.md`.
 
 **Lean mode**
@@ -47,7 +47,7 @@ Present the proposal to the user, opening with the 2 to 4 lines of value, then t
 2. **For each task that is ready** (dependencies done):
    - delegate to `developer` with the task id. Tasks marked parallel may run at the same time, each in its own worktree (spawn the subagent with worktree isolation);
    - if the developer sends the task back, take it to `tech-lead` (lean: decide yourself). If the change alters the approved scope or goal, stop and ask the user; if not, decide, record it and go on;
-   - full mode: delegate the review to `tech-lead` (moment 3); on "changes requested", send the list back to `developer`;
+   - delegate the code review to `tech-lead` (moment 3), **in both modes**; on "changes requested", send the blocking findings back to `developer`. A blocking finding is never dropped silently: it is fixed, or accepted as an assumed decision in `decisions.md` (or taken to the user when fixing it would change scope);
    - delegate verification to `qa`; on a failed scenario, send the reproduction steps back to `developer`;
    - **batch the checks of a delivery:** when several tasks of the same delivery are done, hand them to `tech-lead` and to `qa` together in one call each, instead of one call per task. Check a task on its own when later tasks depend on it, or when it is high risk.
 3. Give the user a one or two line status after each task, not a replay of the work.
@@ -56,7 +56,7 @@ Present the proposal to the user, opening with the 2 to 4 lines of value, then t
 When every task is done, run `/beltcrew:close-block`.
 
 ## Rules
-- Never implement a whole block yourself in full mode. In lean mode you may plan, but the `developer` implements and `qa` verifies.
+- Never implement a whole block yourself in full mode. In lean mode you may plan, but the `developer` implements, `tech-lead` reviews the code and `qa` verifies.
 - Never report a result without the evidence the role returned.
 - Keep the work folder as the shared memory of the block: each role reads the previous role's file.
 - Never ask the user to confirm something low risk "just in case". If you would recommend it and it can be undone locally, do it and record it.

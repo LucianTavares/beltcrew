@@ -7,6 +7,7 @@
     "test": "{{CMD_TEST}}",
     "typecheck": "{{CMD_TYPECHECK}}",
     "lint": "{{CMD_LINT}}",
+    "architecture": "{{CMD_ARCHITECTURE}}",
     "validate": "{{CMD_VALIDATE}}"
   },
   "planFile": "{{PLAN_FILE}}",

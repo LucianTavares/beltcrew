@@ -19,7 +19,7 @@ If the project is empty or new, ask the user which stack they plan to use and go
 ## 2. Choose profiles
 Match the `detect` hints of every profile against the project. Propose the matching profiles (most specific first, for example `mobile-expo` rather than `node`). If none matches, propose `generic`. In a monorepo, propose one profile per app folder and scope area rules to each folder.
 
-Merge them: apply `extends` first (in order), then the profile itself. Replace every command with what really exists in the project (read the scripts and the package manager from the lockfile). A command that does not exist is marked "none", never invented.
+Merge them: apply `extends` first (in order), then the profile itself. Replace every command with what really exists in the project (read the scripts and the package manager from the lockfile). A command that does not exist is marked "none", never invented. The `architecture` command (a check of dependency direction between layers) is set only when the project already has that tool configured; otherwise it is "none", and the report suggests the profile's tool as an improvement (installing it is a new dependency, so it is high risk).
 
 ## 3. Ask the open decisions (one question round)
 With your question tool, ask together:
@@ -52,11 +52,12 @@ Fill every `{{PLACEHOLDER}}` from the decisions; none may remain. Merge, never o
 | --- | --- |
 | `AGENTS.md` | `core/AGENTS.base.md`. `{{VERSIONING_EXTRA}}`: when a profile has `unique_build_code: true`, add the build code rule from that profile's rules; otherwise remove the line. `{{AREA_RULES_INDEX}}`: one line per installed rule file, "`<paths>` → `.claude/rules/<file>`". `{{PROJECT_DECISIONS}}`: the decisions from step 3, dated. Remove sections that do not apply (for example UI rules in a CLI) and tell the user what was removed. |
 | `CLAUDE.md` | `core/adapters/CLAUDE.md` |
-| `.claude/settings.json` | `core/adapters/settings.json`; `{{ALLOW_VALIDATION_COMMANDS}}` becomes one `Bash(<command>:*)` entry per existing test, typecheck, lint and validate command, plus the project's low-risk local scripts (`AGENTS.md` section 2: build, dev server, format, codegen). Never allow scripts that deploy, publish, release, migrate data or install new packages. Merge with existing permissions. |
+| `.claude/settings.json` | `core/adapters/settings.json`; `{{ALLOW_VALIDATION_COMMANDS}}` becomes one `Bash(<command>:*)` entry per existing test, typecheck, lint, architecture and validate command, plus the project's low-risk local scripts (`AGENTS.md` section 2: build, dev server, format, codegen). Never allow scripts that deploy, publish, release, migrate data or install new packages. Merge with existing permissions. |
 | `.claude/rules/` | the core area rules the profiles list (`ui.md`, `backend.md`) with their `paths`, plus each profile's `rules` files |
 | `.beltcrew/config.json` | `core/adapters/config.json`, with `profiles` filled and `costPreset`, `models` from the chosen cost preset |
 | `.beltcrew/templates/` | every file in `core/templates/` (so any AI tool can use them) |
 | `.beltcrew/work/.gitkeep`, `docs/architecture/decisions/.gitkeep` | empty |
+| architecture ADR | not written by init. When the project already has code, the report suggests running the Architect once (`/beltcrew:start document the current architecture`) so reviews have a map to check against |
 | plan file | `core/templates/plan.md`; `{{VERSION_CODES_TABLE}}` becomes a "Version codes" table (code, version, branch, track, content) when a profile has unique build codes, otherwise nothing |
 | history file | a title and one line saying old records live here and are never rewritten |
 | `GEMINI.md` | `core/adapters/GEMINI.md`, only if Gemini CLI was chosen |

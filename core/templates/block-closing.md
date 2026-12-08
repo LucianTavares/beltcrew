@@ -2,7 +2,9 @@
 
 **Changes:** <files and behavior, per delivery>
 
-**Results:** full suite <N passed / failures>, type check <ok>, lint <ok>
+**Results:** full suite <N passed / failures>, type check <ok>, lint <ok>, architecture check <ok / not configured>
+
+**Code review:** <tasks reviewed, blocking findings fixed, findings accepted (with their decision line)>
 
 **Scenarios**
 - ✅ S1 <scenario> — automated test
