@@ -59,7 +59,7 @@ Uma **estimativa, não uma medição**: um bloco no modo completo com 4 tasks em
 | 0.3 **balanced** | 12 | cerca de US$ 3,50 | cerca de 35% menos |
 | 0.3 **economy** | 12 | cerca de US$ 1,70 | cerca de 65% menos |
 
-O modo enxuto não tem Product Owner nem Tech Lead, então a fatia do QA é maior e o preset balanced economiza proporcionalmente mais. Escalonamentos devolvem parte do custo quando acontecem; espere-os numa minoria das tasks. Numa assinatura do Claude, as mesmas proporções valem para seus limites de uso em vez de dólares.
+O modo enxuto não tem Product Owner e chama o Tech Lead só para a revisão de código (cerca de 15k tokens de entrada por task ou entrega, a partir da próxima versão), então a fatia do QA é maior e o preset balanced economiza proporcionalmente mais. Escalonamentos devolvem parte do custo quando acontecem; espere-os numa minoria das tasks. Numa assinatura do Claude, as mesmas proporções valem para seus limites de uso em vez de dólares.
 
 Para conferir no seu projeto, compare o custo ou o uso de dois blocos parecidos, antes e depois, por exemplo com `/cost` no Claude Code ou na página de uso do Console.
 

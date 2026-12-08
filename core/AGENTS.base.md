@@ -25,7 +25,7 @@ Before acting on a decision or a command, classify its risk. **Low risk: decide,
 
 Examples: choosing lean or full mode; names, file layout, which existing library or pattern to use; how to test; answering an open question with the option the crew would recommend when any reasonable answer fits the goal; running project scripts, local builds, emulators, local servers, code generators and formatters; installing from the existing lockfile; editing tracked files by script; deleting files created in this block; retrying a failed command after fixing the cause.
 
-Take the option you would recommend, do it, and add one line to `.beltcrew/work/<block-id>/decisions.md` (template `{{TEMPLATES_DIR}}/decision-log.md`): what was decided, why, the alternative left out, how to reverse it. Reading and validation commands (`cat`, `sed -n`, `head`, `tail`, `grep`, `ls`, `wc`, `git status`, `git diff`, `git log`, `git show`, `{{CMD_TEST}}`, `{{CMD_TYPECHECK}}`, `{{CMD_LINT}}`, `{{CMD_VALIDATE}}`) are not recorded. Report their results faithfully.
+Take the option you would recommend, do it, and add one line to `.beltcrew/work/<block-id>/decisions.md` (template `{{TEMPLATES_DIR}}/decision-log.md`): what was decided, why, the alternative left out, how to reverse it. Reading and validation commands (`cat`, `sed -n`, `head`, `tail`, `grep`, `ls`, `wc`, `git status`, `git diff`, `git log`, `git show`, `{{CMD_TEST}}`, `{{CMD_TYPECHECK}}`, `{{CMD_LINT}}`, `{{CMD_ARCHITECTURE}}`, `{{CMD_VALIDATE}}`) are not recorded. Report their results faithfully.
 
 **High risk** means any of these:
 - **irreversible or costly to undo:** deleting files or data the crew did not create, data migrations, rewriting git history, touching production data;
@@ -73,14 +73,14 @@ Work is done by a crew of roles. In Claude Code they are subagents; in other too
 | Conductor (main conversation) | Mode choice, decision log, block proposal, block closing; talks to the user | Implements a block on its own in full mode |
 | Product Owner | Story: value, acceptance criteria, out of scope, weight | Edits code |
 | Architect (only for design decisions or high risk) | ADR in `docs/architecture/decisions/` | Implements |
-| Tech Lead | Block plan, test scenarios with QA, tasks, review of each task | Dictates step-by-step implementation |
+| Tech Lead | Block plan, test scenarios with QA, tasks, code review of each task against section 19 and the area rules | Dictates step-by-step implementation |
 | Developer (full-cycle) | Code, tests, release notes, rollback and monitoring notes, task evidence | Changes approved scope silently |
 | QA | Scenario report: covered, by which means, pending; manual walkthrough for the user | Edits production code |
 
-- **Mode is chosen per task by the Conductor** and recorded as an assumed decision. There is no default. **Full** (all roles) for a new feature or epic, an architecture decision, a high-risk change (identity, billing, data migration, backup) or work across more than one area; **lean** (Conductor + Developer + QA) for a small fix or delivery in one area without design decisions. The block proposal states the mode and why in one line; the user can change it when approving.
+- **Mode is chosen per task by the Conductor** and recorded as an assumed decision. There is no default. **Full** (all roles) for a new feature or epic, an architecture decision, a high-risk change (identity, billing, data migration, backup) or work across more than one area; **lean** (Conductor + Developer + Tech Lead review + QA) for a small fix or delivery in one area without design decisions. In lean mode the Conductor plans and writes the tasks, but the Tech Lead still reviews the code: no mode ships code nobody else reviewed. The block proposal states the mode and why in one line; the user can change it when approving.
 - **Tasks:** after block approval, the Tech Lead splits each delivery into tasks using `{{TEMPLATES_DIR}}/task.md`. A task says *what* to deliver and *how to verify it*, never the step-by-step. Independent tasks touching different files may run in parallel.
 - The Developer may send a task back to the Tech Lead with a reason. If the change alters the approved scope, it is high risk and goes to the user.
-- Each block has a work folder, `.beltcrew/work/<block-id>/`, holding `story.md`, `block.md`, `tasks.md`, `decisions.md` and `qa-report.md`. Every role may append to `decisions.md`. ADRs live in `docs/architecture/decisions/`.
+- Each block has a work folder, `.beltcrew/work/<block-id>/`, holding `story.md`, `block.md`, `tasks.md`, `decisions.md`, `reviews.md` and `qa-report.md`. Every role may append to `decisions.md`. ADRs live in `docs/architecture/decisions/`.
 - Only the Tech Lead writes to the plan file and the tasks. Each role reads the previous role's artifact, not a summary from memory.
 
 **Why:** separating who writes from who verifies is what catches errors. Fixed artifacts keep information from getting lost between roles. Full-cycle ownership (Netflix model) avoids hand-off queues: QA and Tech Lead verify independently, they do not take the work over.
@@ -88,8 +88,8 @@ Work is done by a crew of roles. In Claude Code they are subagents; in other too
 ## 6. Definition of Ready and Definition of Done
 
 - **A block is ready** when it has: value summary, acceptance criteria, out-of-scope list, test scenarios each with a verification means, stop points, and the user's approval.
-- **A task is done** when: targeted tests pass; its scenarios have evidence (simulated evidence declared as simulated); release, rollback and monitoring notes exist when relevant; the Tech Lead reviewed it; the plan line is updated.
-- **A block is done** when: all tasks are done; the full suite, type check and lint pass; QA reported every scenario; real-environment proof was done if the block closes a milestone.
+- **A task is done** when: targeted tests pass; its scenarios have evidence (simulated evidence declared as simulated); release, rollback and monitoring notes exist when relevant; the Tech Lead's code review (section 19) has no open blocking finding; the plan line is updated.
+- **A block is done** when: all tasks are done; the full suite, type check, lint and the architecture check (when configured) pass; QA reported every scenario; real-environment proof was done if the block closes a milestone.
 
 **Why:** "done" without a shared definition is how unfinished work gets reported as finished.
 
@@ -191,6 +191,23 @@ When you notice a possible improvement to the process (flow, CI, build, versioni
 - Each role runs on the model set for it in `.beltcrew/config.json` (`models`). A cheaper model never decides alone that a failure is real or that work is done when it is unsure: it says so, and the Conductor escalates to `escalation.model`.
 
 **Why:** development with the crew on a real app felt expensive. Reviewing where the tokens went, most of the avoidable spend was repeated context, not thinking: the same rules read twice by every role, whole folders read to find one function, full test logs carried between roles, and the same tests run three times per task. Removing repeats lowers cost without removing any check.
+
+## 19. Code quality and architecture
+
+Working code is not enough: the next change must be cheap and safe. These rules apply to all code; the area rules (`B*` for backend, `U*` for UI, and the profile's rules) add to them.
+
+- **Q1. Follow the project's architecture.** The architecture ADR in `docs/architecture/decisions/` (layers, folders, dependency direction, module boundaries) is the map. New code goes where the map says. When there is no such ADR and a block adds a new module or area, the Architect writes one first. Changing the architecture is a design decision: it needs an ADR.
+- **Q2. Names tell intent.** Names of variables, functions, classes and files say what and why in the domain's language, without abbreviations or type noise. A comment explains *why*, never repeats *what* the code says.
+- **Q3. Small units, one level of abstraction.** A function does one thing; a module has one reason to change. Prefer early returns to deep nesting; split code when it mixes levels (business rule next to string formatting).
+- **Q4. No duplication of knowledge.** One rule, constant or query lives in one place. Before writing a helper, search for an existing one.
+- **Q5. Simple beats clever.** The simplest design that meets the acceptance criteria. Every extra layer, pattern, abstraction or dependency names the problem it solves; speculative generality is a finding.
+- **Q6. Explicit errors.** Errors are handled where they can be handled and propagated with context otherwise; never swallowed, never replaced by a fake success.
+- **Q7. Tested through behavior.** New behavior is covered by tests at the right level (section 8); code that is hard to test is a design smell to fix, not to skip.
+- **Q8. Leave no debris.** No dead code, commented-out code, debug output, unresolved `TODO` without a task, or unused dependency.
+
+**Review.** The Developer checks their own diff against these rules and the matching area rules before handing it over. The Tech Lead then reviews every task, in both modes, using `{{TEMPLATES_DIR}}/code-review.md`: each finding cites the rule ID, the file and line, and is **blocking** (breaks a rule, the architecture ADR or a criterion) or a **suggestion**. A task with an open blocking finding goes back to the Developer. A finding the crew decides to accept stays visible as an assumed decision. When the profile has an architecture check command, it runs with the lint.
+
+**Why:** the crew used to review only "does it pass the tests and the Definition of Done". Code that worked but put business rules in controllers, duplicated state in components or added layers nobody needed passed review, and each next block paid for it. A short list with IDs gives the reviewer something concrete to check and the Developer something concrete to fix.
 
 ## Area rules
 

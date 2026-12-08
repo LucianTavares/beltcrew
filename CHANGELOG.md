@@ -4,7 +4,21 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+**Updating a project:** run `/beltcrew:update`. It proposes the new rules in `AGENTS.md` (section 19), `.claude/rules/backend.md` and `ui.md`, the `code-review.md` template and the `architecture` command in the config.
+
+### Added
+- **Code review against architecture and quality rules, in every mode.** New `AGENTS.md` section 19 (`Q1`–`Q8`: follow the architecture ADR, names, small units, no duplicated knowledge, simple over clever, explicit errors, tested behavior, no debris). The Tech Lead reviews every task against it and the area rules with the new `code-review.md` template, writing to `.beltcrew/work/<block-id>/reviews.md`; each finding cites a rule ID and is blocking or a suggestion. A blocking finding is fixed or recorded as an assumed decision.
+- Backend rules are now numbered (`B1`–`B13`) and spell out Clean Architecture (dependencies point inward, no framework in the domain, one use case per action, mapping at the boundary, transactions in the use case), SOLID, when to use design patterns (Repository, Adapter, Strategy, Factory, Decorator, Observer) and when a pattern is over-engineering, plus timeouts, idempotency and N+1.
+- UI rules are numbered (`U1`–`U12`): componentization, logic out of the markup, design system reuse, state scope and single source of truth, loading/empty/error states, semantic accessibility and keyboard use (WCAG 2.2 AA), and render performance.
+- Next.js rules `N4`–`N6`: Server Components by default, small client boundaries, initial data fetched on the server, mutations through the application layer.
+- **Architecture baseline ADR:** when a block adds a module and the project has no architecture ADR, the Architect writes one first (layers, boundaries, where rules, adapters, components and state live, recurring patterns).
+- Optional `architecture` command (dependency direction between layers) in the config and profiles, run at block closing when the project already has the tool.
+- Behavior scenarios E25–E30.
+
 ### Changed
+- **Lean mode now includes the Tech Lead's code review** (Conductor + Developer + Tech Lead review + QA). It costs one review call per task or delivery; before, lean tasks shipped with no code review.
+- The Developer checks their own diff against the quality and area rules before handing over, and searches for an existing helper or component before writing one.
+- Task Definition of Done, block closing and PR template include the code review result.
 - READMEs (English, Portuguese and Spanish) now name what Beltcrew is in plain terms: a harness for LLM coding agents with multi-agent orchestration and LLM behavior evals.
 - Product presentation (`docs/apresentacao/beltcrew-visao-de-produto.pptx`) updated for 0.3: the Conductor chooses the mode, approvals by risk with a decision log, a new slide on cost (model per role, escalation, leaner context, estimated savings) and the roadmap with 0.3 delivered.
 

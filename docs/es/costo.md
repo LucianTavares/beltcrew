@@ -59,7 +59,7 @@ Una **estimación, no una medición**: un bloque en modo completo con 4 tareas e
 | 0.3 **balanced** | 12 | unos US$ 3,50 | cerca de 35% menos |
 | 0.3 **economy** | 12 | unos US$ 1,70 | cerca de 65% menos |
 
-El modo ligero no tiene Product Owner ni Tech Lead, así que la parte de QA es mayor y el preset balanced ahorra proporcionalmente más. Los escalados devuelven parte del costo cuando ocurren; espéralos en una minoría de tareas. Con una suscripción de Claude, las mismas proporciones aplican a tus límites de uso en lugar de dólares.
+El modo ligero no tiene Product Owner y llama al Tech Lead solo para la revisión de código (unos 15k tokens de entrada por tarea o entrega, desde la próxima versión), así que la parte de QA es mayor y el preset balanced ahorra proporcionalmente más. Los escalados devuelven parte del costo cuando ocurren; espéralos en una minoría de tareas. Con una suscripción de Claude, las mismas proporciones aplican a tus límites de uso en lugar de dólares.
 
 Para comprobarlo en tu proyecto, compara el costo o el uso de dos bloques parecidos, antes y después, por ejemplo con `/cost` en Claude Code o en la página de uso de la Console.
 

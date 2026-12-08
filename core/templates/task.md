@@ -7,7 +7,7 @@
 - [ ] targeted tests passing
 - [ ] scenarios above with evidence (simulated evidence declared as simulated)
 - [ ] release, rollback and monitoring notes, when relevant
-- [ ] reviewed by the Tech Lead
+- [ ] code reviewed by the Tech Lead against `AGENTS.md` section 19 and the area rules, no open blocking finding
 **Status:** to do | in progress | in review | returned | done
 **Evidence:** <filled in by the Developer when finishing>
 **Returned because:** <filled in by the Developer if sent back>

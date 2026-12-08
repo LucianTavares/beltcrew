@@ -6,6 +6,7 @@ commands:
   test: <ask the user>
   typecheck: <ask the user, or none>
   lint: <ask the user, or none>
+  architecture: <ask the user: a tool that checks dependencies between layers, or none>
   validate: <ask the user: the command the pre-push hook or CI runs>
   build_real: <ask the user>
   audit: <ask the user, or none>

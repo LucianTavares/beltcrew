@@ -6,6 +6,7 @@ commands:
   test: npm test
   typecheck: npm run typecheck
   lint: npm run lint
+  architecture: <only if configured, e.g. npx depcruise src (dependency-cruiser) or eslint-plugin-boundaries in lint; otherwise none>
   validate: npm run validate
   audit: npm audit --omit=dev
 # init reads package.json scripts and the lockfile: use pnpm/yarn/bun equivalents and only scripts that exist.

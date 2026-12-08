@@ -59,7 +59,7 @@ An **estimate, not a measurement**: one full-mode block with 4 tasks in 2 delive
 | 0.3 **balanced** | 12 | about $3.50 | about 35% less |
 | 0.3 **economy** | 12 | about $1.70 | about 65% less |
 
-Lean mode has no Product Owner or Tech Lead, so QA's share is larger and the balanced preset saves proportionally more there. Escalations add cost back when they happen; expect them on a minority of tasks. On a Claude subscription the same ratios apply to your usage limits instead of dollars.
+Lean mode has no Product Owner and calls the Tech Lead only for the code review (about 15k tokens in per task or delivery, since the next version), so QA's share is larger and the balanced preset saves proportionally more there. Escalations add cost back when they happen; expect them on a minority of tasks. On a Claude subscription the same ratios apply to your usage limits instead of dollars.
 
 To check on your own project, compare the cost or usage of two similar blocks before and after, for example with `/cost` in Claude Code or your Console usage page.
 
