@@ -19,6 +19,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 - **Lean mode now includes the Tech Lead's code review** (Conductor + Developer + Tech Lead review + QA). It costs one review call per task or delivery; before, lean tasks shipped with no code review.
 - The Developer checks their own diff against the quality and area rules before handing over, and searches for an existing helper or component before writing one.
 - Task Definition of Done, block closing and PR template include the code review result.
+- Product presentation (`docs/apresentacao/beltcrew-visao-de-produto.pptx`): new slide on the architecture and quality review (backend rules, design patterns, UI rules, review findings by rule ID); lean mode shows the Tech Lead review; the init table lists the review template and `reviews.md`; the roadmap marks the review as already on main.
 - READMEs (English, Portuguese and Spanish) now name what Beltcrew is in plain terms: a harness for LLM coding agents with multi-agent orchestration and LLM behavior evals.
 - Product presentation (`docs/apresentacao/beltcrew-visao-de-produto.pptx`) updated for 0.3: the Conductor chooses the mode, approvals by risk with a decision log, a new slide on cost (model per role, escalation, leaner context, estimated savings) and the roadmap with 0.3 delivered.
 
