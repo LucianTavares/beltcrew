@@ -1,48 +1,76 @@
+<div align="center">
+
 # Beltcrew
+
+**Turn Claude Code into a full engineering crew: PO, Architect, Tech Lead, Developer and QA.**<br>
+You approve the scope once. The crew plans, builds, reviews and tests, and nothing is called done without evidence.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/github/v/tag/LucianTavares/beltcrew?label=version&color=informational)](CHANGELOG.md)
+[![Checks](https://github.com/LucianTavares/beltcrew/actions/workflows/check.yml/badge.svg)](https://github.com/LucianTavares/beltcrew/actions/workflows/check.yml)
+[![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757)](#quick-start)
+[![Works with](https://img.shields.io/badge/also_works_with-Codex_·_Cursor_·_Copilot_·_Gemini_CLI-555)](#works-beyond-claude-code)
+[![GitHub stars](https://img.shields.io/github/stars/LucianTavares/beltcrew?style=social)](https://github.com/LucianTavares/beltcrew/stargazers)
 
 **English** · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-> A crew on the production belt: specialists working in one continuous line, from request to production, with a check at every stage.
+<img src="docs/assets/demo.svg" alt="Beltcrew demo: install the plugin, run /beltcrew:init, then /beltcrew:start delivers a block task by task with code review and QA" width="860">
 
-An open-source, stack-agnostic harness for LLM coding agents. Start any project with an AI crew that is ready to work the way a good team works.
+<sub>Illustrative session, shortened. Real output is longer and in the language you choose.</sub>
 
-Beltcrew turns your AI coding assistant into a crew: **Product Owner, Architect, Tech Lead, full-cycle Developer and QA**. You approve the scope of a block of work **once**; the crew plans, splits it into tasks, implements, reviews and verifies, and only stops for what really needs you. Nothing is reported as done without evidence.
+</div>
 
-It started as a working method refined over months of building mobile apps with Claude Code. Every rule carries the reason it exists, often an incident it prevents.
-
-## What you get
-
-- **Multi-agent LLM orchestration:** a crew of five roles as Claude Code subagents, each with its own small, focused context, and a Conductor (your main conversation) that chooses the mode for each task, **full** or **lean**, and shows it in the block proposal.
-- **Blocks approved once.** Scope is approved, not every step. The crew stops only for what is irreversible, external or changes the goal, and failures it cannot solve.
-- **Assumed decisions, reviewed at the end.** Low-risk choices (reversible, local, inside the goal) are taken the way the crew would recommend and recorded with the reason and how to reverse them. You review the list at the block closing and in the PR, instead of answering each one along the way.
-- **Code review against architecture and quality rules** on every task, in both modes: Clean Architecture and SOLID on the backend, componentization, state, accessibility and performance on the UI, design patterns only where they solve a named problem. Findings cite a rule ID; blocking ones are fixed or listed for your review.
-- **Test scenarios before code**, each with how it will be proven (automated, real environment, or your own hands), and simulated evidence always labeled as such.
-- **Guardrails that are enforced, not just written:** permissions that let reading and tests run freely, hooks that block a push when validation fails, and keep secrets out of the conversation.
-- **Stack profiles:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` and `generic`. The core never names a tool; profiles do.
-- **Works beyond Claude Code:** the generated `AGENTS.md` is read by Codex, Cursor, GitHub Copilot and Gemini CLI.
-- **Cost under control:** each role runs on the LLM set for it (QA on a small model by default), escalating to a stronger one when a check is unsure or fails repeatedly. Presets **economy**, **balanced** and **quality**; see [docs/en/cost.md](docs/en/cost.md).
-- **Docs in English, Portuguese and Spanish.** The crew talks to you in the language you choose.
-
-## Quick start (Claude Code)
+## Quick start
 
 ```bash
-# 1. Add the marketplace and install the plugin
 claude plugin marketplace add LucianTavares/beltcrew
 claude plugin install beltcrew@beltcrew
+```
 
-# 2. In your project, start Claude Code and run
+Then, inside Claude Code, in any project (new or existing):
+
+```text
 /beltcrew:init
-
-# 3. Ask for something
 /beltcrew:start add a login screen with email and password
 ```
 
 `/beltcrew:init` detects your stack, shows a preview, and writes nothing until you approve. It never commits.
 
+## Why Beltcrew
+
+AI coding agents are fast, but left alone they skip the parts a good team never skips. Beltcrew puts those parts back, without making you babysit every step.
+
+| Without a harness | With Beltcrew |
+| --- | --- |
+| You re-explain your rules in every session | `AGENTS.md`, area rules and stack profiles load every time |
+| The agent asks about everything, or about nothing | You approve the block **once**; it stops only for what is irreversible, external or changes the goal |
+| "Done!" with no proof | Test scenarios written before code, verified by QA, simulated evidence always labeled |
+| Code nobody reviewed | A Tech Lead review on every task, each finding citing a rule (Clean Architecture, SOLID, a11y, performance) |
+| Small choices made silently | Low-risk decisions recorded with the reason and how to undo them, listed in the PR |
+| Every call on the biggest model | A model per role (QA on a small one), escalating only when a check is unsure or keeps failing |
+| A `git push` with broken tests, or a secret in the chat | Hooks that block the push when validation fails and keep secrets out of the conversation |
+
+It started as a working method refined over months of building mobile apps with Claude Code. Every rule carries the reason it exists, often an incident it prevents.
+
+## What you get
+
+- **A crew of five roles** as Claude Code subagents, each with a small, focused context, and a Conductor (your main conversation) that picks **full** or **lean** mode for each request.
+- **Blocks approved once.** Scope is approved, not every step.
+- **Assumed decisions, reviewed at the end**, in the block closing and in the PR.
+- **Code review against architecture and quality rules** on every task, in both modes.
+- **Test scenarios before code**, each with how it will be proven: automated, real environment, or your own hands.
+- **Guardrails that are enforced, not just written:** permissions, pre-push validation, secret protection.
+- **Stack profiles:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` and `generic`. The core never names a tool; profiles do.
+- **Cost under control:** presets **economy**, **balanced** and **quality**; see [docs/en/cost.md](docs/en/cost.md).
+- **Docs in English, Portuguese and Spanish.** The crew talks to you in the language you choose.
+
+### Works beyond Claude Code
+
+The generated `AGENTS.md` is read by Codex, Cursor, GitHub Copilot and Gemini CLI. In those tools there are no subagents, so the assistant plays each role in turn.
+
 ### Update
 
 ```bash
-# In your shell
 claude plugin marketplace update beltcrew
 claude plugin update beltcrew@beltcrew
 ```
@@ -87,7 +115,11 @@ docs/        en, pt-BR, es
 
 ## Status
 
-Early version (0.1). Tried first on mobile apps with Expo. Feedback and new profiles are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Version 0.3. Tried first on mobile apps with Expo, now with profiles for web, APIs, Python and Go. Feedback and new profiles are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Like it? Give it a star ⭐
+
+If Beltcrew saves you a review round or catches one bug before production, a [star on GitHub](https://github.com/LucianTavares/beltcrew/stargazers) helps other developers find it. Issues with what worked and what did not are just as welcome.
 
 ## Contributing and security
 

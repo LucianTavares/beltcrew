@@ -16,6 +16,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 - Behavior scenarios E25–E30.
 
 ### Changed
+- READMEs (English, Portuguese and Spanish) rewritten for first-time visitors: a one-line pitch, badges, an animated demo of `init` and a delivered block (`docs/assets/demo.svg`), a short quick start, a "Why Beltcrew" comparison table and a closing ask for a star. Getting-started guides no longer say the repository is private.
 - **Lean mode now includes the Tech Lead's code review** (Conductor + Developer + Tech Lead review + QA). It costs one review call per task or delivery; before, lean tasks shipped with no code review.
 - The Developer checks their own diff against the quality and area rules before handing over, and searches for an existing helper or component before writing one.
 - Task Definition of Done, block closing and PR template include the code review result.
