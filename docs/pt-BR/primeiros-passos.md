@@ -5,7 +5,6 @@
 claude plugin marketplace add LucianTavares/beltcrew
 claude plugin install beltcrew@beltcrew
 ```
-Enquanto o repositório for privado, suas credenciais do GitHub precisam ter acesso a ele.
 
 Para testar uma cópia local sem instalar: `claude --plugin-dir /caminho/para/beltcrew`.
 
