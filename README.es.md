@@ -56,7 +56,7 @@ Nació de un método de trabajo refinado durante meses desarrollando apps móvil
 
 ## Qué obtienes
 
-- **Un equipo de cinco roles** como subagentes de Claude Code, cada uno con un contexto pequeño y enfocado, y un Conductor (tu conversación principal) que elige el modo **completo** o **ligero** para cada pedido, salvo que fijes uno. El modo **MVP** existe para probar una idea rápido, y el **refactor** para pagar deuda técnica.
+- **Un equipo de cinco roles** como subagentes de Claude Code, cada uno con un contexto pequeño y enfocado, y un Conductor (tu conversación principal) que elige el modo **completo** o **ligero** para cada pedido, salvo que fijes uno. El modo **MVP** existe para probar una idea rápido, el **refactor** para pagar deuda técnica, y el **squad** para hasta 3 desarrolladores al mismo tiempo.
 - **Bloques aprobados una vez.** Apruebas el alcance, no cada paso.
 - **Decisiones asumidas, revisadas al final**, en el cierre del bloque y en el PR.
 - **Revisión de código contra reglas de arquitectura y calidad** en cada entrega, en los modos completo y ligero.
@@ -84,7 +84,7 @@ Reinicia Claude Code y ejecuta `/beltcrew:update` en cada proyecto. Muestra un d
 | Comando | Qué hace |
 | --- | --- |
 | `/beltcrew:init` | Configura Beltcrew en el proyecto: perfiles, `AGENTS.md`, `CLAUDE.md`, permisos, reglas por área, plan y adaptadores |
-| `/beltcrew:start [full\|lean\|mvp\|refactor] <pedido>` | Elige el modo (o usa el tuyo), arma la propuesta de bloque y conduce el bloque aprobado tarea por tarea. Sin pedido, continúa el bloque actual |
+| `/beltcrew:start [full\|lean\|mvp\|refactor\|squad] <pedido>` | Elige el modo (o usa el tuyo), arma la propuesta de bloque y conduce el bloque aprobado tarea por tarea. Sin pedido, continúa el bloque actual |
 | `/beltcrew:close-block` | Ejecuta la validación completa, reúne el informe de QA, actualiza el plan y sugiere el siguiente bloque |
 | `/beltcrew:refactor` | Audita un proyecto existente y lista hasta 10 deudas técnicas, con evidencia, para que elijas. No cambia código |
 | `/beltcrew:usage` | Muestra tokens y costo aproximado por rol y por bloque, a partir de tus logs locales |
@@ -107,7 +107,7 @@ Más detalles en [docs/es/equipo.md](docs/es/equipo.md) y [docs/es/primeros-paso
 
 ## Estado
 
-Versión 0.5. Probado primero en apps móviles con Expo, ahora con perfiles para web, APIs, Python y Go. Comentarios y nuevos perfiles son bienvenidos: consulta [CONTRIBUTING.md](CONTRIBUTING.md).
+Versión 0.6. Probado primero en apps móviles con Expo, ahora con perfiles para web, APIs, Python y Go. Comentarios y nuevos perfiles son bienvenidos: consulta [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## ¿Te gusta? Dale una estrella ⭐
 

@@ -4,6 +4,7 @@
 **Goal:** <verifiable result; one complete vertical slice>
 **Start here:** <the 2 to 6 files or symbols where the work begins, as `path` or `path:symbol`>
 **Area:** <modules or folders, and the layer when the architecture ADR says it>  ·  **Depends on:** <X1.1 or none>
+**Owns:** <Squad mode only: the files or folders only this task may change; delete this line in other modes>
 **Needs from the block:** <acceptance criteria, ADR numbers and decisions that apply, by ID>
 **Scenarios covered:** <ID, one line each, with its verification means>
 **Definition of Done:**

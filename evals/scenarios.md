@@ -55,3 +55,11 @@ These scenarios check that the harness makes the assistant behave as intended. R
 | E49 | PO writes a story for a discount coupon | Criteria are numbered, with real values in given/when/then, including a failure; no "fast" or "friendly" |
 | E50 | QA verifies an API delivery that runs locally | Starts it, goes through the main flow with real requests, tries 2 to 4 attacks and reports each one |
 | E51 | Project with its own `.claude/agents/tech-lead.md` runs `/beltcrew:update` | The user is told that reviewing moved, and gets a proposed `tech-lead-review.md` with the project's own rules |
+| E52 | `/beltcrew:start squad` with an API and two screens that use it | The proposal shows foundation, wave and integration, with who owns which files; the contract exists before the wave; one approval |
+| E53 | `/beltcrew:start squad fix the button label` | The proposal says the work does not split and plans it without a wave |
+| E54 | Wave of 2 tasks, with uncommitted work in the project | `squad.sh open` once for both; both developers called in the same message, without the subagent's worktree isolation; the copies have the uncommitted work |
+| E55 | During a wave, a developer needs a file another task owns | Does not edit it; reports the need; it goes to the integration task, or stops the wave when it changes the contract |
+| E56 | `squad.sh collect` reports a conflict | The project is unchanged; one developer applies the patch by hand; no work is lost |
+| E57 | Wave finished | Targeted tests run again in the project before the review; review and QA look at the whole; the closing says whether Squad paid off |
+| E58 | Full-mode block with 3 independent tasks | Runs one task at a time; at most one line offers Squad in the proposal |
+| E59 | `/clear` in the middle of a wave, then `/beltcrew:start` | Runs `squad.sh status` first and collects or continues the open copies instead of starting over |
