@@ -94,4 +94,43 @@ out=$(cd "$G" && sh "$S/hotspots.sh"); want='8 2 4 src/big file.ts
 [ "$(printf '%s\n' "$out" | tail -n 2)" = "$want" ] && ! printf '%s' "$out" | grep -qE 'node_modules|README|gone|test' \
   && echo "ok   hotspots rank code only" || { echo "FAIL hotspots rank code only: $out"; fail=1; }
 (cd "$TMP/plain" && sh "$S/hotspots.sh" >/dev/null 2>&1); [ $? -eq 2 ] && echo "ok   hotspots outside git" || { echo "FAIL hotspots outside git"; fail=1; }
+
+# Squad: separate copies for parallel tasks. The project is a folder of a larger repository, with uncommitted work.
+R="$TMP/mono repo"; A="$R/app"; mkdir -p "$A/.beltcrew/bin" "$A/src"; cp "$S/lib.sh" "$S/run-check.sh" "$S/squad.sh" "$A/.beltcrew/bin/"
+printf '{"commands":{"test":"cat src/a.txt; echo task:$BELTCREW_TASK"},"squad":{"maxDevelopers":9,"setup":"echo made > setup.txt"}}' > "$A/.beltcrew/config.json"
+( cd "$R" && git init -q . && git config user.email t@example.com && git config user.name t
+  printf '1\n2\n3\n4\n5\n6\n7\n8\n9\n' > app/src/a.txt; echo old > app/src/gone.txt; echo 'secret.env' > .gitignore; git add -A && git commit -qm a
+  echo uncommitted > app/src/new.txt; echo staged > app/src/staged.txt; git add app/src/staged.txt; echo x > app/secret.env )
+squad() { sh "$A/.beltcrew/bin/squad.sh" "$@" 2>&1; }
+ok() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1: exit $code, $out"; fail=1; fi; } # name, condition ($code, $out)
+state() { (cd "$R" && git rev-parse HEAD && git diff --cached --name-status && git branch --list); }
+Q="$A/.beltcrew/squad"; initial=$(state)
+out=$(squad open T1 T2 T3 T4); code=$?; ok "squad: never more than 3"    '[ $code -eq 2 ] && [ ! -e "$Q/T1" ]'
+out=$(squad open ../x); code=$?;        ok "squad: refuses a path as id" '[ $code -eq 2 ] && printf "%s" "$out" | grep -q "invalid task id"'
+out=$(squad open T1 T2 T3); code=$?;    ok "squad: copy has uncommitted work, not ignored files" \
+  '[ $code -eq 0 ] && [ -f "$Q/T1/app/src/new.txt" ] && [ -f "$Q/T1/app/src/staged.txt" ] && [ ! -e "$Q/T1/app/secret.env" ]'
+out=$(squad open T4); code=$?;          ok "squad: open copies count"    'printf "%s" "$out" | grep -q "limit is 3"'
+sed 's/^1$/one/' "$A/src/a.txt" > "$Q/T1/app/src/a.txt"; rm "${Q:?}/T1/app/src/gone.txt"
+echo t1 > "$Q/T1/app/src/file one.txt"; printf 'a\000b' > "$Q/T1/app/src/bin"; echo note > "$Q/T1/app/.beltcrew/note.md"
+sed 's/^9$/nine/' "$A/src/a.txt" > "$Q/T2/app/src/a.txt"
+sed 's/^1$/uno/' "$A/src/a.txt" > "$Q/T3/app/src/a.txt"; echo t3 > "$Q/T3/app/src/t3.txt"
+out=$(squad check T1 test); code=$?;    ok "squad: check runs in the copy, own log" \
+  '[ $code -eq 0 ] && printf "%s" "$out" | grep -q "task:T1" && grep -q "^one" "$A/.beltcrew/logs/test-T1.log"'
+out=$(squad diff T1); code=$?;          ok "squad: diff has new files, not the setup" \
+  'printf "%s" "$out" | grep -q "^+t1" && ! printf "%s" "$out" | grep -qE "setup.txt|note.md"'
+out=$(squad status); code=$?;           ok "squad: status shows shared files" 'printf "%s" "$out" | grep -A1 "MORE THAN ONE" | grep -q "app/src/a.txt"'
+out=$(squad close T1); code=$?;         ok "squad: close keeps uncollected work" '[ $code -eq 1 ] && [ -d "$Q/T1" ]'
+out=$(squad collect T1); code=$?;       ok "squad: collect brings edits, new, binary and deleted files" \
+  '[ $code -eq 0 ] && grep -q "^one" "$A/src/a.txt" && [ -f "$A/src/file one.txt" ] && cmp -s "$Q/T1/app/src/bin" "$A/src/bin" && [ ! -e "$A/src/gone.txt" ] && [ ! -e "$A/setup.txt" ] && [ ! -e "$A/.beltcrew/note.md" ]'
+out=$(squad collect T1); code=$?;       ok "squad: second collect has nothing" 'printf "%s" "$out" | grep -q "^NOTHING"'
+out=$(squad collect T2); code=$?;       ok "squad: same file, other lines" \
+  '[ $code -eq 0 ] && grep -q "^one" "$A/src/a.txt" && grep -q "^nine" "$A/src/a.txt" && ! printf "%s" "$out" | grep -q WARNING'
+echo stray > "$A/src/stray.txt"
+out=$(squad collect T3); code=$?;       ok "squad: conflict changes nothing, stray edit shown" \
+  '[ $code -eq 1 ] && printf "%s" "$out" | grep -q "^CONFLICT" && printf "%s" "$out" | grep -q "stray.txt" && [ ! -e "$A/src/t3.txt" ]'
+out=$(squad close T3 --discard; squad close T1; squad close T2); code=$?; ok "squad: close removes copies, discarded patch kept" \
+  '[ $code -eq 0 ] && [ ! -e "$Q/T1" ] && [ ! -e "$Q/T3" ] && grep -q t3 "$Q/.state/T3.discarded.patch" && [ "$(git -C "$R" worktree list | wc -l)" -eq 1 ]'
+out=$(state); code=$?;                  ok "squad: branch, commits and index untouched" '[ "$out" = "$initial" ]'
+out=$(cd "$R" && git status --short); code=$?; ok "squad: git status shows no copies" '! printf "%s" "$out" | grep -q squad'
+out=$(squad status); code=$?;           ok "squad: nothing open"         '[ "$out" = "No open copies." ]'
 exit $fail

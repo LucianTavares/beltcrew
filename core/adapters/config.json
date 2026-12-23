@@ -28,6 +28,10 @@
     "model": "opus",
     "afterFailedChecks": 2
   },
+  "squad": {
+    "maxDevelopers": 3,
+    "setup": "{{SQUAD_SETUP}}"
+  },
   "validateBeforePush": true,
   "blockScriptEdits": false,
   "protectSecrets": true

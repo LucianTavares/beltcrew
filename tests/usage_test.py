@@ -61,6 +61,15 @@ class UsageTest(unittest.TestCase):
             self.assertEqual(len(usage.collect(d, since="2026-12-21")), 1)
             self.assertEqual(len(usage.collect(d, only_block="B7")), 2)
 
+    def test_parallel_time_counts_overlap_once(self):
+        row = lambda run, minute, role="developer": {"block": "B1", "run": run, "role": role, "at": minute * 60}
+        rows = [row("a", 0), row("a", 10), row("b", 5), row("b", 15), row("b", 60), row("c", 0, "conductor"),
+                row("c", 14, "conductor")]
+        self.assertEqual(usage.times(rows), [{"block": "B1", "crew_minutes": 20.0, "elapsed_minutes": 15.0,
+                                              "at_once": 1.3}])
+        self.assertEqual(usage.times([dict(row("a", 0), at=None)]), [])
+        self.assertEqual(usage.seconds("1970-01-01T00:01:00.500Z"), 60.5)
+
 
 if __name__ == "__main__":
     unittest.main()

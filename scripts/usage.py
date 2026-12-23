@@ -7,6 +7,7 @@ Usage: python3 -I usage.py [--project DIR] [--since YYYY-MM-DD] [--block ID] [--
 """
 import argparse
 import collections
+import datetime
 import glob
 import json
 import os
@@ -26,6 +27,7 @@ HAIKU_LONG_PROMPT, HAIKU_LONG_FACTOR = 100_000, 5  # Haiku 5.5 costs 5x when the
 CACHE_WRITE_5M, CACHE_WRITE_1H = 1.25, 2  # times the input price
 BLOCK_PATH = re.compile(r"\.beltcrew/work/([A-Za-z0-9][\w.-]*)/")
 NO_BLOCK = "(no block)"
+MAX_PAUSE = 15 * 60  # seconds between two calls of a subagent; a longer gap is waiting, not work
 
 
 def log_dir(project):
@@ -107,9 +109,16 @@ def read_calls(path):
             if message.get("model") == "<synthetic>":
                 continue
             calls[message.get("id")] = {
-                "day": (entry.get("timestamp") or "")[:10], "model": message.get("model") or "",
+                "day": (entry.get("timestamp") or "")[:10], "at": seconds(entry.get("timestamp")), "model": message.get("model") or "",
                 "block": block or NO_BLOCK, "tokens": tokens(message["usage"])}
     return calls
+
+
+def seconds(timestamp):
+    try:
+        return datetime.datetime.fromisoformat((timestamp or "").replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
 
 
 def collect(folder, since=None, only_block=None):
@@ -144,6 +153,29 @@ def summarize(rows, field):
     return sorted(result, key=lambda g: -g["usd"])
 
 
+def times(rows):
+    """Per block, minutes the subagents worked: added up, and on the clock (overlaps counted once)."""
+    runs = collections.defaultdict(list)
+    for row in rows:
+        if row["role"] != "conductor" and row["at"] is not None:
+            runs[row["block"], row["run"]].append(row["at"])
+    spans = collections.defaultdict(list)
+    for (block, _), moments in runs.items():
+        moments.sort()
+        spans[block] += [(a, b) for a, b in zip(moments, moments[1:]) if 0 < b - a <= MAX_PAUSE]
+    result = []
+    for block, items in spans.items():
+        elapsed, end = 0, float("-inf")
+        for a, b in sorted(items):
+            elapsed += max(0, b - max(a, end))
+            end = max(end, b)
+        if elapsed:
+            crew = sum(b - a for a, b in items)
+            result.append({"block": block, "crew_minutes": round(crew / 60, 1),
+                           "elapsed_minutes": round(elapsed / 60, 1), "at_once": round(crew / elapsed, 1)})
+    return sorted(result, key=lambda g: -g["crew_minutes"])
+
+
 def table(groups, field):
     k = lambda n: f"{n / 1000:,.0f}k"
     print(f"| {field} | runs | calls | peak context | new input | cache read | output | approx. US$ | share |")
@@ -171,7 +203,7 @@ def main():
     unknown = sorted({r["model"] for r in rows if price_of(r["model"]) is None})
     result = {"from": min(r["day"] for r in rows), "to": max(r["day"] for r in rows),
               "usd": round(sum(r["cost"] for r in rows), 2), "roles": summarize(rows, "role"),
-              "blocks": summarize(rows, "block"), "models_without_price": unknown}
+              "blocks": summarize(rows, "block"), "times": times(rows), "models_without_price": unknown}
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
@@ -179,6 +211,10 @@ def main():
     table(result["roles"], "role")
     print()
     table(result["blocks"], "block")
+    if result["times"]:
+        print("\n| block | crew time (min) | elapsed (min) | at once |\n| --- | --- | --- | --- |")
+        for t in result["times"]:
+            print(f"| {t['block']} | {t['crew_minutes']} | {t['elapsed_minutes']} | {t['at_once']} |")
     if unknown:
         print("\nCounted as US$ 0, no known price: " + ", ".join(unknown))
 

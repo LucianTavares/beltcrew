@@ -4,6 +4,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-23
+
+**Updating a project from 0.5:** update the plugin, restart Claude Code and run `/beltcrew:update`. It proposes `.beltcrew/bin/squad.sh` with its permission, the `squad` keys in the config, and the new rules and templates. If the project has its own copy of `developer.md` or `tech-lead.md` in `.claude/agents/`, it needs the new Squad part.
+
+### Added
+- **Squad mode** (`/beltcrew:start squad <request>`): full mode with up to 3 developers at the same time, for blocks with independent parts. A contract and a foundation come first, each task of the wave owns its files, an integration task connects them, and the checks run on the whole. When the work does not split, the proposal says so. The Conductor may offer it but never picks it on its own.
+- **`squad.sh`**, copied to `.beltcrew/bin/`: opens a separate copy of the project per task (uncommitted work included), runs checks in it, brings the changes back all or nothing, and shows files changed by more than one task. It does not touch the branch, the commits or the index, and never removes work without keeping a patch.
+- `/beltcrew:usage` shows, per block, the time the subagents worked and the time on the clock.
+- Behavior scenarios E52–E59.
+
+### Fixed
+- Full mode could run tasks in parallel in git worktrees, which start from the last commit: they missed the block's uncommitted work, and nothing brought the result back. Outside Squad mode, tasks now run one at a time.
+
 ## [0.5.0] - 2026-12-22
 
 **Updating a project from 0.4:** update the plugin, restart Claude Code and run `/beltcrew:update`. It proposes the new rules in `AGENTS.md` and the new templates. If the project has its own `.claude/agents/tech-lead.md`, its review rules move to `tech-lead-review.md`.

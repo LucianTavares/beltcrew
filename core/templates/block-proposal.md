@@ -1,12 +1,19 @@
 ## Block X: <name>
 
-**Mode:** full | lean | refactor, because <one line> (assumed by the Conductor, or fixed by you or the project; change it when approving)
+**Mode:** full | lean | refactor | squad, because <one line> (assumed by the Conductor, or fixed by you or the project; change it when approving)
 
 **Value:** <2 to 4 lines: what changes for users or for the product>
 
 **Deliveries**
 1. X1 — <verifiable goal>
 2. X2 — <verifiable goal>
+
+**Waves** (Squad mode only)
+| Wave | Tasks | Owns |
+| --- | --- | --- |
+| 1 foundation | <contract, types, schema> | <files> |
+| 2 together | <task> + <task> | <files of each> |
+| 3 integration | <what connects them> | <files> |
 
 **Acceptance criteria**
 - A1: given <state with real values>, when <action>, then <observable result>

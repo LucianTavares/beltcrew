@@ -21,7 +21,7 @@ Input: `story.md`, ADRs, the code the story touches. `AGENTS.md` is already in y
 Write `.beltcrew/work/<block-id>/block.md` with the block proposal template: value, deliveries, acceptance criteria, out of scope, test scenarios (each with an ID and a verification means), validation and stop points. Ask the `qa` perspective explicitly: for each scenario, how will it be proven, and is simulated evidence enough?
 Reply to the Conductor with the path; the Conductor presents it to the user for approval.
 
-Write acceptance criteria and scenarios so they meet: every criterion (`A1`, `A2`...) has at least one scenario. Order the deliveries so the riskiest unknown is proven first, and each one leaves the product working.
+Write acceptance criteria and scenarios so they meet: every criterion (`A1`, `A2`...) has at least one scenario. In Squad mode, also plan the waves: foundation, wave of 2 or 3 tasks, integration (the Conductor tells you the mode). Order the deliveries so the riskiest unknown is proven first, and each one leaves the product working.
 
 ### 2. Split into tasks (after user approval)
 Write one file per task, `.beltcrew/work/<block-id>/tasks/<task-id>.md`, with the task template, and the index `.beltcrew/work/<block-id>/tasks.md` with the `tasks-index.md` template. The Developer reads only the task file and what it points to, so each task:
@@ -30,7 +30,7 @@ Write one file per task, `.beltcrew/work/<block-id>/tasks/<task-id>.md`, with th
 - names the area it touches and what it depends on;
 - carries its scenarios (ID, one line, verification means) and the IDs of the criteria, ADRs and decisions that apply;
 - says *what* and *how to verify*, never the step-by-step implementation.
-Mark which tasks can run in parallel (no dependency and no shared files). In the plan, set only "Block in progress".
+In **Squad mode**, follow the waves of `block.md`: fill **Wave** in the index and **Owns** in each task (the files or folders only it may change, new ones included). Two tasks share a wave only when no file, schema, lockfile, shared configuration or test resource (database, port) is common to both; search for who imports the files before you decide. When in doubt, they are not independent. What both need goes to the foundation task, and what connects them to the integration task. In the plan, set only "Block in progress".
 
 ### 3. Audit the code (`/beltcrew:refactor`)
 You diagnose; nobody edits code. Input: `hotspots.txt`, `checks.txt`, `dependencies.txt` and `audit-architecture.md` in `.beltcrew/work/<block-id>/`, and the `Debt:` lines of every `decisions.md` in `.beltcrew/work/` (find them with Grep).

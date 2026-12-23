@@ -95,3 +95,4 @@ Para conferir no seu projeto, rode `/beltcrew:usage`: ele lê as contagens de to
 - Verificar por entrega significa que um problema na primeira task de uma entrega aparece um pouco depois. Tasks das quais outras dependem, e tasks de alto risco, continuam sendo verificadas sozinhas.
 - No modo completo o Tech Lead não roda os testes de novo: o QA roda. No enxuto, quem roda é o Tech Lead, porque é o único verificador. Um par de olhos deixa passar mais que dois; use o completo quando isso importar.
 - O modo MVP troca revisão por velocidade. Use-o para descobrir se uma ideia faz sentido, não para manter um produto de que as pessoas dependem.
+- O modo Squad troca tokens por tempo: carrega mais contexto de uma vez, além de um contrato e de uma task de integração. Ainda não foi medido num projeto real. O `/beltcrew:usage` mostra, por bloco, o tempo que a equipe trabalhou e o tempo no relógio: se forem quase iguais, a divisão não compensou.

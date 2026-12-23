@@ -95,3 +95,4 @@ To check on your own project, run `/beltcrew:usage`: it reads the token counts i
 - Batching checks per delivery means a problem in the first task of a delivery is found a little later. Tasks that others depend on, and high-risk tasks, are still checked on their own.
 - In full mode the Tech Lead does not re-run tests: QA does. In lean mode the Tech Lead runs them, because it is the only checker. One pair of eyes misses more than two; use full mode when that matters.
 - MVP mode trades review for speed. Use it to learn whether an idea makes sense, not to maintain a product people depend on.
+- Squad mode trades tokens for time: more context is loaded at once, plus a contract and an integration task. It has not been measured on a real project yet. `/beltcrew:usage` shows, per block, the time the crew worked and the time on the clock: if they are almost equal, the split did not pay off.

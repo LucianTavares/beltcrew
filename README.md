@@ -54,7 +54,7 @@ It started as a working method refined over months of building mobile apps with 
 
 ## What you get
 
-- **A crew of five roles** as Claude Code subagents, each with a small, focused context, and a Conductor (your main conversation) that picks **full** or **lean** mode for each request, unless you fix one. **MVP** mode is there for proving an idea fast, and **refactor** mode for paying technical debt.
+- **A crew of five roles** as Claude Code subagents, each with a small, focused context, and a Conductor (your main conversation) that picks **full** or **lean** mode for each request, unless you fix one. **MVP** mode is there for proving an idea fast, **refactor** mode for paying technical debt, and **squad** mode for up to 3 developers at the same time.
 - **Blocks approved once.** Scope is approved, not every step.
 - **Assumed decisions, reviewed at the end**, in the block closing and in the PR.
 - **Code review against architecture and quality rules** on every delivery, in full and lean mode.
@@ -82,7 +82,7 @@ Restart Claude Code, then run `/beltcrew:update` in each project. It shows a dif
 | Command | What it does |
 | --- | --- |
 | `/beltcrew:init` | Sets up Beltcrew in the project: profiles, `AGENTS.md`, `CLAUDE.md`, permissions, area rules, plan and adapters |
-| `/beltcrew:start [full\|lean\|mvp\|refactor] <request>` | Chooses the mode (or uses yours), builds the block proposal, and drives the approved block task by task. With no request, continues the current block |
+| `/beltcrew:start [full\|lean\|mvp\|refactor\|squad] <request>` | Chooses the mode (or uses yours), builds the block proposal, and drives the approved block task by task. With no request, continues the current block |
 | `/beltcrew:close-block` | Runs the full validation, collects QA's report, updates the plan and suggests the next block |
 | `/beltcrew:refactor` | Audits an existing project and lists up to 10 technical debts, with evidence, for you to choose from. Changes no code |
 | `/beltcrew:usage` | Shows tokens and approximate cost per role and per block, from your local logs |
@@ -117,7 +117,7 @@ docs/        en, pt-BR, es
 
 ## Status
 
-Version 0.5. Tried first on mobile apps with Expo, now with profiles for web, APIs, Python and Go. Feedback and new profiles are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Version 0.6. Tried first on mobile apps with Expo, now with profiles for web, APIs, Python and Go. Feedback and new profiles are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Like it? Give it a star ⭐
 
