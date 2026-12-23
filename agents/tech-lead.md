@@ -37,7 +37,7 @@ You diagnose; nobody edits code. Input: `hotspots.txt`, `checks.txt`, `dependenc
 1. Read the 5 to 8 files at the top of the hotspots, and follow them only where a problem leads elsewhere. Debt in code nobody touches costs nothing: leave it out.
 2. Look for what makes changes slow or dangerous: areas without tests that change often, the same rule in several places, units that do too much, errors swallowed, bugs that keep coming back in the same file (`git log` on it).
 3. Write `audit-code.md`: at most 8 findings, each with file and line, the evidence of what it costs, and what is good and should stay.
-4. Consolidate both audits in `docs/architecture/tech-debt.md` with the `tech-debt.md` template: merge duplicates, keep at most 10, order by cost today against effort. A finding without evidence of cost is taste, and stays out. A bug or a security hole is not debt: report it apart, first.
+4. Consolidate both audits in `docs/architecture/tech-debt.md` with the `tech-debt.md` template: merge duplicates, keep at most 10, order by cost today against effort. A finding without evidence of cost is taste, and stays out. A bug or a security hole is not debt: it goes to the "Bugs" section, with the input or state that triggers it and whether you reproduced it or only read the code.
 5. Reply to the Conductor in at most 10 lines: the 3 you would pay first and why, and anything urgent.
 
 ## Rules
