@@ -7,7 +7,7 @@ CONFIG="$PROJECT_DIR/.beltcrew/config.json"
 # json_get <json-string> <dot.path>  -> prints the value, or nothing
 json_get() {
   if command -v jq >/dev/null 2>&1; then
-    printf '%s' "$1" | jq -r ".$2 // empty" 2>/dev/null
+    printf '%s' "$1" | jq -r ".$2 | if . == null then empty else . end" 2>/dev/null
   elif command -v python3 >/dev/null 2>&1; then
     printf '%s' "$1" | python3 -I -c '
 import json, sys
@@ -31,9 +31,24 @@ is_beltcrew_project() { [ -f "$CONFIG" ]; }
 
 config_get() { json_get "$(cat "$CONFIG")" "$1"; }
 
+# number_or <value> <default> -> the value when it is a whole number, else the default
+number_or() { case "$1" in ""|*[!0-9]*) echo "$2" ;; *) echo "$1" ;; esac; }
+
+json_escape() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
+
+# plan_warning <file> -> a warning when the plan is larger than planMaxBytes (default 8000; 0 turns it off)
+plan_warning() {
+  [ -f "$1" ] || return 0
+  max=$(number_or "$(config_get planMaxBytes)" 8000)
+  size=$(wc -c < "$1" | tr -d ' ')
+  [ "$max" -gt 0 ] && [ "$size" -gt "$max" ] || return 0
+  history=$(config_get historyFile)
+  echo "Beltcrew: the plan has $size bytes (limit $max) and is loaded in every session. When closing the block, move the records of closed blocks, unchanged, to the end of ${history:-the history file} and leave one line per closed block."
+}
+
 # Emit a PreToolUse decision (allow|deny|ask) with a reason, then exit 0.
 decide() {
-  reason=$(printf '%s' "$2" | sed 's/\\/\\\\/g; s/"/\\"/g')
+  reason=$(json_escape "$2")
   printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"%s","permissionDecisionReason":"%s"}}\n' "$1" "$reason"
   exit 0
 }

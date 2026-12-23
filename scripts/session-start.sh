@@ -15,6 +15,10 @@ fi
 
 text="This is a Beltcrew project. The user's language is ${lang:-not set}. New work starts with /beltcrew:start. Current plan ($plan):
 $state"
+warning=$(plan_warning "$PROJECT_DIR/$plan")
+[ -z "$warning" ] || text="$text
+
+$warning"
 
 if command -v python3 >/dev/null 2>&1; then
   printf '%s' "$text" | python3 -I -c 'import json,sys; print(json.dumps({"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":sys.stdin.read()}}))'

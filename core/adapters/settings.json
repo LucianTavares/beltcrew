@@ -14,6 +14,7 @@
       "Bash(git log:*)",
       "Bash(git --no-pager log:*)",
       "Bash(git show:*)",
+      "Bash(sh .beltcrew/bin/run-check.sh:*)",
       "{{ALLOW_VALIDATION_COMMANDS}}"
     ],
     "ask": [

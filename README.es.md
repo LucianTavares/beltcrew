@@ -47,7 +47,7 @@ Los agentes de código con IA son rápidos, pero solos se saltan las etapas que 
 | Explicas tus reglas otra vez en cada sesión | `AGENTS.md`, reglas por área y perfiles de stack se cargan siempre |
 | El agente pregunta todo, o no pregunta nada | Apruebas el bloque **una vez**; solo se detiene ante lo irreversible, lo externo o lo que cambia el objetivo |
 | "¡Listo!" sin prueba | Escenarios de prueba escritos antes del código, verificados por QA, evidencia simulada siempre declarada |
-| Código que nadie revisó | Revisión del Tech Lead en cada tarea, cada hallazgo citando una regla (Clean Architecture, SOLID, accesibilidad, rendimiento) |
+| Código que nadie revisó | Revisión del Tech Lead en cada entrega (menos en el modo MVP, que lo avisa), cada hallazgo citando una regla (Clean Architecture, SOLID, accesibilidad, rendimiento) |
 | Pequeñas decisiones tomadas en silencio | Decisiones de bajo riesgo registradas con el motivo y cómo revertirlas, listadas en el PR |
 | Cada llamada en el modelo más caro | Un modelo por rol (QA en uno pequeño), escalando solo cuando una verificación tiene dudas o falla repetidamente |
 | Un `git push` con pruebas rotas, o un secreto en el chat | Hooks que bloquean el push cuando la validación falla y mantienen los secretos fuera de la conversación |
@@ -56,10 +56,10 @@ Nació de un método de trabajo refinado durante meses desarrollando apps móvil
 
 ## Qué obtienes
 
-- **Un equipo de cinco roles** como subagentes de Claude Code, cada uno con un contexto pequeño y enfocado, y un Conductor (tu conversación principal) que elige el modo **completo** o **ligero** para cada pedido.
+- **Un equipo de cinco roles** como subagentes de Claude Code, cada uno con un contexto pequeño y enfocado, y un Conductor (tu conversación principal) que elige el modo **completo** o **ligero** para cada pedido, salvo que fijes uno. El modo **MVP** existe para probar una idea rápido.
 - **Bloques aprobados una vez.** Apruebas el alcance, no cada paso.
 - **Decisiones asumidas, revisadas al final**, en el cierre del bloque y en el PR.
-- **Revisión de código contra reglas de arquitectura y calidad** en cada tarea, en ambos modos.
+- **Revisión de código contra reglas de arquitectura y calidad** en cada entrega, en los modos completo y ligero.
 - **Escenarios de prueba antes del código**, cada uno con su medio de prueba: automatizado, entorno real o tus propias manos.
 - **Salvaguardas aplicadas, no solo escritas:** permisos, validación antes del push, protección de secretos.
 - **Perfiles de stack:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` y `generic`. El núcleo nunca nombra herramientas; los perfiles sí.
@@ -84,8 +84,9 @@ Reinicia Claude Code y ejecuta `/beltcrew:update` en cada proyecto. Muestra un d
 | Comando | Qué hace |
 | --- | --- |
 | `/beltcrew:init` | Configura Beltcrew en el proyecto: perfiles, `AGENTS.md`, `CLAUDE.md`, permisos, reglas por área, plan y adaptadores |
-| `/beltcrew:start <pedido>` | Elige el modo, arma la propuesta de bloque con el equipo y conduce el bloque aprobado tarea por tarea |
+| `/beltcrew:start [full\|lean\|mvp] <pedido>` | Elige el modo (o usa el tuyo), arma la propuesta de bloque y conduce el bloque aprobado tarea por tarea. Sin pedido, continúa el bloque actual |
 | `/beltcrew:close-block` | Ejecuta la validación completa, reúne el informe de QA, actualiza el plan y sugiere el siguiente bloque |
+| `/beltcrew:usage` | Muestra tokens y costo aproximado por rol y por bloque, a partir de tus logs locales |
 | `/beltcrew:release` | Versión, checklist de producción y notas de "qué cambia para quien lo usa" |
 | `/beltcrew:update` | Actualiza los archivos de Beltcrew del proyecto a la versión instalada, con un diff para aprobar |
 
@@ -105,7 +106,7 @@ Más detalles en [docs/es/equipo.md](docs/es/equipo.md) y [docs/es/primeros-paso
 
 ## Estado
 
-Versión 0.3. Probado primero en apps móviles con Expo, ahora con perfiles para web, APIs, Python y Go. Comentarios y nuevos perfiles son bienvenidos: consulta [CONTRIBUTING.md](CONTRIBUTING.md).
+Versión 0.4. Probado primero en apps móviles con Expo, ahora con perfiles para web, APIs, Python y Go. Comentarios y nuevos perfiles son bienvenidos: consulta [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## ¿Te gusta? Dale una estrella ⭐
 

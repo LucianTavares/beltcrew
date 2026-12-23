@@ -1,9 +1,19 @@
 # {{PROJECT_NAME}} — plan
 
-Source of truth for the current state. Older history in `{{HISTORY_FILE}}`; decisions in the ADRs. Only the Tech Lead (or the Conductor in lean mode) writes here.
+Current state only: this file is loaded in every session. The status of each task is in `.beltcrew/work/<block-id>/tasks.md`; records of closed blocks are in `{{HISTORY_FILE}}`; decisions are in the ADRs. Only the Tech Lead (or the Conductor in lean and MVP mode) writes here.
+
+## Current state
+**Block in progress:** <X — name, mode, `.beltcrew/work/X/`; or "none">
+**Open items:** <what is pending from closed blocks: proofs, manual tests, debts>
+**Next step:** <suggested next block and its value in one line>
+
+## Closed blocks (one line each)
+| Block | Closed on | What changed | Validation |
+| --- | --- | --- | --- |
+| X — <name> | YYYY-MM-DD | <one line> | <tests / proof> |
 
 ## Epic progress: <name>
-Weights approved on <date>. Credit only for accepted results with the required evidence.
+Weights approved on <date>. Credit only for accepted results with the required evidence. A finished epic becomes one line.
 
 | Delivery | Weight | Credit | Status |
 | --- | --- | --- | --- |
@@ -11,14 +21,3 @@ Weights approved on <date>. Credit only for accepted results with the required e
 | **Total** | **100** | **<n>** | |
 
 {{VERSION_CODES_TABLE}}
-## Current state (3 to 5 lines per block)
-
-### Block X — <name>
-| Story / task | Status | Date | Validation |
-| --- | --- | --- | --- |
-| X1.1 | done | YYYY-MM-DD | <tests / proof> |
-| X1.2 | in progress | | |
-
-- Changed: <...>
-- Open items: <...>
-- Next step: <...>

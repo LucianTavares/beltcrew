@@ -1,6 +1,6 @@
 ## Block X: <name>
 
-**Mode:** full | lean, because <one line> (assumed by the Conductor; change it when approving)
+**Mode:** full | lean, because <one line> (assumed by the Conductor, or fixed by you or the project; change it when approving)
 
 **Value:** <2 to 4 lines: what changes for users or for the product>
 

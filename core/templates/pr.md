@@ -10,7 +10,7 @@
 | <S1> | automated test | ✅ |
 
 ## Code quality
-<review verdicts per task; blocking findings fixed; findings accepted and why; architecture check result>
+<mode and who reviewed (say it when nobody else did, as in an MVP); review verdicts; blocking findings fixed; findings accepted and why; architecture check result>
 
 ## Assumed decisions (please review)
 <!-- Low-risk decisions the crew took without asking, from `.beltcrew/work/<block-id>/decisions.md`. Reverse any you disagree with. -->

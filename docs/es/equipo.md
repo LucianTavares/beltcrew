@@ -7,20 +7,27 @@ El valor de un equipo no es "más IA". Es que **quien escribe no es quien verifi
 | Conductor (conversación principal) | Siempre | Elección de modo, propuesta de bloque, registro de decisiones, estado, cierre. El único que te habla |
 | Product Owner | Cada pedido nuevo en modo completo | `story.md`: valor, criterios de aceptación, fuera de alcance, peso |
 | Arquitecto | Solo con decisiones de diseño o riesgo alto | ADRs con alternativas y cuándo revisarlas |
-| Tech Lead | Después de la historia; después de la aprobación; después de cada tarea | `block.md`, `tasks.md`, el plan, una revisión de código de cada tarea (`reviews.md`), en ambos modos |
+| Tech Lead | Después de la historia; después de la aprobación; después de cada entrega | `block.md`, las tareas, el plan, una revisión de código de cada entrega (`reviews.md`); en modo ligero, la verificación única |
 | Desarrollador (full-cycle) | En cada tarea | Código, pruebas, notas de release, rollback y monitoreo, evidencia |
-| QA | Antes (escenarios) y después (verificación) | `qa-report.md`, guías manuales para ti |
+| QA | Modo completo y riesgo alto: antes (escenarios) y después (verificación). Cualquier modo: pruebas en build, emulador o navegador | `qa-report.md`, guías manuales para ti |
 
 ## Modos
-No hay modo por defecto. Para cada pedido el Conductor elige uno y lo registra, con el motivo, como la primera decisión asumida. La propuesta de bloque lo muestra, y puedes cambiarlo al aprobar:
-- **Completo:** feature nueva o épica, decisión de arquitectura, cambio de alto riesgo o varias áreas.
-- **Ligero:** una corrección o entrega pequeña en un área. Conductor + Desarrollador + QA, más la revisión de código del Tech Lead en cada tarea.
+Puedes fijar el modo en el pedido (`/beltcrew:start lean ...`) o en todo el proyecto (`defaultMode` en `.beltcrew/config.json`). Si no, el Conductor elige completo o ligero y registra la elección, con el motivo, como la primera decisión asumida. La propuesta de bloque lo muestra, y puedes cambiarlo al aprobar.
+
+| Modo | Para | Quién trabaja | Quién verifica |
+| --- | --- | --- | --- |
+| **Completo** (`full`) | Feature nueva o épica, decisión de arquitectura, riesgo alto, varias áreas | Todo el equipo | El Tech Lead revisa el código, QA verifica los escenarios |
+| **Ligero** (`lean`) | Una corrección o entrega pequeña en un área | Conductor + Desarrollador | El Tech Lead, en una verificación única. QA entra con riesgo alto |
+| **MVP** (`mvp`) | Probar rápido si una idea tiene sentido | La conversación principal, sola | Nadie, salvo una revisión de lanzamiento obligatoria cuando hay pagos, login, datos personales o subidas de archivos |
+
+### Modo MVP
+`/beltcrew:start mvp <idea>` escribe una página para que la apruebes: el flujo que prueba la idea, el alcance cerrado, el stack fijado y las reglas de oro que nunca pueden romperse. Después construye, con algo que puedas abrir en cada etapa. Las pruebas solo son obligatorias donde un error sale caro, y cada atajo queda registrado como `Debt:`. El Conductor nunca elige este modo por su cuenta. Cuando la idea funcione, vuelve a `auto` y paga primero las deudas donde el producto más va a cambiar.
 
 ## Calidad de código
-Cada tarea recibe una revisión de código del Tech Lead, que no la escribió, en modo completo y ligero. La revisión comprueba el ADR de arquitectura del proyecto, las reglas generales de calidad (`AGENTS.md` sección 19: nombres, unidades pequeñas, sin duplicación, simple antes que ingenioso, errores explícitos, sin restos) y las reglas de área: backend (`B*`: capas y dirección de las dependencias, casos de uso, mapeo en la frontera, SOLID y patrones de diseño solo donde resuelven un problema nombrado) y UI (`U*`: componentización, estado, accesibilidad, rendimiento). Cada hallazgo cita el ID de la regla y es bloqueante o sugerencia; uno bloqueante se corrige o se registra como decisión asumida para que la revises. Cuando el proyecto tiene una herramienta que verifica dependencias entre capas, corre junto con el lint.
+Cada entrega recibe una revisión de código del Tech Lead, que no la escribió, en modo completo y ligero. La revisión comprueba el ADR de arquitectura del proyecto, las reglas generales de calidad (`AGENTS.md` sección 19: nombres, unidades pequeñas, sin duplicación, simple antes que ingenioso, errores explícitos, sin restos) y las reglas de área: backend (`B*`: capas y dirección de las dependencias, casos de uso, mapeo en la frontera, SOLID y patrones de diseño solo donde resuelven un problema nombrado) y UI (`U*`: componentización, estado, accesibilidad, rendimiento). Cada hallazgo cita el ID de la regla y es bloqueante o sugerencia; uno bloqueante se corrige o se registra como decisión asumida para que la revises. Cuando el proyecto tiene una herramienta que verifica dependencias entre capas, corre junto con el lint.
 
 ## Tareas
-Cuando apruebas un bloque, el Tech Lead lo divide en tareas. Una tarea dice **qué** entregar y **cómo verificarlo**, nunca el paso a paso: la implementación la decide el Desarrollador, como en el [modelo full-cycle](https://netflixtechblog.com/full-cycle-developers-at-netflix-a08c31f83249). Las tareas independientes pueden correr en paralelo, cada una en su worktree de git. El Desarrollador puede devolver una tarea; si eso cambia el alcance aprobado, vuelve a ti.
+Cuando apruebas un bloque, el Tech Lead lo divide en tareas. Cada tarea es un archivo que indica por dónde empieza el trabajo. Una tarea dice **qué** entregar y **cómo verificarlo**, nunca el paso a paso: la implementación la decide el Desarrollador, como en el [modelo full-cycle](https://netflixtechblog.com/full-cycle-developers-at-netflix-a08c31f83249). Las tareas independientes pueden correr en paralelo, cada una en su worktree de git. El Desarrollador puede devolver una tarea; si eso cambia el alcance aprobado, vuelve a ti.
 
 ## Personalizar un rol
 Copia `agents/<rol>.md` del plugin a `.claude/agents/` de tu proyecto y edítalo. El Conductor prefiere la copia del proyecto.
