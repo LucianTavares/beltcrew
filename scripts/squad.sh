@@ -44,6 +44,22 @@ changes() {
     ":(top)" ":(top,exclude)${PREFIX}.beltcrew" ":(top,exclude)${PREFIX}.claude/agent-memory"
 }
 task_files() { now=$(tree_of "$SQUAD/$1") && changes "$(cat "$STATE/$1.base")" "$now" --name-only; }
+# The developer may have filled the task file of its copy instead of the project's. Bring that file back; when the project's
+# file changed too, keep both.
+bring_task_file() {
+  base=$(cat "$STATE/$1.start")
+  for file in "$SQUAD/$1/$PREFIX".beltcrew/work/*/tasks/"$1".md; do
+    [ -f "$file" ] || continue
+    name=${file#"$SQUAD/$1/$PREFIX"}
+    git -C "$ROOT" show "$base:$PREFIX$name" > "$STATE/$1.task" 2>/dev/null || : > "$STATE/$1.task"
+    if cmp -s "$file" "$STATE/$1.task" || cmp -s "$file" "$PROJECT_DIR/$name"; then continue; fi
+    if [ ! -f "$PROJECT_DIR/$name" ] || cmp -s "$PROJECT_DIR/$name" "$STATE/$1.task"; then
+      cp "$file" "$PROJECT_DIR/$name" && echo "Task file brought back: $name"
+    else
+      cp "$file" "$STATE/$1.task.md" && echo "Both task files changed. The one of the copy is in .beltcrew/squad/.state/$1.task.md"
+    fi
+  done
+}
 save_patch() { changes "$1" "$2" --binary --full-index > "$3" || die "could not write $3"; }
 
 open_copies() {
@@ -66,6 +82,7 @@ open_copies() {
     copy="$SQUAD/$id"
     git -C "$ROOT" -c core.hooksPath=/dev/null worktree add -q --detach "$copy" "$snapshot" || die "could not create $copy"
     echo "$tree" > "$STATE/$id.base"
+    echo "$tree" > "$STATE/$id.start"
     if [ -n "$setup" ]; then
       if ! (cd "$copy/$PREFIX" && BELTCREW_TASK="$id" sh -c "$setup") > "$STATE/$id.setup.log" 2>&1; then
         tail -n 20 "$STATE/$id.setup.log" >&2
@@ -96,6 +113,7 @@ show_status() {
 
 collect() {
   need_open "$1"
+  bring_task_file "$1"
   before=$(tree_of "$ROOT") || die "could not read the state of the project"
   now=$(tree_of "$SQUAD/$1") || die "could not read the copy of $1"
   outside=$(changes "$(cat "$STATE/project.tree")" "$before" --name-only)
@@ -124,6 +142,7 @@ close_copy() {
       save_patch "$(cat "$STATE/$id.base")" "$now" "$STATE/$id.discarded.patch"
       echo "Discarded work kept in .beltcrew/squad/.state/$id.discarded.patch"
     fi
+    bring_task_file "$id"
     git -C "$ROOT" worktree remove --force "$SQUAD/$id" || die "could not remove the copy of $id"
   else
     git -C "$ROOT" worktree prune

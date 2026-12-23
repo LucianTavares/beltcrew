@@ -86,7 +86,7 @@ run "check refuses other command" 'Usage'             2 'git push'
 
 # Hotspots
 G="$TMP/git"; mkdir -p "$G/src" "$G/node_modules"; (
-  cd "$G" && git init -q . && git config user.email t@example.com && git config user.name t
+  cd "$G" && git init -q . && git config user.email t@example.com && git config user.name t && git config commit.gpgsign false
   printf '1\n2\n3\n' > "src/big file.ts"; echo 1 > src/small.ts; echo 1 > node_modules/x.js; echo 1 > README.md; echo 1 > src/small.test.ts; echo 1 > src/small_test.go; echo 1 > src/gone.ts
   git add -A && git commit -qm a && echo 4 >> "src/big file.ts" && git rm -q src/gone.ts && git commit -qam b ) >/dev/null
 out=$(cd "$G" && sh "$S/hotspots.sh"); want='8 2 4 src/big file.ts
@@ -98,9 +98,10 @@ out=$(cd "$G" && sh "$S/hotspots.sh"); want='8 2 4 src/big file.ts
 # Squad: separate copies for parallel tasks. The project is a folder of a larger repository, with uncommitted work.
 R="$TMP/mono repo"; A="$R/app"; mkdir -p "$A/.beltcrew/bin" "$A/src"; cp "$S/lib.sh" "$S/run-check.sh" "$S/squad.sh" "$A/.beltcrew/bin/"
 printf '{"commands":{"test":"cat src/a.txt; echo task:$BELTCREW_TASK"},"squad":{"maxDevelopers":9,"setup":"echo made > setup.txt"}}' > "$A/.beltcrew/config.json"
-( cd "$R" && git init -q . && git config user.email t@example.com && git config user.name t
+( cd "$R" && git init -q . && git config user.email t@example.com && git config user.name t && git config commit.gpgsign false
   printf '1\n2\n3\n4\n5\n6\n7\n8\n9\n' > app/src/a.txt; echo old > app/src/gone.txt; echo 'secret.env' > .gitignore; git add -A && git commit -qm a
-  echo uncommitted > app/src/new.txt; echo staged > app/src/staged.txt; git add app/src/staged.txt; echo x > app/secret.env )
+  echo uncommitted > app/src/new.txt; echo staged > app/src/staged.txt; git add app/src/staged.txt; echo x > app/secret.env
+  mkdir -p app/.beltcrew/work/B1/tasks; for t in T1 T2 T3; do echo "Evidence: empty" > app/.beltcrew/work/B1/tasks/$t.md; done )
 squad() { sh "$A/.beltcrew/bin/squad.sh" "$@" 2>&1; }
 ok() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1: exit $code, $out"; fail=1; fi; } # name, condition ($code, $out)
 state() { (cd "$R" && git rev-parse HEAD && git diff --cached --name-status && git branch --list); }
@@ -112,6 +113,8 @@ out=$(squad open T1 T2 T3); code=$?;    ok "squad: copy has uncommitted work, no
 out=$(squad open T4); code=$?;          ok "squad: open copies count"    'printf "%s" "$out" | grep -q "limit is 3"'
 sed 's/^1$/one/' "$A/src/a.txt" > "$Q/T1/app/src/a.txt"; rm "${Q:?}/T1/app/src/gone.txt"
 echo t1 > "$Q/T1/app/src/file one.txt"; printf 'a\000b' > "$Q/T1/app/src/bin"; echo note > "$Q/T1/app/.beltcrew/note.md"
+echo "Evidence: T1 copy" > "$Q/T1/app/.beltcrew/work/B1/tasks/T1.md"
+echo "Evidence: T2 copy" > "$Q/T2/app/.beltcrew/work/B1/tasks/T2.md"; echo "Evidence: T2 project" > "$A/.beltcrew/work/B1/tasks/T2.md"
 sed 's/^9$/nine/' "$A/src/a.txt" > "$Q/T2/app/src/a.txt"
 sed 's/^1$/uno/' "$A/src/a.txt" > "$Q/T3/app/src/a.txt"; echo t3 > "$Q/T3/app/src/t3.txt"
 out=$(squad check T1 test); code=$?;    ok "squad: check runs in the copy, own log" \
@@ -122,9 +125,11 @@ out=$(squad status); code=$?;           ok "squad: status shows shared files" 'p
 out=$(squad close T1); code=$?;         ok "squad: close keeps uncollected work" '[ $code -eq 1 ] && [ -d "$Q/T1" ]'
 out=$(squad collect T1); code=$?;       ok "squad: collect brings edits, new, binary and deleted files" \
   '[ $code -eq 0 ] && grep -q "^one" "$A/src/a.txt" && [ -f "$A/src/file one.txt" ] && cmp -s "$Q/T1/app/src/bin" "$A/src/bin" && [ ! -e "$A/src/gone.txt" ] && [ ! -e "$A/setup.txt" ] && [ ! -e "$A/.beltcrew/note.md" ]'
+out=$(cat "$A/.beltcrew/work/B1/tasks/T1.md"); code=0; ok "squad: evidence written in the copy comes back" '[ "$out" = "Evidence: T1 copy" ]'
 out=$(squad collect T1); code=$?;       ok "squad: second collect has nothing" 'printf "%s" "$out" | grep -q "^NOTHING"'
 out=$(squad collect T2); code=$?;       ok "squad: same file, other lines" \
   '[ $code -eq 0 ] && grep -q "^one" "$A/src/a.txt" && grep -q "^nine" "$A/src/a.txt" && ! printf "%s" "$out" | grep -q WARNING'
+ok "squad: two task files are both kept" '[ "$(cat "$A/.beltcrew/work/B1/tasks/T2.md")" = "Evidence: T2 project" ] && [ "$(cat "$Q/.state/T2.task.md")" = "Evidence: T2 copy" ]'
 echo stray > "$A/src/stray.txt"
 out=$(squad collect T3); code=$?;       ok "squad: conflict changes nothing, stray edit shown" \
   '[ $code -eq 1 ] && printf "%s" "$out" | grep -q "^CONFLICT" && printf "%s" "$out" | grep -q "stray.txt" && [ ! -e "$A/src/t3.txt" ]'

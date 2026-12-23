@@ -10,7 +10,7 @@ Follow section 2 of `/beltcrew:start` in full mode, with these differences:
   2. **Wave** (2 or 3 tasks at the same time): each owns its files.
   3. **Integration** (one task, alone): what connects the parts (routes, menus, exports, texts) and the test that goes through all of them.
 - Two tasks are independent only when **all** of these hold: no file changed by both; neither needs the other's code, only the contract; neither changes the database schema, the lockfile or a shared configuration; their tests can run at the same time (no shared database, port or fixture, or one per task). High-risk tasks (`AGENTS.md` section 2) run alone, never in a wave.
-- **Not worth it?** With fewer than 2 independent tasks, or tasks of a few lines, say so in the proposal and plan the block in full mode. Forcing a split costs more than it saves.
+- **Not worth it?** With fewer than 2 independent tasks, or tasks a developer finishes in a couple of minutes (most small screens and functions), say so in the proposal and plan the block in full mode. Forcing a split costs more than it saves.
 - The proposal shows the waves and who owns which files, in one short table.
 
 ## 2. Before the wave
