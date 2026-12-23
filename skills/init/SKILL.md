@@ -2,14 +2,16 @@
 name: init
 description: Set up Beltcrew in the current project - detect the stack, choose profiles, generate AGENTS.md, CLAUDE.md, permissions, area rules, plan and adapters for other AI tools, with a preview before writing anything.
 disable-model-invocation: true
-argument-hint: "[profile ids, optional]"
+argument-hint: "[mvp] [profile ids, optional]"
 ---
 
-Set up Beltcrew in this project. Profiles requested: $ARGUMENTS (empty means detect them).
+Set up Beltcrew in this project. Arguments: $ARGUMENTS (`mvp` means the short setup below; the rest are profile ids; empty means detect them).
 
 The plugin's files are under `${CLAUDE_PLUGIN_ROOT}`: the core rules (`core/AGENTS.base.md`), area rules (`core/rules/`), templates (`core/templates/`), adapters (`core/adapters/`) and profiles (`profiles/<id>/profile.yaml`, see `profiles/README.md`).
 
 Treat this as one block: read, propose, get **one** approval, write, report. Do not commit or push.
+
+**Short setup (`mvp`):** for a new idea. Set `defaultMode` to `mvp` and ask only the user's language (when it is not obvious), the stack (with your recommendation) and the plan to charge or store personal data (yes or no). Take the default for everything else in step 3, write `<to be defined>` where the project does not know yet, and show those defaults in the preview.
 
 ## 1. Read the project
 Read, when present: `README`, the manifest files (`package.json`, `pubspec.yaml`, `pyproject.toml`, `go.mod`, `app.json`, ...), lockfiles, scripts for test, lint, type check and build, CI workflows, git hooks (`.githooks/`, `.husky/`, `lefthook.yml`), and existing AI instructions (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursorrules`, `.cursor/rules/`). If `.beltcrew/config.json` already exists, stop and suggest `/beltcrew:update`.
@@ -26,6 +28,7 @@ With your question tool, ask together:
 - **Language** to talk to the user (default: the language the user is writing in). Code and identifiers default to English.
 - **Commit policy**: "the user commits and pushes; the assistant does it only when asked" (default), or "the assistant may commit after each approved task".
 - **Plan file** name (default `PLAN.md`) and history file (default `docs/history.md`).
+- **Mode**: **auto** (default: the Conductor picks full or lean for each request), or one fixed for the project: `full`, `lean` or `mvp`. Any request can still name another.
 - **Cost preset**, which sets the model of each role (see the table below): **balanced** (default), **economy** or **quality**.
 - **Other AI tools** used besides Claude Code: Codex, Cursor, GitHub Copilot, Gemini CLI.
 - **Pre-push hook**: install one that runs the validate command, if the project has none.
@@ -54,12 +57,13 @@ Fill every `{{PLACEHOLDER}}` from the decisions; none may remain. Merge, never o
 | `CLAUDE.md` | `core/adapters/CLAUDE.md` |
 | `.claude/settings.json` | `core/adapters/settings.json`; `{{ALLOW_VALIDATION_COMMANDS}}` becomes one `Bash(<command>:*)` entry per existing test, typecheck, lint, architecture and validate command, plus the project's low-risk local scripts (`AGENTS.md` section 2: build, dev server, format, codegen). Never allow scripts that deploy, publish, release, migrate data or install new packages. Merge with existing permissions. |
 | `.claude/rules/` | the core area rules the profiles list (`ui.md`, `backend.md`) with their `paths`, plus each profile's `rules` files |
-| `.beltcrew/config.json` | `core/adapters/config.json`, with `profiles` filled and `costPreset`, `models` from the chosen cost preset |
+| `.beltcrew/config.json` | `core/adapters/config.json`, with `profiles` filled, `defaultMode`, and `costPreset`, `models` from the chosen cost preset |
 | `.beltcrew/templates/` | every file in `core/templates/` (so any AI tool can use them) |
+| `.beltcrew/bin/` | `${CLAUDE_PLUGIN_ROOT}/scripts/run-check.sh` and `${CLAUDE_PLUGIN_ROOT}/scripts/lib.sh`, copied unchanged. Then run `sh .beltcrew/bin/run-check.sh lint` (or another fast check) once to prove it works |
 | `.beltcrew/work/.gitkeep`, `docs/architecture/decisions/.gitkeep` | empty |
 | architecture ADR | not written by init. When the project already has code, the report suggests running the Architect once (`/beltcrew:start document the current architecture`) so reviews have a map to check against |
 | plan file | `core/templates/plan.md`; `{{VERSION_CODES_TABLE}}` becomes a "Version codes" table (code, version, branch, track, content) when a profile has unique build codes, otherwise nothing |
-| history file | a title and one line saying old records live here and are never rewritten |
+| history file | a title and one line saying the records of closed blocks are added at the end and never rewritten |
 | `GEMINI.md` | `core/adapters/GEMINI.md`, only if Gemini CLI was chosen |
 | `.github/copilot-instructions.md` | `core/adapters/copilot-instructions.md`, only if Copilot was chosen |
 
@@ -68,6 +72,6 @@ Codex and Cursor read `AGENTS.md` directly. Before writing an adapter, check tha
 The pre-push hook, if chosen: write `.githooks/pre-push` running the validate command, then show the command `git config core.hooksPath .githooks` with its effect and run it only after approval.
 
 ## 6. Report
-List the files created and merged, what was removed or left `<to be defined>`, and the next step: "Describe what you want to build and run `/beltcrew:start <request>`". Suggest a commit message; the user commits.
+List the files created and merged, what was removed or left `<to be defined>`, and the next step: "Describe what you want to build and run `/beltcrew:start <request>`" (or `/beltcrew:start mvp <idea>`). Suggest a commit message; the user commits.
 
 The crew agents come from the plugin (`beltcrew:product-owner`, `beltcrew:architect`, `beltcrew:tech-lead`, `beltcrew:developer`, `beltcrew:qa`). If the user wants to customize them for this project, copy them to `.claude/agents/` with the same names: the Conductor prefers the project's copies.

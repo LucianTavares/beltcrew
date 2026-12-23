@@ -22,7 +22,8 @@ Open Claude Code in the project (new or existing) and run `/beltcrew:init`. It w
 | `CLAUDE.md` | Imports `AGENTS.md` and adds Claude Code specifics |
 | `.claude/settings.json` | Permissions: reading and validation run freely; commit, push and deletions ask; secrets are denied |
 | `.claude/rules/` | Rules that load only for matching files (UI, backend, stack) |
-| `.beltcrew/config.json` | Language, profiles, commands, plan file, model per role |
+| `.beltcrew/config.json` | Language, profiles, commands, plan file, default mode, model per role |
+| `.beltcrew/bin/` | `run-check.sh`: runs the validation commands and prints only the result |
 | `.beltcrew/templates/` | Block, task, ADR, PR, incident and release templates |
 | `.beltcrew/work/` | One folder per block with the story, plan, tasks and QA report |
 | `PLAN.md` | The current state only |
@@ -31,7 +32,9 @@ Open Claude Code in the project (new or existing) and run `/beltcrew:init`. It w
 ```text
 /beltcrew:start <what you want>
 ```
-The Conductor chooses **full** or **lean** mode and brings you one block proposal to approve, with any questions that really need you. Inside the block, the crew takes the low-risk decisions itself (reversible, local, inside the goal) and records them in `decisions.md`; you review that list at the closing and in the PR. It asks only before anything irreversible, external or that changes the goal.
+The Conductor chooses **full** or **lean** mode (or uses the one you name: `/beltcrew:start mvp <idea>`; see [crew.md](crew.md)) and brings you one block proposal to approve, with any questions that really need you. Inside the block, the crew takes the low-risk decisions itself (reversible, local, inside the goal) and records them in `decisions.md`; you review that list at the closing and in the PR. It asks only before anything irreversible, external or that changes the goal.
+
+When a block closes, use `/clear` before the next one: everything needed is on disk, and a long conversation is what costs the most. To continue a block later, run `/beltcrew:start` with no request.
 
 ## Other AI tools
 Codex and Cursor read `AGENTS.md` directly. `/beltcrew:init` adds `GEMINI.md` for Gemini CLI and `.github/copilot-instructions.md` for GitHub Copilot when you choose them. In those tools there are no subagents: the assistant plays each role in turn, following section 5 of `AGENTS.md`.

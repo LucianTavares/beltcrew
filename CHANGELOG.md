@@ -4,9 +4,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
-**Updating a project:** run `/beltcrew:update`. It proposes the new rules in `AGENTS.md` (section 19), `.claude/rules/backend.md` and `ui.md`, the `code-review.md` template and the `architecture` command in the config.
+## [0.4.0] - 2026-12-22
+
+**Updating a project from 0.3:** update the plugin, restart Claude Code and run `/beltcrew:update`. It proposes `defaultMode`, `planMaxBytes` and `contextWarnTokens` in the config, `.beltcrew/bin/run-check.sh`, the new plan layout (old records move to the history file), the new rules in `AGENTS.md` (section 19), `.claude/rules/backend.md` and `ui.md`, the `code-review.md` template and the `architecture` command. Blocks in progress keep their task format.
 
 ### Added
+- **MVP mode** (`/beltcrew:start mvp <idea>`), for validating an idea fast: a one-page brief approved once (star flow, closed scope, locked stack, golden rules), the main conversation writes the code without subagents, tests only where a mistake is expensive, shortcuts recorded as `Debt:`, and a mandatory launch check by the Tech Lead when it touches payment, login, personal data or uploads. The Conductor never picks it on its own.
+- **The user can fix the mode**, per request (`full`, `lean` or `mvp` as the first word) or per project (`defaultMode`). A high-risk block fixed as lean gets a separate QA check.
+- **`/beltcrew:usage`**: tokens and approximate cost per role and per block, from the local Claude Code logs. Reads only counts; sends nothing.
+- **`run-check.sh`**, copied to `.beltcrew/bin/`: runs only the validation commands of the config, keeps the full log in `.beltcrew/logs/` and prints the result and the failures.
+- **Continue a block:** `/beltcrew:start` with no request resumes the block in progress from its files.
+- Hooks that warn when the plan passes `planMaxBytes` (default 8000) and when the main conversation passes `contextWarnTokens` (default 150000).
+- `init mvp`: short setup for a new idea.
+- Behavior scenarios E31–E41.
 - **Code review against architecture and quality rules, in every mode.** New `AGENTS.md` section 19 (`Q1`–`Q8`: follow the architecture ADR, names, small units, no duplicated knowledge, simple over clever, explicit errors, tested behavior, no debris). The Tech Lead reviews every task against it and the area rules with the new `code-review.md` template, writing to `.beltcrew/work/<block-id>/reviews.md`; each finding cites a rule ID and is blocking or a suggestion. A blocking finding is fixed or recorded as an assumed decision.
 - Backend rules are now numbered (`B1`–`B13`) and spell out Clean Architecture (dependencies point inward, no framework in the domain, one use case per action, mapping at the boundary, transactions in the use case), SOLID, when to use design patterns (Repository, Adapter, Strategy, Factory, Decorator, Observer) and when a pattern is over-engineering, plus timeouts, idempotency and N+1.
 - UI rules are numbered (`U1`–`U12`): componentization, logic out of the markup, design system reuse, state scope and single source of truth, loading/empty/error states, semantic accessibility and keyboard use (WCAG 2.2 AA), and render performance.
@@ -16,13 +26,21 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 - Behavior scenarios E25–E30.
 
 ### Changed
+- **Lean mode has one independent check instead of two.** The Tech Lead reviews and verifies in the same call, running the tests itself; QA joins only for high risk or for proofs that need a build, an emulator or a browser.
+- **The main conversation carries less.** Measured on two real projects, it was 60% and 96% of the cost. The Conductor now delegates builds, emulators and investigations, and block closing ends with `/clear` and the line to start the next block.
+- **One file per task** (`tasks/<id>.md`, with the files where the work starts) plus an index with the status, instead of one growing `tasks.md`.
+- **The plan is touched twice per block**, at its start and at its closing, and keeps one line per closed block. Longer records go to the end of the history file, which used to be closed to additions.
+- QA has a "proof in the running product" routine, so device and build output stays out of the main conversation.
 - READMEs (English, Portuguese and Spanish) rewritten for first-time visitors: a one-line pitch, badges, an animated demo of `init` and a delivered block (`docs/assets/demo.svg`), a short quick start, a "Why Beltcrew" comparison table and a closing ask for a star. Getting-started guides no longer say the repository is private.
-- **Lean mode now includes the Tech Lead's code review** (Conductor + Developer + Tech Lead review + QA). It costs one review call per task or delivery; before, lean tasks shipped with no code review.
+- **Lean mode now includes the Tech Lead's code review**; before, lean tasks shipped with no code review.
 - The Developer checks their own diff against the quality and area rules before handing over, and searches for an existing helper or component before writing one.
 - Task Definition of Done, block closing and PR template include the code review result.
 - Product presentation (`docs/apresentacao/beltcrew-visao-de-produto.pptx`): new slide on the architecture and quality review (backend rules, design patterns, UI rules, review findings by rule ID); lean mode shows the Tech Lead review; the init table lists the review template and `reviews.md`; the roadmap marks the review as already on main.
 - READMEs (English, Portuguese and Spanish) now name what Beltcrew is in plain terms: a harness for LLM coding agents with multi-agent orchestration and LLM behavior evals.
 - Product presentation (`docs/apresentacao/beltcrew-visao-de-produto.pptx`) updated for 0.3: the Conductor chooses the mode, approvals by risk with a decision log, a new slide on cost (model per role, escalation, leaner context, estimated savings) and the roadmap with 0.3 delivered.
+
+### Fixed
+- `validateBeforePush: false` and `protectSecrets: false` were ignored on machines with `jq`: the hooks read `false` as "not set".
 
 ## [0.3.0] - 2026-12-06
 
@@ -65,5 +83,6 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 - Adapters for Claude Code, Gemini CLI and GitHub Copilot; Codex and Cursor read `AGENTS.md` directly.
 - Documentation in English, Portuguese (Brazil) and Spanish.
 
-[Unreleased]: https://github.com/LucianTavares/beltcrew/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/LucianTavares/beltcrew/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/LucianTavares/beltcrew/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/LucianTavares/beltcrew/releases/tag/v0.3.0

@@ -45,7 +45,7 @@ AI coding agents are fast, but left alone they skip the parts a good team never 
 | You re-explain your rules in every session | `AGENTS.md`, area rules and stack profiles load every time |
 | The agent asks about everything, or about nothing | You approve the block **once**; it stops only for what is irreversible, external or changes the goal |
 | "Done!" with no proof | Test scenarios written before code, verified by QA, simulated evidence always labeled |
-| Code nobody reviewed | A Tech Lead review on every task, each finding citing a rule (Clean Architecture, SOLID, a11y, performance) |
+| Code nobody reviewed | A Tech Lead review on every delivery (except in MVP mode, which says so), each finding citing a rule (Clean Architecture, SOLID, a11y, performance) |
 | Small choices made silently | Low-risk decisions recorded with the reason and how to undo them, listed in the PR |
 | Every call on the biggest model | A model per role (QA on a small one), escalating only when a check is unsure or keeps failing |
 | A `git push` with broken tests, or a secret in the chat | Hooks that block the push when validation fails and keep secrets out of the conversation |
@@ -54,10 +54,10 @@ It started as a working method refined over months of building mobile apps with 
 
 ## What you get
 
-- **A crew of five roles** as Claude Code subagents, each with a small, focused context, and a Conductor (your main conversation) that picks **full** or **lean** mode for each request.
+- **A crew of five roles** as Claude Code subagents, each with a small, focused context, and a Conductor (your main conversation) that picks **full** or **lean** mode for each request, unless you fix one. **MVP** mode is there for proving an idea fast.
 - **Blocks approved once.** Scope is approved, not every step.
 - **Assumed decisions, reviewed at the end**, in the block closing and in the PR.
-- **Code review against architecture and quality rules** on every task, in both modes.
+- **Code review against architecture and quality rules** on every delivery, in full and lean mode.
 - **Test scenarios before code**, each with how it will be proven: automated, real environment, or your own hands.
 - **Guardrails that are enforced, not just written:** permissions, pre-push validation, secret protection.
 - **Stack profiles:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` and `generic`. The core never names a tool; profiles do.
@@ -82,8 +82,9 @@ Restart Claude Code, then run `/beltcrew:update` in each project. It shows a dif
 | Command | What it does |
 | --- | --- |
 | `/beltcrew:init` | Sets up Beltcrew in the project: profiles, `AGENTS.md`, `CLAUDE.md`, permissions, area rules, plan and adapters |
-| `/beltcrew:start <request>` | Chooses the mode, builds the block proposal with the crew, and drives the approved block task by task |
+| `/beltcrew:start [full\|lean\|mvp] <request>` | Chooses the mode (or uses yours), builds the block proposal, and drives the approved block task by task. With no request, continues the current block |
 | `/beltcrew:close-block` | Runs the full validation, collects QA's report, updates the plan and suggests the next block |
+| `/beltcrew:usage` | Shows tokens and approximate cost per role and per block, from your local logs |
 | `/beltcrew:release` | Version bump, release checklist and "what changes for users" notes |
 | `/beltcrew:update` | Updates the project's Beltcrew files to the installed version, with a diff for approval |
 
@@ -106,7 +107,7 @@ Read more in [docs/en/crew.md](docs/en/crew.md) and [docs/en/getting-started.md]
 ```text
 core/        AGENTS.base.md (the rules), area rules, templates, adapters for each tool
 agents/      product-owner, architect, tech-lead, developer, qa
-skills/      init, start, close-block, release, update, test-scenarios
+skills/      init, start, close-block, usage, release, update, test-scenarios
 hooks/       hooks.json; scripts/ holds the hook scripts
 profiles/    one folder per stack
 evals/       LLM behavior evals: scenarios that check the harness behaves as intended
@@ -115,7 +116,7 @@ docs/        en, pt-BR, es
 
 ## Status
 
-Version 0.3. Tried first on mobile apps with Expo, now with profiles for web, APIs, Python and Go. Feedback and new profiles are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Version 0.4. Tried first on mobile apps with Expo, now with profiles for web, APIs, Python and Go. Feedback and new profiles are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Like it? Give it a star ⭐
 

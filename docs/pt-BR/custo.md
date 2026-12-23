@@ -1,6 +1,30 @@
 # Custo e modelos
 
-O Beltcrew gasta tokens de duas formas: o **modelo** em que cada papel roda e o **contexto** que cada papel carrega. A versão 0.3 reduz as duas coisas sem tirar nenhuma verificação: toda task continua revisada, todo cenário continua verificado e toda afirmação continua com evidência.
+O Beltcrew gasta tokens de duas formas: o **modelo** em que cada papel roda e o **contexto** que cada papel carrega. A maior parte do custo está no segundo, e num lugar só: a sua conversa principal.
+
+## Para onde vão os tokens (medido)
+
+Dois projetos mobile reais, em novembro e dezembro de 2026 (Beltcrew 0.1 a 0.3; a maior parte do projeto B é de antes de ele adotar o Beltcrew), com os tokens dos logs locais a preços de lista:
+
+| Projeto | Condutor (conversa principal) | Desenvolvedor | Tech Lead + QA | PO + Arquiteto |
+| --- | --- | --- | --- | --- |
+| A: 25 blocos, a maioria sem Tech Lead e QA | 60% | 26% | 12% | 2% |
+| B: quase todo em conversa comum, sem a equipe | 96% | 2% | 2% | 0% |
+
+- **Desligar os revisores muda o custo de lugar mais do que corta.** Nos dias em que o projeto A trabalhou só com Condutor e Desenvolvedor, o Condutor foi 92% do custo: ele assumiu os testes e o emulador.
+- **Sessão longa sai cara.** Elas duraram dias e passaram de 360 mil tokens, relidos a cada passo. Só a releitura acima de 100 mil tokens foi 11% do custo no A e 27% no B.
+
+O que a 0.4 faz a respeito:
+
+| Antes (0.3) | Agora (0.4) |
+| --- | --- |
+| Blocos encadeados na mesma conversa | O fechamento termina com `/clear` e a linha para começar o próximo bloco; `/beltcrew:start` sozinho retoma; um aviso aparece acima de 150 mil tokens |
+| Saída de testes, builds e emulador na conversa principal | O `run-check.sh` guarda o log em arquivo; o QA faz as provas e devolve um relatório curto |
+| Plano sem limite (37 KB no projeto A), lido em quase toda revisão | Tocado duas vezes por bloco, com aviso acima de 8 KB |
+| Um `tasks.md` com todas as tasks | Um arquivo por task, apontando por onde começar |
+| Modo enxuto com dois verificadores | Uma verificação única |
+
+Estas mudanças ainda não foram medidas. Compare os seus próprios blocos com `/beltcrew:usage`.
 
 ## Modelo por papel
 
@@ -36,7 +60,7 @@ O Condutor troca uma chamada para o `escalation.model` quando:
 
 Cada escalonamento fica registrado na evidência da task e no fechamento do bloco, para quem revisa o PR ver onde o caminho barato não foi aceito.
 
-## Menos contexto, mesmas verificações
+## Menos contexto, mesmas verificações (0.3)
 
 | Antes (0.2) | Agora (0.3) |
 | --- | --- |
@@ -50,7 +74,7 @@ Cada escalonamento fica registrado na evidência da task e no fechamento do bloc
 
 ## Economia estimada
 
-Uma **estimativa, não uma medição**: um bloco no modo completo com 4 tasks em 2 entregas, tudo no Claude Opus 5.5 na 0.2, preços de lista da API (US$ 4/20 por milhão de tokens de entrada/saída no Opus 5.5, US$ 2/10 no Sonnet 5.5, US$ 0,10/0,50 no Haiku 5.5). Premissas por chamada: cerca de 15 mil tokens fixos de início (prompt de sistema, ferramentas, `AGENTS.md`), Desenvolvedor 60 mil de entrada e 15 mil de saída por task, revisão do Tech Lead 15 mil de entrada, verificação do QA 20 mil de entrada, saída de testes 10 mil antes e 3 mil depois. O cache de prompt reduz todas as linhas num fator parecido, então os percentuais valem mais que os valores em dólar.
+Uma **estimativa, não uma medição**, feita para a 0.3. Ela conta só as chamadas da equipe, não a conversa principal, então a economia real sobre o total é menor: um bloco no modo completo com 4 tasks em 2 entregas, tudo no Claude Opus 5.5 na 0.2, preços de lista da API (US$ 4/20 por milhão de tokens de entrada/saída no Opus 5.5, US$ 2/10 no Sonnet 5.5, US$ 0,10/0,50 no Haiku 5.5). Premissas por chamada: cerca de 15 mil tokens fixos de início (prompt de sistema, ferramentas, `AGENTS.md`), Desenvolvedor 60 mil de entrada e 15 mil de saída por task, revisão do Tech Lead 15 mil de entrada, verificação do QA 20 mil de entrada, saída de testes 10 mil antes e 3 mil depois. O cache de prompt reduz todas as linhas num fator parecido, então os percentuais valem mais que os valores em dólar.
 
 | Configuração | Chamadas por bloco | Custo estimado por bloco | Em relação à 0.2 |
 | --- | --- | --- | --- |
@@ -59,9 +83,9 @@ Uma **estimativa, não uma medição**: um bloco no modo completo com 4 tasks em
 | 0.3 **balanced** | 12 | cerca de US$ 3,50 | cerca de 35% menos |
 | 0.3 **economy** | 12 | cerca de US$ 1,70 | cerca de 65% menos |
 
-O modo enxuto não tem Product Owner e chama o Tech Lead só para a revisão de código (cerca de 15k tokens de entrada por task ou entrega, a partir da próxima versão), então a fatia do QA é maior e o preset balanced economiza proporcionalmente mais. Escalonamentos devolvem parte do custo quando acontecem; espere-os numa minoria das tasks. Numa assinatura do Claude, as mesmas proporções valem para seus limites de uso em vez de dólares.
+Escalonamentos devolvem parte do custo quando acontecem; espere-os numa minoria das tasks. Numa assinatura do Claude, as mesmas proporções valem para seus limites de uso em vez de dólares.
 
-Para conferir no seu projeto, compare o custo ou o uso de dois blocos parecidos, antes e depois, por exemplo com `/cost` no Claude Code ou na página de uso do Console.
+Para conferir no seu projeto, rode `/beltcrew:usage`: ele lê as contagens de tokens dos seus logs locais e mostra o custo por papel e por bloco. Os dólares são preços de lista, não a sua fatura.
 
 ## Trade-offs
 
@@ -69,4 +93,5 @@ Para conferir no seu projeto, compare o custo ou o uso de dois blocos parecidos,
 - **economy** coloca o Desenvolvedor no Sonnet. Bom para trabalho de rotina numa base bem testada; espere mais rodadas de "changes requested" em tasks difíceis, e cada falha repetida escala para o Opus. Evite em épicos de alto risco.
 - **quality** é o comportamento da 0.2 só com a economia de contexto. Use num épico crítico, ou para comparar.
 - Verificar por entrega significa que um problema na primeira task de uma entrega aparece um pouco depois. Tasks das quais outras dependem, e tasks de alto risco, continuam sendo verificadas sozinhas.
-- O Tech Lead não roda mais os testes de novo. A independência é mantida pelo QA, que continua rodando os testes por conta própria.
+- No modo completo o Tech Lead não roda os testes de novo: o QA roda. No enxuto, quem roda é o Tech Lead, porque é o único verificador. Um par de olhos deixa passar mais que dois; use o completo quando isso importar.
+- O modo MVP troca revisão por velocidade. Use-o para descobrir se uma ideia faz sentido, não para manter um produto de que as pessoas dependem.

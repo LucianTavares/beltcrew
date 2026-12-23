@@ -22,7 +22,8 @@ Abre Claude Code en el proyecto (nuevo o existente) y ejecuta `/beltcrew:init`. 
 | `CLAUDE.md` | Importa `AGENTS.md` y agrega lo específico de Claude Code |
 | `.claude/settings.json` | Permisos: lectura y validación libres; commit, push y borrados piden aprobación; secretos bloqueados |
 | `.claude/rules/` | Reglas que solo se cargan en los archivos correspondientes (interfaz, backend, stack) |
-| `.beltcrew/config.json` | Idioma, perfiles, comandos, archivo de plan, modelo por rol |
+| `.beltcrew/config.json` | Idioma, perfiles, comandos, archivo de plan, modo por defecto, modelo por rol |
+| `.beltcrew/bin/` | `run-check.sh`: ejecuta los comandos de validación y muestra solo el resultado |
 | `.beltcrew/templates/` | Plantillas de bloque, tarea, ADR, PR, incidente y release |
 | `.beltcrew/work/` | Una carpeta por bloque con la historia, el plan, las tareas y el informe de QA |
 | `PLAN.md` | Solo el estado actual |
@@ -31,7 +32,9 @@ Abre Claude Code en el proyecto (nuevo o existente) y ejecuta `/beltcrew:init`. 
 ```text
 /beltcrew:start <lo que quieres>
 ```
-El Conductor elige el modo **completo** o **ligero** y te trae una propuesta de bloque para aprobar, con las preguntas que realmente te necesitan. Dentro del bloque, el equipo toma solo las decisiones de bajo riesgo (reversibles, locales, dentro del objetivo) y registra cada una en `decisions.md`; revisas esa lista en el cierre y en el PR. Solo pregunta antes de algo irreversible, externo o que cambie el objetivo.
+El Conductor elige el modo **completo** o **ligero** (o usa el que indiques: `/beltcrew:start mvp <idea>`; ver [equipo.md](equipo.md)) y te trae una propuesta de bloque para aprobar, con las preguntas que realmente te necesitan. Dentro del bloque, el equipo toma solo las decisiones de bajo riesgo (reversibles, locales, dentro del objetivo) y registra cada una en `decisions.md`; revisas esa lista en el cierre y en el PR. Solo pregunta antes de algo irreversible, externo o que cambie el objetivo.
+
+Cuando un bloque se cierre, usa `/clear` antes del siguiente: todo lo necesario está en disco, y una conversación larga es lo que más cuesta. Para continuar un bloque más tarde, ejecuta `/beltcrew:start` sin pedido.
 
 ## Otras herramientas de IA
 Codex y Cursor leen `AGENTS.md` directamente. `/beltcrew:init` crea `GEMINI.md` para Gemini CLI y `.github/copilot-instructions.md` para GitHub Copilot cuando los eliges. En esas herramientas no hay subagentes: el asistente asume cada rol por turnos, siguiendo la sección 5 de `AGENTS.md`.

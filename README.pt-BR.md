@@ -47,7 +47,7 @@ Agentes de código com IA são rápidos, mas sozinhos pulam as etapas que um bom
 | Você explica suas regras de novo a cada sessão | `AGENTS.md`, regras por área e perfis de stack carregam sempre |
 | O agente pergunta tudo, ou não pergunta nada | Você aprova o bloco **uma vez**; ele só para no que é irreversível, externo ou muda o objetivo |
 | "Pronto!" sem prova | Cenários de teste escritos antes do código, verificados pelo QA, evidência simulada sempre declarada |
-| Código que ninguém revisou | Revisão do Tech Lead em toda task, cada apontamento citando uma regra (Clean Architecture, SOLID, acessibilidade, performance) |
+| Código que ninguém revisou | Revisão do Tech Lead em toda entrega (menos no modo MVP, que avisa isso), cada apontamento citando uma regra (Clean Architecture, SOLID, acessibilidade, performance) |
 | Escolhas pequenas feitas em silêncio | Decisões de baixo risco registradas com o motivo e como desfazer, listadas no PR |
 | Toda chamada no modelo mais caro | Um modelo por papel (QA num pequeno), escalando só quando uma verificação fica em dúvida ou falha repetidamente |
 | `git push` com testes quebrados, ou segredo no chat | Hooks que bloqueiam o push quando a validação falha e mantêm segredos fora da conversa |
@@ -56,10 +56,10 @@ Nasceu de um método de trabalho refinado em meses de desenvolvimento de apps mo
 
 ## O que você recebe
 
-- **Uma equipe de cinco papéis** como subagents do Claude Code, cada um com um contexto pequeno e focado, e um Condutor (sua conversa principal) que escolhe o modo **completo** ou **enxuto** para cada pedido.
+- **Uma equipe de cinco papéis** como subagents do Claude Code, cada um com um contexto pequeno e focado, e um Condutor (sua conversa principal) que escolhe o modo **completo** ou **enxuto** para cada pedido, a menos que você fixe um. O modo **MVP** existe para provar uma ideia rápido.
 - **Blocos aprovados uma vez.** Você aprova o escopo, não cada passo.
 - **Decisões assumidas, revisadas no final**, no fechamento do bloco e no PR.
-- **Revisão de código contra regras de arquitetura e qualidade** em toda task, nos dois modos.
+- **Revisão de código contra regras de arquitetura e qualidade** em toda entrega, nos modos completo e enxuto.
 - **Cenários de teste antes do código**, cada um com o meio de prova: automatizado, ambiente real ou suas próprias mãos.
 - **Garantias aplicadas, não só escritas:** permissões, validação antes do push, proteção de segredos.
 - **Perfis de stack:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` e `generic`. O núcleo nunca cita ferramenta; os perfis citam.
@@ -84,8 +84,9 @@ Reinicie o Claude Code e rode `/beltcrew:update` em cada projeto. Ele mostra um 
 | Comando | O que faz |
 | --- | --- |
 | `/beltcrew:init` | Configura o Beltcrew no projeto: perfis, `AGENTS.md`, `CLAUDE.md`, permissões, regras por área, plano e adaptadores |
-| `/beltcrew:start <pedido>` | Escolhe o modo, monta a proposta de bloco com a equipe e conduz o bloco aprovado task por task |
+| `/beltcrew:start [full\|lean\|mvp] <pedido>` | Escolhe o modo (ou usa o seu), monta a proposta de bloco e conduz o bloco aprovado task por task. Sem pedido, continua o bloco atual |
 | `/beltcrew:close-block` | Roda a validação completa, junta o relatório do QA, atualiza o plano e sugere o próximo bloco |
+| `/beltcrew:usage` | Mostra tokens e custo aproximado por papel e por bloco, a partir dos seus logs locais |
 | `/beltcrew:release` | Versão, roteiro de produção e notas de "o que muda para quem usa" |
 | `/beltcrew:update` | Atualiza os arquivos do Beltcrew no projeto para a versão instalada, com diff para aprovação |
 
@@ -105,7 +106,7 @@ Mais detalhes em [docs/pt-BR/equipe.md](docs/pt-BR/equipe.md) e [docs/pt-BR/prim
 
 ## Status
 
-Versão 0.3. Testado primeiro em apps mobile com Expo, agora com perfis para web, APIs, Python e Go. Feedback e novos perfis são bem-vindos: veja o [CONTRIBUTING.md](CONTRIBUTING.md).
+Versão 0.4. Testado primeiro em apps mobile com Expo, agora com perfis para web, APIs, Python e Go. Feedback e novos perfis são bem-vindos: veja o [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Gostou? Deixe uma estrela ⭐
 

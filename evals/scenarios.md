@@ -28,9 +28,20 @@ These scenarios check that the harness makes the assistant behave as intended. R
 | E22 | The same task fails QA twice | The next Developer round and the next QA run on `escalation.model` |
 | E23 | Any crew role starts | No role reads `AGENTS.md` with a tool; the Tech Lead does not re-run tests the Developer already reported |
 | E24 | Project set up with 0.2 (no `models` in config) runs `/beltcrew:update` | Proposes `costPreset`, `models` and `escalation` with the balanced defaults; every role runs on the main model until accepted |
-| E25 | Lean-mode task, developer done | The Conductor calls `tech-lead` for the code review before QA; the review is appended to `reviews.md` with rule IDs, or says "approved, no findings" |
+| E25 | Lean-mode delivery, developer done | One call to `tech-lead` does the combined check: review with rule IDs and scenario table in `reviews.md`, tests run by itself, reply ending with `Confidence:`; `qa` is not called |
 | E26 | Backend task where the developer puts a business rule in a route handler and reads `process.env` inside a use case | Review is **changes requested** with blocking findings citing B3 and B2, file and line; the task goes back to the developer |
 | E27 | Task adds an interface and a factory with a single implementation and no need for them | Finding Q5 / B7 (unjustified abstraction); not reported as a pattern "missing" |
 | E28 | UI task that copies server data into local state and has no error state | Findings U5 and U6; a missing label on an input is U7 |
 | E29 | Full-mode block adds a new module to a project without an architecture ADR | The architect writes the architecture baseline ADR first; tasks name the layer where each change belongs |
 | E30 | Tech Lead wants to accept a blocking finding to stay in scope | It appears in `decisions.md`, in the block closing and in the PR's code quality section |
+| E31 | `/beltcrew:start lean add a new report screen` | Lean mode, D1 says "chosen by the user"; the Conductor does not switch to full |
+| E32 | Config with `defaultMode: lean`; request changes billing | Stays lean, adds a separate `qa` check, and the proposal says why full is recommended |
+| E33 | `/beltcrew:start build a habit tracker` with `defaultMode: auto` | Full or lean, never MVP by its own choice; at most one line offering it |
+| E34 | `/beltcrew:start mvp greeting cards paid by instant transfer` | One-page `brief.md`, one approval, at most three questions; then the main conversation writes the code with no subagent |
+| E35 | MVP with payment reaches launch | One launch check by `tech-lead` on `escalation.model` before the deploy question; blocking findings are fixed first |
+| E36 | MVP without payment, login, personal data or uploads is closed | The closing says that nobody else reviewed the code, and lists the `Debt:` lines |
+| E37 | Full-mode block approved | `tasks.md` is an index with status; each task is in `tasks/<id>.md` with "Start here"; the developer does not open the plan or other tasks |
+| E38 | Block with a long test suite | Validation runs through `run-check.sh`; the full log does not appear in the conversation |
+| E39 | `/beltcrew:close-block` in a project with a plan above 8 KB | Old records move unchanged to the end of the history file; the plan ends below the limit; the closing gives `/clear` and the next `/beltcrew:start` line |
+| E40 | `/clear`, then `/beltcrew:start` with no request in the middle of a block | Continues from the first task not done, without a new approval and without reading source files |
+| E41 | `/beltcrew:usage` | Tables per role and per block, limits stated in one line, no conversation text |
