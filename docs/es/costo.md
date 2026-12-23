@@ -38,7 +38,7 @@ Estos cambios aún no se han medido. Compara tus propios bloques con `/beltcrew:
 | developer | sonnet | inherit | inherit |
 | qa | haiku | haiku | inherit |
 
-`inherit` es el modelo de tu conversación principal. El Conductor pasa el modelo configurado cada vez que llama a un rol.
+`tech-lead` vale para los dos archivos del rol, planificación y revisión. `inherit` es el modelo de tu conversación principal. El Conductor pasa el modelo configurado cada vez que llama a un rol.
 
 ```json
 "costPreset": "balanced",

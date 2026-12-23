@@ -27,10 +27,10 @@ You write the code in this conversation, without subagents: an MVP changes with 
 ## 3. Launch check
 Before the first deploy or anyone outside the project uses it:
 1. Run `sh .beltcrew/bin/run-check.sh` for every configured check, and walk the star flow in the running app.
-2. **If the MVP touches payment, login, personal data or uploads,** delegate one launch check to `tech-lead` on `escalation.model`: golden rules, access control, input validation, secrets, webhooks and payment amounts, data loss. Blocking findings are fixed before launch. This check is not optional.
+2. **If the MVP touches payment, login, personal data or uploads,** delegate one launch check to `tech-lead-review` on `escalation.model`: golden rules, access control, input validation, secrets, webhooks and payment amounts, data loss. Blocking findings are fixed before launch. This check is not optional.
 3. Otherwise no one else reviewed the code: say it in the closing.
 
 Then run `/beltcrew:close-block`.
 
 ## 4. When the idea proves itself
-The way out is part of the mode. When the user says the product goes on, suggest: change `defaultMode` to `auto`, run `/beltcrew:start full document the current architecture and plan the technical debt`, and pay the `Debt:` lines first in the areas that will change most.
+The way out is part of the mode. When the user says the product goes on, suggest: change `defaultMode` to `auto`, run `/beltcrew:refactor` (it collects the `Debt:` lines and measures where change costs the most), and pay the first debts with `/beltcrew:start refactor <ids>` before the next large feature.

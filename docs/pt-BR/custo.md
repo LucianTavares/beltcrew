@@ -38,7 +38,7 @@ O `.beltcrew/config.json` define um modelo por papel. O `/beltcrew:init` pergunt
 | developer | sonnet | inherit | inherit |
 | qa | haiku | haiku | inherit |
 
-`inherit` é o modelo da sua conversa principal. O Condutor passa o modelo configurado toda vez que chama um papel.
+`tech-lead` vale para os dois arquivos do papel, planejamento e revisão. `inherit` é o modelo da sua conversa principal. O Condutor passa o modelo configurado toda vez que chama um papel.
 
 ```json
 "costPreset": "balanced",

@@ -83,4 +83,15 @@ run "check missing command"       'could not read'    2 validate
 run "check refuses other command" 'Usage'             2 'git push'
 [ "$(sh "$P/.beltcrew/bin/run-check.sh" test | wc -l)" -le 9 ] && [ "$(wc -l < "$P/.beltcrew/logs/test.log")" -eq 11 ] \
   && echo "ok   check output is short, log is full" || { echo "FAIL check output is short, log is full"; fail=1; }
+
+# Hotspots
+G="$TMP/git"; mkdir -p "$G/src" "$G/node_modules"; (
+  cd "$G" && git init -q . && git config user.email t@example.com && git config user.name t
+  printf '1\n2\n3\n' > "src/big file.ts"; echo 1 > src/small.ts; echo 1 > node_modules/x.js; echo 1 > README.md; echo 1 > src/small.test.ts; echo 1 > src/small_test.go; echo 1 > src/gone.ts
+  git add -A && git commit -qm a && echo 4 >> "src/big file.ts" && git rm -q src/gone.ts && git commit -qam b ) >/dev/null
+out=$(cd "$G" && sh "$S/hotspots.sh"); want='8 2 4 src/big file.ts
+1 1 1 src/small.ts'
+[ "$(printf '%s\n' "$out" | tail -n 2)" = "$want" ] && ! printf '%s' "$out" | grep -qE 'node_modules|README|gone|test' \
+  && echo "ok   hotspots rank code only" || { echo "FAIL hotspots rank code only: $out"; fail=1; }
+(cd "$TMP/plain" && sh "$S/hotspots.sh" >/dev/null 2>&1); [ $? -eq 2 ] && echo "ok   hotspots outside git" || { echo "FAIL hotspots outside git"; fail=1; }
 exit $fail

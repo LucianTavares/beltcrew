@@ -1,6 +1,6 @@
 ## Block X: <name>
 
-**Mode:** full | lean, because <one line> (assumed by the Conductor, or fixed by you or the project; change it when approving)
+**Mode:** full | lean | refactor, because <one line> (assumed by the Conductor, or fixed by you or the project; change it when approving)
 
 **Value:** <2 to 4 lines: what changes for users or for the product>
 
@@ -9,14 +9,14 @@
 2. X2 — <verifiable goal>
 
 **Acceptance criteria**
-- <criterion>
+- A1: given <state with real values>, when <action>, then <observable result>
 
 **Out of scope:** <what is not included and why>
 
 **Test scenarios**
 | ID | Scenario | How to verify |
 | --- | --- | --- |
-| S1 | Happy path: <...> | automated test |
+| S1 | A1, happy path: <...> | automated test |
 | S2 | No network | automated test |
 | S3 | Corrupted data | automated test |
 | S4 | First run | automated test |

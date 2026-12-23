@@ -4,6 +4,24 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-22
+
+**Updating a project from 0.4:** update the plugin, restart Claude Code and run `/beltcrew:update`. It proposes the new rules in `AGENTS.md` and the new templates. If the project has its own `.claude/agents/tech-lead.md`, its review rules move to `tech-lead-review.md`.
+
+### Added
+- **`/beltcrew:refactor`**: audits an existing project without changing code. The Architect looks at architecture, tools and dependencies, the Tech Lead at code quality, guided by the files that change the most. The result is `docs/architecture/tech-debt.md`, with up to 10 debts, each with evidence of what it costs, and a recommendation of what to pay and what to leave.
+- **Refactor mode** (`/beltcrew:start refactor T1 T3`): pays up to 3 chosen debts. QA first writes tests of the current behavior, which the Developer cannot edit; every step leaves the product working.
+- `scripts/hotspots.sh`: ranks source files by changes x size, from the git history.
+- Behavior scenarios E42–E51.
+
+### Changed
+- **Tech Lead in two seats:** `tech-lead` plans and audits, `tech-lead-review` reviews. Each call loads only the instructions it uses. Both run on the model set for `tech-lead`.
+- **Reviews look for bugs (`BUG`) and security holes (`SEC`) first**, then architecture, then style. Each one must name the input and the wrong result.
+- **Product Owner:** acceptance criteria are numbered and carry a concrete example (given/when/then); the story says which smaller version already delivers the value.
+- **Architect:** writes the contract between parts built apart, and says how a machine can check each structural rule.
+- **Developer:** a bug fix starts with a failing test; after two different attempts without progress, the task goes back instead of getting a workaround.
+- **QA:** tries to break the delivery beyond the listed scenarios, and uses the running product when it runs locally.
+
 ## [0.4.0] - 2026-12-22
 
 **Updating a project from 0.3:** update the plugin, restart Claude Code and run `/beltcrew:update`. It proposes `defaultMode`, `planMaxBytes` and `contextWarnTokens` in the config, `.beltcrew/bin/run-check.sh`, the new plan layout (old records move to the history file), the new rules in `AGENTS.md` (section 19), `.claude/rules/backend.md` and `ui.md`, the `code-review.md` template and the `architecture` command. Blocks in progress keep their task format.
@@ -83,6 +101,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 - Adapters for Claude Code, Gemini CLI and GitHub Copilot; Codex and Cursor read `AGENTS.md` directly.
 - Documentation in English, Portuguese (Brazil) and Spanish.
 
-[Unreleased]: https://github.com/LucianTavares/beltcrew/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/LucianTavares/beltcrew/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/LucianTavares/beltcrew/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/LucianTavares/beltcrew/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/LucianTavares/beltcrew/releases/tag/v0.3.0
