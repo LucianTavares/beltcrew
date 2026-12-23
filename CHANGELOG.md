@@ -4,6 +4,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+### Changed
+- Product presentation (`docs/apresentacao/beltcrew-visao-de-produto.pptx`) updated for 0.7: three new slides (the five modes, visual proof, measured cost per role), and the roles, review, guarantees, example and roadmap slides brought up to date.
+
 ## [0.7.0] - 2026-12-23
 
 **Updating a project from 0.6:** update the plugin, restart Claude Code and run `/beltcrew:update`. In projects with screens it proposes `commands.preview` and `previewDir`, `.beltcrew/bin/look.mjs` with its permission, and the new rules. Project copies of `qa.md` or `tech-lead-review.md` need the new visual proof part.
