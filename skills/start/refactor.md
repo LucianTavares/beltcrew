@@ -19,6 +19,7 @@ Follow section 3 of `/beltcrew:start` in full mode, with these differences:
 - Small steps: every task leaves all tests green and can be reverted alone.
 - The Developer **does not edit the safety net**. If one of its tests has to change, the behavior changed: the task goes back to you.
 - `tech-lead-review` also checks that the debt's sign is met and that no debt of the same kind was added elsewhere.
+- When the refactor touches UI code, `qa` takes the visual proof **before** the first change too, and compares: the screens must look the same.
 - `qa` runs the safety net again after each delivery and compares with the first run: same tests, same results.
 - Stop and tell the user if the real cost shows itself much larger than the effort in the list. Stopping with a smaller, finished improvement is better than a half-done large one.
 

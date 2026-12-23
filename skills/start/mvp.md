@@ -16,6 +16,7 @@ When the project already has real users, say so in the proposal: MVP mode has fe
 ## 2. Build
 You write the code in this conversation, without subagents: an MVP changes with every look the user takes at it.
 - Follow the build order of the brief: a thin foundation, then the star flow with fake data until it feels right, then real data, then money, then launch. Each step ends with something the user can open.
+- When a step changes a screen, look at it yourself before saying it is ready: `run-check.sh preview` and `node .beltcrew/bin/look.mjs`, or the address of the running server, and open the screenshots.
 - After each step, tell the user in one or two lines what to look at, and go on. Do not wait for an answer unless the step needs one.
 - Take the product decisions the brief leaves open the way you would recommend, and record the ones the user may want to change in `decisions.md`.
 - **Code rules that apply:** `Q2`, `Q5`, `Q6`, `Q8` (`AGENTS.md` section 19) and, when the area has them, `B8` to `B11` and `U6`, `U7`. Layers, ports, use-case classes and other architecture rules (`Q1`, `B1` to `B7`) do not: simple modules, direct code.

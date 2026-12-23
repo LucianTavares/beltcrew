@@ -59,6 +59,7 @@ It started as a working method refined over months of building mobile apps with 
 - **Assumed decisions, reviewed at the end**, in the block closing and in the PR.
 - **Code review against architecture and quality rules** on every delivery, in full and lean mode.
 - **Test scenarios before code**, each with how it will be proven: automated, real environment, or your own hands.
+- **Screens seen before they are done:** the crew opens the product in a browser, walks the flow and compares it with your design.
 - **Guardrails that are enforced, not just written:** permissions, pre-push validation, secret protection.
 - **Stack profiles:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` and `generic`. The core never names a tool; profiles do.
 - **Cost under control:** presets **economy**, **balanced** and **quality**; see [docs/en/cost.md](docs/en/cost.md).
@@ -117,7 +118,7 @@ docs/        en, pt-BR, es
 
 ## Status
 
-Version 0.6. Tried first on mobile apps with Expo, now with profiles for web, APIs, Python and Go. Feedback and new profiles are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Version 0.7. Tried first on mobile apps with Expo, now with profiles for web, APIs, Python and Go. Feedback and new profiles are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Like it? Give it a star ⭐
 

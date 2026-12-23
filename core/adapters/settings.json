@@ -16,6 +16,7 @@
       "Bash(git show:*)",
       "Bash(sh .beltcrew/bin/run-check.sh:*)",
       "Bash(sh .beltcrew/bin/squad.sh:*)",
+      "Bash(node .beltcrew/bin/look.mjs:*)",
       "{{ALLOW_VALIDATION_COMMANDS}}"
     ],
     "ask": [

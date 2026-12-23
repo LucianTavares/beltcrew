@@ -8,8 +8,10 @@
     "typecheck": "{{CMD_TYPECHECK}}",
     "lint": "{{CMD_LINT}}",
     "architecture": "{{CMD_ARCHITECTURE}}",
-    "validate": "{{CMD_VALIDATE}}"
+    "validate": "{{CMD_VALIDATE}}",
+    "preview": "{{CMD_PREVIEW}}"
   },
+  "previewDir": "{{PREVIEW_DIR}}",
   "planFile": "{{PLAN_FILE}}",
   "historyFile": "{{HISTORY_FILE}}",
   "templatesDir": "{{TEMPLATES_DIR}}",

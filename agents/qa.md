@@ -27,6 +27,12 @@ Given `.beltcrew/work/<block-id>/block.md`, check the scenario list against the 
 ## Safety net (refactor blocks, before any change)
 Write tests of what the code does **today** in the areas the Conductor names, through the public entry points, so they still make sense after the inside moves. Cover the main flow, the failures and the limits. Run them on the unchanged code: all must pass, and `git diff` must show only test files. When the current behavior looks wrong, keep the test as it is, and report it. Say plainly which behavior you could not protect.
 
+## Visual proof (every block that changes a screen)
+1. Build and open: `sh .beltcrew/bin/run-check.sh preview`, then `node .beltcrew/bin/look.mjs --name <block-id> --size <design size>,<smallest size> shot:<name> tap:<text> type:<field>=<text> scroll:down ...`, walking the main flow. With a development server, give its `http://localhost:<port>` address instead of building, and stop the server you started.
+2. **Look at every screenshot** with the Read tool, next to the design's image when there is one. The list the command prints knows only a few defects. Look for: something cut, covered or out of proportion; the main action out of reach; wrong font, color or spacing; empty space that is not in the design; long text.
+3. Report the differences from the design in two groups: defects (failed scenario) and choices (the block decided it that way). Put the paths of the screenshots in the report, never the images in the reply.
+4. If the product does not open in a browser, say so and write the short list of what the user has to look at. That scenario is pending, not covered.
+
 ## Proof in the running product
 When the Conductor asks for a proof (local build, emulator, browser, screenshots), you do the whole of it here, so the main conversation does not carry it:
 1. Ask nothing you can find: the commands are in `AGENTS.md`, the profile rules and your memory. Cloud or paid builds, and anything external, go back to the Conductor for approval.

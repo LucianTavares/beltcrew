@@ -4,6 +4,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
+**Updating a project from 0.6:** update the plugin, restart Claude Code and run `/beltcrew:update`. In projects with screens it proposes `commands.preview` and `previewDir`, `.beltcrew/bin/look.mjs` with its permission, and the new rules. Project copies of `qa.md` or `tech-lead-review.md` need the new visual proof part.
+
+### Added
+- **Screens are seen before they are done:** a block that changes a screen closes only after someone opened it running, at two sizes, and compared it with the design (`AGENTS.md` section 7, rule U13). QA does it in full mode, the Tech Lead in lean mode, the main conversation in MVP mode. When the product does not open in a browser, the user is asked to look.
+- **`look.mjs`**, copied to `.beltcrew/bin/`: opens a local page or the built preview in a headless browser, taps and types, saves screenshots and lists giant or covered controls, pages that are too wide, broken images and errors. No dependency to install; needs Node 22 and Chrome, Chromium or Edge.
+- `run-check.sh preview`, "Seen running" in the block closing, and behavior scenarios E60–E63.
+
+### Changed
+- Opening the project's own screens in a local headless browser no longer needs a request from the user. Devices and emulators still do.
+
 ## [0.6.0] - 2026-12-23
 
 **Updating a project from 0.5:** update the plugin, restart Claude Code and run `/beltcrew:update`. It proposes `.beltcrew/bin/squad.sh` with its permission, the `squad` keys in the config, and the new rules and templates. If the project has its own copy of `developer.md` or `tech-lead.md` in `.claude/agents/`, it needs the new Squad part.

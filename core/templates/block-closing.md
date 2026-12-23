@@ -11,6 +11,8 @@
 - ✅ S5 <scenario> — real-environment proof (<device/environment, version>)
 - ⏳ S7 <scenario> — pending: <reason>
 
+**Seen running:** <screens looked at, sizes, browser or device, what was fixed; "no screen changed"; or "nobody saw this running", with the reason>
+
 **Assumed decisions to review:** <every line of `decisions.md`, one line each, or "none">
 
 **Technical debt:** <taken on: `Debt:` lines of `decisions.md`; paid: IDs of `tech-debt.md`; or "none">
