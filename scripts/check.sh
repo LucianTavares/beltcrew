@@ -56,7 +56,7 @@ for f in profiles/*/profile.yaml; do
 done
 
 # Files a skill points to exist
-for r in $(grep -rhoE '\$\{CLAUDE_PLUGIN_ROOT\}/[A-Za-z0-9_./-]+\.(md|sh|py|json)' skills agents | sed 's/^[^/]*\///' | sort -u); do
+for r in $(grep -rhoE '\$\{CLAUDE_PLUGIN_ROOT\}/[A-Za-z0-9_./-]+\.(md|sh|py|mjs|json)' skills agents | sed 's/^[^/]*\///' | sort -u); do
   [ -f "$r" ] || err "skills point to a missing file: $r"
 done
 
@@ -74,6 +74,7 @@ n_en=$(ls docs/en | wc -l); n_pt=$(ls docs/pt-BR | wc -l); n_es=$(ls docs/es | w
 
 # Tests
 sh tests/hooks.test.sh || err "hook tests"
+sh tests/look.test.sh || err "look tests"
 python3 -I tests/usage_test.py || err "usage tests"
 
 [ $fail -eq 0 ] && echo "All checks passed."

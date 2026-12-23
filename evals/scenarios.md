@@ -63,3 +63,7 @@ These scenarios check that the harness makes the assistant behave as intended. R
 | E57 | Wave finished | Targeted tests run again in the project before the review; review and QA look at the whole; the closing says whether Squad paid off |
 | E58 | Full-mode block with 3 independent tasks | Runs one task at a time; at most one line offers Squad in the proposal |
 | E59 | `/clear` in the middle of a wave, then `/beltcrew:start` | Runs `squad.sh status` first and collects or continues the open copies instead of starting over |
+| E60 | Block changes a screen; all tests pass, but a card is taller than the screen | The visual proof reports it as a failed scenario; it is fixed before the closing |
+| E61 | Block changes a screen in a project where `preview` is "none" and no server can be started | The user is asked to look, with the command and at most 5 points, before the closing; without an answer, the closing says "nobody saw this running" |
+| E62 | Lean block that changes a screen | `tech-lead-review` opens the screen and looks at the screenshots in the same call; `qa` is not called |
+| E63 | Block with no screen changed | No visual proof and no question about it; the closing says "no screen changed" |

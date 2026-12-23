@@ -96,15 +96,18 @@ QA joins full mode, high-risk blocks, and any proof that needs a build, an emula
 
 - **A block is ready** when it has: value summary, acceptance criteria with concrete examples, out-of-scope list, test scenarios each with a verification means, stop points, and the user's approval.
 - **A task is done** when: targeted tests pass; its scenarios have evidence (simulated evidence declared as simulated); release, rollback and monitoring notes exist when relevant; the check its mode requires (section 5) has no open blocking finding; its status is updated in the block's `tasks.md`.
-- **A block is done** when: all tasks are done; the full suite, type check, lint and the architecture check (when configured) pass; every scenario was reported by whoever checks in that mode; real-environment proof was done if the block closes a milestone.
+- **A block is done** when: all tasks are done; the full suite, type check, lint and the architecture check (when configured) pass; every scenario was reported by whoever checks in that mode; changed screens were seen running (section 7); real-environment proof was done if the block closes a milestone.
 
 **Why:** "done" without a shared definition is how unfinished work gets reported as finished.
 
 ## 7. Validation during and at the end
 
+- **Screens are seen before they are done.** A block that creates or changes a screen closes only after someone opened it running and looked: at two sizes (the design's, or a common one, and the smallest supported), walking the main flow, side by side with the design when there is one. In the browser, `sh .beltcrew/bin/run-check.sh preview` and then `node .beltcrew/bin/look.mjs` open the product, tap, take the screenshots and list defects such as covered or giant controls, broken images and errors; whoever checks also looks at the images. When the assistant cannot open the product, the user is asked to look before the closing. A block closed without it says "nobody saw this running". For a mobile app, a browser proves layout and flow, not the device: that stays pending until the milestone.
 - During a block: targeted tests on what changed.
 - When closing a block: full suite, type check and lint.
 - Proof in a real environment ({{REAL_ENV}}) is done per milestone, when a set of deliveries closes, not per subtask. Between milestones, simulated tests cover each delivery, and simulated evidence is always declared as simulated.
+
+**Why:** in a real project, 105 tests, the type check and the code review passed while every card on the screen was 700 px high and the main button was out of reach. Tests of components do not measure layout; one look found it in seconds.
 
 ## 8. Meaningful tests
 
@@ -149,7 +152,7 @@ For every production build, list **what changes for users** since the last relea
 
 ## 12. Manual tests and guided walkthroughs
 
-- Manual tests in the product (tapping, navigating, test purchases) belong to the user. The assistant prepares the build (local builds are low risk; cloud or paid builds need approval), gives the step-by-step script and checks the screenshots. Automating a device or browser only when the user asks.
+- Manual tests in the product (tapping, navigating, test purchases) belong to the user. The assistant prepares the build (local builds are low risk; cloud or paid builds need approval), gives the step-by-step script and checks the screenshots. Automating a device or emulator only when the user asks; opening the project's own screens in a local headless browser (section 7) is low risk and needs no request.
 - In multi-step walkthroughs, **every reply repeats the whole list**: done (✅), current (▶️) with its sub-steps, and next (⏳).
 
 **Why:** testing with their own hands, the user notices experience problems automated tests miss. The full list shows where they are without scrolling back.

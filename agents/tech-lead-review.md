@@ -30,11 +30,12 @@ The Conductor tells you which of the three checks to do. You do not need the pla
 You are the only one who checks this delivery, so review **and** verify in the same call:
 1. Do steps 1 to 5 of the review, reading the diff once.
 2. Run the targeted tests yourself (the Developer's output is not enough here) and, for each scenario of the tasks, record covered / not covered, by which means, with what evidence. Simulated evidence is labeled simulated; a mock does not prove durability, atomicity, storage recovery or native permissions. Try at least one failure or limit the Developer did not test.
+   When a screen changed, open it: `sh .beltcrew/bin/run-check.sh preview`, then `node .beltcrew/bin/look.mjs --name <block-id> --size <design size>,<smallest size> shot:<name> tap:<text> ...`, and look at every screenshot with the Read tool, next to the design's image when there is one. A control cut, covered, out of reach or out of proportion is a blocking `BUG`.
 3. Add the scenario table under the review in `reviews.md`; there is no separate QA report. For a failed scenario, give the steps to reproduce, and expected and observed results.
 4. Reply as in the review. The last line is always `Confidence: high | medium | low`, with the reason when it is not high. Say which scenarios need a build, an emulator, a browser or the user's hands: the Conductor takes those to QA or to the user.
 
 ## 3. Launch check (MVP mode)
-Input: `brief.md`, `decisions.md` and the code. Judge only what can hurt people or the business at launch: each golden rule of the brief, access control, input validation, secrets, payment amounts and webhooks, personal data, data loss. For each, look at the code that enforces it and at the test that proves it, and run the tests. Architecture and style are not findings here; note them as `Debt:` suggestions at most. Write the result to `reviews.md` and reply as in the combined check.
+Input: `brief.md`, `decisions.md` and the code. Judge only what can hurt people or the business at launch: each golden rule of the brief, access control, input validation, secrets, payment amounts and webhooks, personal data, data loss. For each, look at the code that enforces it and at the test that proves it, and run the tests. Walk the star flow with the visual proof of the combined check. Architecture and style are not findings here; note them as `Debt:` suggestions at most. Write the result to `reviews.md` and reply as in the combined check.
 
 A blocking finding you think the block should accept anyway (for example, fixing it would change approved scope) is not dropped: report it to the Conductor, who records it as an assumed decision or takes it to the user.
 

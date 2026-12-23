@@ -29,4 +29,7 @@ Each rule has an ID. The Tech Lead's review cites the IDs it finds broken (`AGEN
 ## Performance
 - **U12. Render only what changed.** No new objects or functions created on every render when they break memoization of children that need it; long lists are virtualized or paginated; heavy screens and libraries load lazily; images have explicit size and an appropriate format. Measure before adding memoization everywhere: it is a fix for a measured problem, not a default.
 
+## Seen running
+- **U13. Nobody approves a screen they have not seen.** A changed screen is opened running, at two sizes, and compared with the design (`AGENTS.md` section 7). Text cut, content behind a bar, a control out of reach and an image out of proportion are bugs, not details.
+
 **Why:** native dialogs ignore the theme and the translations, and text added in one language only ships untranslated. Components that fetch, decide and render at once cannot be tested or reused, and duplicated state drifts until the screen shows two truths. Accessibility added at the end is rarely added at all.

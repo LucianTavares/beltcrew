@@ -61,6 +61,7 @@ Nasceu de um método de trabalho refinado em meses de desenvolvimento de apps mo
 - **Decisões assumidas, revisadas no final**, no fechamento do bloco e no PR.
 - **Revisão de código contra regras de arquitetura e qualidade** em toda entrega, nos modos completo e enxuto.
 - **Cenários de teste antes do código**, cada um com o meio de prova: automatizado, ambiente real ou suas próprias mãos.
+- **Telas vistas antes de fechar:** a equipe abre o produto no navegador, percorre o fluxo e compara com o seu design.
 - **Garantias aplicadas, não só escritas:** permissões, validação antes do push, proteção de segredos.
 - **Perfis de stack:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` e `generic`. O núcleo nunca cita ferramenta; os perfis citam.
 - **Custo sob controle:** presets **economy**, **balanced** e **quality**; veja [docs/pt-BR/custo.md](docs/pt-BR/custo.md).
@@ -107,7 +108,7 @@ Mais detalhes em [docs/pt-BR/equipe.md](docs/pt-BR/equipe.md) e [docs/pt-BR/prim
 
 ## Status
 
-Versão 0.6. Testado primeiro em apps mobile com Expo, agora com perfis para web, APIs, Python e Go. Feedback e novos perfis são bem-vindos: veja o [CONTRIBUTING.md](CONTRIBUTING.md).
+Versão 0.7. Testado primeiro em apps mobile com Expo, agora com perfis para web, APIs, Python e Go. Feedback e novos perfis são bem-vindos: veja o [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Gostou? Deixe uma estrela ⭐
 

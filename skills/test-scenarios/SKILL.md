@@ -8,6 +8,7 @@ user-invocable: false
 
 Every scenario has an ID, a description, and **one verification means**:
 - **automated test** — unit, integration or end-to-end, run by the validation commands;
+- **visual proof** — the running screen opened and looked at, with screenshots (`AGENTS.md` section 7). Every block that changes a screen has one;
 - **real-environment proof** — the real build in the real environment (device, browser, staging), recorded with version and environment;
 - **manual test by the user** — a step-by-step walkthrough the user runs; the assistant checks the result.
 
@@ -26,6 +27,7 @@ Cover, when relevant:
 | Operations | rollback works; errors reach monitoring; feature flag off and on |
 
 ## What does not count as proof
+- Component tests do not prove layout: they do not measure sizes, overlap or what fits on the screen.
 - A mock does not prove durability, atomicity, storage recovery or native permissions.
 - Checking a configuration file does not prove the build runs: native or build-config changes need the real build in the real environment.
 - Simulated evidence is valid between milestones, but it is always labeled **simulated**.

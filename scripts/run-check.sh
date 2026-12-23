@@ -1,6 +1,6 @@
 #!/bin/sh
 # Run one validation command from .beltcrew/config.json, keep the full log in a file and print only what matters.
-# Usage: sh .beltcrew/bin/run-check.sh <test|typecheck|lint|architecture|validate> [extra arguments for the command]
+# Usage: sh .beltcrew/bin/run-check.sh <test|typecheck|lint|architecture|validate|preview> [extra arguments for the command]
 # It runs only the commands named in the config, never an arbitrary one, so it is safe to allow without a prompt.
 # squad.sh calls it with BELTCREW_RUN_IN and BELTCREW_TASK to check the copy of one task, with a log of its own.
 # /beltcrew:init copies this file and lib.sh to .beltcrew/bin/.
@@ -12,8 +12,8 @@ CONFIG="$PROJECT_DIR/.beltcrew/config.json"
 
 key=$1
 case "$key" in
-  test|typecheck|lint|architecture|validate) shift ;;
-  *) echo "Usage: run-check.sh <test|typecheck|lint|architecture|validate> [arguments]" >&2; exit 2 ;;
+  test|typecheck|lint|architecture|validate|preview) shift ;;
+  *) echo "Usage: run-check.sh <test|typecheck|lint|architecture|validate|preview> [arguments]" >&2; exit 2 ;;
 esac
 [ -f "$CONFIG" ] || { echo "run-check: $CONFIG not found" >&2; exit 2; }
 

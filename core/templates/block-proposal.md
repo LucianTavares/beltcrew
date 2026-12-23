@@ -29,7 +29,8 @@
 | S4 | First run | automated test |
 | S5 | Upgrade from the released version with data preserved | real-environment proof |
 | S6 | <platform / version> | real-environment proof |
-| S7 | Dark theme, languages, screen reader | manual test by the user |
+| S7 | Changed screens, two sizes, compared with <design file> | visual proof |
+| S8 | Dark theme, languages, screen reader | manual test by the user |
 
 **Validation:** targeted tests per delivery; full suite, type check and lint at closing; real-environment proof at milestone <...>.
 
