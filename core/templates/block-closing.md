@@ -13,7 +13,7 @@
 
 **Assumed decisions to review:** <every line of `decisions.md`, one line each, or "none">
 
-**Technical debt taken on:** <`Debt:` lines of `decisions.md`, or "none">
+**Technical debt:** <taken on: `Debt:` lines of `decisions.md`; paid: IDs of `tech-debt.md`; or "none">
 
 **Open items:** <...>
 

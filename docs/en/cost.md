@@ -38,7 +38,7 @@ These changes have not been measured yet. Compare your own blocks with `/beltcre
 | developer | sonnet | inherit | inherit |
 | qa | haiku | haiku | inherit |
 
-`inherit` is the model of your main conversation. The Conductor passes the configured model each time it calls a role.
+`tech-lead` covers both of its files, planning and review. `inherit` is the model of your main conversation. The Conductor passes the configured model each time it calls a role.
 
 ```json
 "costPreset": "balanced",

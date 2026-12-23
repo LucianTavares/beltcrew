@@ -33,7 +33,8 @@ python3 -I - <<'PY' || err "core/adapters/config.json: models or escalation inco
 import json, os, sys
 c = json.load(open("core/adapters/config.json"))
 roles = {os.path.splitext(f)[0] for f in os.listdir("agents") if f.endswith(".md")}
-missing = roles - set(c.get("models", {}))
+# "tech-lead-review" is a second seat of "tech-lead" and uses its model
+missing = {r for r in roles if r.removesuffix("-review") not in c.get("models", {})}
 esc = c.get("escalation", {})
 if missing or "model" not in esc or "afterFailedChecks" not in esc:
     print("missing:", sorted(missing), "escalation:", esc); sys.exit(1)

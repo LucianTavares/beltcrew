@@ -61,7 +61,7 @@ Fill every `{{PLACEHOLDER}}` from the decisions; none may remain. Merge, never o
 | `.beltcrew/templates/` | every file in `core/templates/` (so any AI tool can use them) |
 | `.beltcrew/bin/` | `${CLAUDE_PLUGIN_ROOT}/scripts/run-check.sh` and `${CLAUDE_PLUGIN_ROOT}/scripts/lib.sh`, copied unchanged. Then run `sh .beltcrew/bin/run-check.sh lint` (or another fast check) once to prove it works |
 | `.beltcrew/work/.gitkeep`, `docs/architecture/decisions/.gitkeep` | empty |
-| architecture ADR | not written by init. When the project already has code, the report suggests running the Architect once (`/beltcrew:start document the current architecture`) so reviews have a map to check against |
+| architecture ADR | not written by init. When the project already has code, the report suggests running the Architect once (`/beltcrew:start document the current architecture`) so reviews have a map to check against, and `/beltcrew:refactor` to see what is worth improving |
 | plan file | `core/templates/plan.md`; `{{VERSION_CODES_TABLE}}` becomes a "Version codes" table (code, version, branch, track, content) when a profile has unique build codes, otherwise nothing |
 | history file | a title and one line saying the records of closed blocks are added at the end and never rewritten |
 | `GEMINI.md` | `core/adapters/GEMINI.md`, only if Gemini CLI was chosen |
@@ -74,4 +74,4 @@ The pre-push hook, if chosen: write `.githooks/pre-push` running the validate co
 ## 6. Report
 List the files created and merged, what was removed or left `<to be defined>`, and the next step: "Describe what you want to build and run `/beltcrew:start <request>`" (or `/beltcrew:start mvp <idea>`). Suggest a commit message; the user commits.
 
-The crew agents come from the plugin (`beltcrew:product-owner`, `beltcrew:architect`, `beltcrew:tech-lead`, `beltcrew:developer`, `beltcrew:qa`). If the user wants to customize them for this project, copy them to `.claude/agents/` with the same names: the Conductor prefers the project's copies.
+The crew agents come from the plugin (`beltcrew:product-owner`, `beltcrew:architect`, `beltcrew:tech-lead`, `beltcrew:tech-lead-review`, `beltcrew:developer`, `beltcrew:qa`). If the user wants to customize them for this project, copy them to `.claude/agents/` with the same names: the Conductor prefers the project's copies.

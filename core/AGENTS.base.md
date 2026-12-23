@@ -73,7 +73,7 @@ Work is done by a crew of roles. In Claude Code they are subagents; in other too
 | Conductor (main conversation) | Mode choice, decision log, block proposal, block closing; talks to the user; in MVP mode, also the code | Implements a block on its own in full or lean mode |
 | Product Owner | Story: value, acceptance criteria, out of scope, weight | Edits code |
 | Architect (only for design decisions or high risk) | ADR in `docs/architecture/decisions/` | Implements |
-| Tech Lead | Block plan, test scenarios with QA, tasks, code review of each delivery against section 19 and the area rules; in lean mode, the single combined check (review and verification) | Dictates step-by-step implementation |
+| Tech Lead (plans; reviews from a separate seat, `tech-lead-review`) | Block plan, test scenarios with QA, tasks, code review of each delivery against section 19 and the area rules; in lean mode, the single combined check (review and verification) | Dictates step-by-step implementation |
 | Developer (full-cycle) | Code, tests, release notes, rollback and monitoring notes, task evidence | Changes approved scope silently |
 | QA | Scenario report: covered, by which means, pending; manual walkthrough for the user | Edits production code |
 
@@ -83,8 +83,9 @@ QA joins full mode, high-risk blocks, and any proof that needs a build, an emula
   - **Full** (all roles): a new feature or epic, an architecture decision, a high-risk change (identity, billing, data migration, backup) or work across more than one area.
   - **Lean** (Conductor + Developer + one combined check by the Tech Lead): a small fix or delivery in one area without design decisions. The Conductor plans and writes the tasks. A high-risk block fixed as lean also gets QA.
   - **MVP** (the main conversation is the developer): validating an idea fast. Only the user chooses it. One approved page (`brief.md`) closes the scope and locks the stack; no one else reviews the code, except a mandatory launch check when it touches payment, login, personal data or uploads. The closing says what was not reviewed.
+  - **Refactor** (all roles): paying technical debt chosen from `docs/architecture/tech-debt.md`. What users see does not change: QA writes tests of the current behavior before the first edit, and the Developer does not touch them. Only the user starts it.
 - **Tasks:** after block approval, the Tech Lead splits each delivery into tasks using `{{TEMPLATES_DIR}}/task.md`, one file per task. A task names the files where the work starts and says *what* to deliver and *how to verify it*, never the step-by-step. Independent tasks touching different files may run in parallel.
-- The Developer may send a task back to the Tech Lead with a reason. If the change alters the approved scope, it is high risk and goes to the user.
+- The Developer may send a task back to the Tech Lead with a reason, and does so after two different attempts without progress. If the change alters the approved scope, it is high risk and goes to the user.
 - Each block has a work folder, `.beltcrew/work/<block-id>/`, holding what its mode produces: `story.md`, `block.md` (or `brief.md` in MVP mode), `tasks.md` (index with the status of each task), `tasks/<task-id>.md` (one file per task), `decisions.md`, `reviews.md` and `qa-report.md`. Every role may append to `decisions.md`. ADRs live in `docs/architecture/decisions/`.
 - Only the Tech Lead (the Conductor in lean and MVP mode) writes to the plan file and the tasks. Each role reads the previous role's artifact, not a summary from memory.
 
@@ -92,7 +93,7 @@ QA joins full mode, high-risk blocks, and any proof that needs a build, an emula
 
 ## 6. Definition of Ready and Definition of Done
 
-- **A block is ready** when it has: value summary, acceptance criteria, out-of-scope list, test scenarios each with a verification means, stop points, and the user's approval.
+- **A block is ready** when it has: value summary, acceptance criteria with concrete examples, out-of-scope list, test scenarios each with a verification means, stop points, and the user's approval.
 - **A task is done** when: targeted tests pass; its scenarios have evidence (simulated evidence declared as simulated); release, rollback and monitoring notes exist when relevant; the check its mode requires (section 5) has no open blocking finding; its status is updated in the block's `tasks.md`.
 - **A block is done** when: all tasks are done; the full suite, type check, lint and the architecture check (when configured) pass; every scenario was reported by whoever checks in that mode; real-environment proof was done if the block closes a milestone.
 
@@ -106,7 +107,7 @@ QA joins full mode, high-risk blocks, and any proof that needs a build, an emula
 
 ## 8. Meaningful tests
 
-- Every new or changed executable behavior gets a new or updated test covering success, failure and limits.
+- Every new or changed executable behavior gets a new or updated test covering success, failure and limits. A bug fix starts with a test that fails because of the bug.
 - Choose the test level that verifies the real behavior. No test per file by convention, no tests that only mirror the implementation.
 - Files that only hold types use static checking.
 - Mocks do not prove durability, atomicity or storage recovery. Always distinguish mocked tests, integration tests and real-environment proof.
@@ -178,7 +179,7 @@ For every production build, list **what changes for users** since the last relea
 
 ## 16. Continuous improvement
 
-When you notice a possible improvement to the process (flow, CI, build, versioning, git, tests) or the code, suggest it briefly at the end of the reply: what, gain, cost. Do not implement it outside the approved scope. If the user accepts, it becomes part of a block or a note in the plan.
+When you notice a possible improvement to the process (flow, CI, build, versioning, git, tests) or the code, suggest it briefly at the end of the reply: what, gain, cost. Do not implement it outside the approved scope. If the user accepts, it becomes part of a block or a note in the plan. Debt found in existing code is listed in `docs/architecture/tech-debt.md` by `/beltcrew:refactor`, with evidence of what it costs.
 
 ## 17. Decisions and memory
 
@@ -212,7 +213,7 @@ Working code is not enough: the next change must be cheap and safe. These rules 
 - **Q7. Tested through behavior.** New behavior is covered by tests at the right level (section 8); code that is hard to test is a design smell to fix, not to skip.
 - **Q8. Leave no debris.** No dead code, commented-out code, debug output, unresolved `TODO` without a task, or unused dependency.
 
-**Review.** The Developer checks their own diff against these rules and the matching area rules before handing it over. The Tech Lead then reviews every delivery in full and lean mode, using `{{TEMPLATES_DIR}}/code-review.md`: each finding cites the rule ID, the file and line, and is **blocking** (breaks a rule, the architecture ADR or a criterion) or a **suggestion**. A task with an open blocking finding goes back to the Developer. A finding the crew decides to accept stays visible as an assumed decision. When the profile has an architecture check command, it runs with the lint.
+**Review.** The Developer checks their own diff against these rules and the matching area rules before handing it over. The Tech Lead then reviews every delivery in full and lean mode, using `{{TEMPLATES_DIR}}/code-review.md`: bugs (`BUG`) and security (`SEC`) first, then these rules. Each finding cites the ID, the file and line, and is **blocking** (a bug or security hole, or breaks a rule, the architecture ADR or a criterion) or a **suggestion**. A task with an open blocking finding goes back to the Developer. A finding the crew decides to accept stays visible as an assumed decision. When the profile has an architecture check command, it runs with the lint.
 
 **Why:** the crew used to review only "does it pass the tests and the Definition of Done". Code that worked but put business rules in controllers, duplicated state in components or added layers nobody needed passed review, and each next block paid for it. A short list with IDs gives the reviewer something concrete to check and the Developer something concrete to fix.
 

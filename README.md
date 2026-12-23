@@ -54,7 +54,7 @@ It started as a working method refined over months of building mobile apps with 
 
 ## What you get
 
-- **A crew of five roles** as Claude Code subagents, each with a small, focused context, and a Conductor (your main conversation) that picks **full** or **lean** mode for each request, unless you fix one. **MVP** mode is there for proving an idea fast.
+- **A crew of five roles** as Claude Code subagents, each with a small, focused context, and a Conductor (your main conversation) that picks **full** or **lean** mode for each request, unless you fix one. **MVP** mode is there for proving an idea fast, and **refactor** mode for paying technical debt.
 - **Blocks approved once.** Scope is approved, not every step.
 - **Assumed decisions, reviewed at the end**, in the block closing and in the PR.
 - **Code review against architecture and quality rules** on every delivery, in full and lean mode.
@@ -82,8 +82,9 @@ Restart Claude Code, then run `/beltcrew:update` in each project. It shows a dif
 | Command | What it does |
 | --- | --- |
 | `/beltcrew:init` | Sets up Beltcrew in the project: profiles, `AGENTS.md`, `CLAUDE.md`, permissions, area rules, plan and adapters |
-| `/beltcrew:start [full\|lean\|mvp] <request>` | Chooses the mode (or uses yours), builds the block proposal, and drives the approved block task by task. With no request, continues the current block |
+| `/beltcrew:start [full\|lean\|mvp\|refactor] <request>` | Chooses the mode (or uses yours), builds the block proposal, and drives the approved block task by task. With no request, continues the current block |
 | `/beltcrew:close-block` | Runs the full validation, collects QA's report, updates the plan and suggests the next block |
+| `/beltcrew:refactor` | Audits an existing project and lists up to 10 technical debts, with evidence, for you to choose from. Changes no code |
 | `/beltcrew:usage` | Shows tokens and approximate cost per role and per block, from your local logs |
 | `/beltcrew:release` | Version bump, release checklist and "what changes for users" notes |
 | `/beltcrew:update` | Updates the project's Beltcrew files to the installed version, with a diff for approval |
@@ -106,8 +107,8 @@ Read more in [docs/en/crew.md](docs/en/crew.md) and [docs/en/getting-started.md]
 
 ```text
 core/        AGENTS.base.md (the rules), area rules, templates, adapters for each tool
-agents/      product-owner, architect, tech-lead, developer, qa
-skills/      init, start, close-block, usage, release, update, test-scenarios
+agents/      product-owner, architect, tech-lead, tech-lead-review, developer, qa
+skills/      init, start, refactor, close-block, usage, release, update, test-scenarios
 hooks/       hooks.json; scripts/ holds the hook scripts
 profiles/    one folder per stack
 evals/       LLM behavior evals: scenarios that check the harness behaves as intended
@@ -116,7 +117,7 @@ docs/        en, pt-BR, es
 
 ## Status
 
-Version 0.4. Tried first on mobile apps with Expo, now with profiles for web, APIs, Python and Go. Feedback and new profiles are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Version 0.5. Tried first on mobile apps with Expo, now with profiles for web, APIs, Python and Go. Feedback and new profiles are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Like it? Give it a star ⭐
 
