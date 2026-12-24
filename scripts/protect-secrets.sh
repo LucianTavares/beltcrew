@@ -10,7 +10,7 @@ tool=$(json_get "$input" "tool_name")
 is_secret_path() {
   case "$(basename "$1")" in
     .env.example|.env.sample|.env.template) return 1 ;;
-    .env|.env.*|*.pem|*.key|*.p12|*.keystore|*.jks|id_rsa*|id_ed25519*|credentials.json|service-account*.json) return 0 ;;
+    .env|.env.*|*.pem|*.key|*.p12|*.keystore|*.jks|id_rsa*|id_ed25519*|credentials.json|*service-account*.json|*service_account*.json|*.p8) return 0 ;;
   esac
   case "$1" in */secrets/*) return 0 ;; esac
   return 1
@@ -27,6 +27,9 @@ case "$tool" in
     if printf '%s' "$cmd" | grep -Eq '(cat|less|more|head|tail|bat|source|\.)[[:space:]]+[^;&|]*\.env([[:space:]]|$|\.[a-z]+)' \
        && ! printf '%s' "$cmd" | grep -Eq '\.env\.(example|sample|template)'; then
       decide ask "Beltcrew: this command reads an .env file (AGENTS.md section 15). Run it only if the user asked to see it."
+    fi
+    if printf '%s' "$cmd" | grep -Eiq '(^|[;&|(]|[[:space:]])(cat|less|more|head|tail|bat|jq|base64|strings|xxd)[[:space:]]+[^;&|]*(service[-_]account[^;&|[:space:]]*\.json|\.(pem|p8|p12|keystore|jks|key)([^a-z0-9_]|$))'; then
+      decide ask "Beltcrew: this command reads a key file (AGENTS.md section 15). Run it only if the user asked to see it."
     fi ;;
 esac
 exit 0

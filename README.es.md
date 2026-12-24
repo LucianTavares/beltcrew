@@ -62,6 +62,7 @@ Nació de un método de trabajo refinado durante meses desarrollando apps móvil
 - **Revisión de código contra reglas de arquitectura y calidad** en cada entrega, en los modos completo y ligero.
 - **Escenarios de prueba antes del código**, cada uno con su medio de prueba: automatizado, entorno real o tus propias manos.
 - **Pantallas vistas antes de cerrar:** el equipo abre el producto en el navegador, recorre el flujo y lo compara con tu diseño.
+- **También la configuración fuera del código:** apruebas una lista, y el equipo rellena los paneles en tu propio navegador. El inicio de sesión, los secretos, la publicación y el dinero quedan contigo.
 - **Salvaguardas aplicadas, no solo escritas:** permisos, validación antes del push, protección de secretos.
 - **Perfiles de stack:** `mobile-expo`, `mobile-flutter`, `web-next`, `api-node`, `python`, `go` y `generic`. El núcleo nunca nombra herramientas; los perfiles sí.
 - **Costo bajo control:** presets **economy**, **balanced** y **quality**; ver [docs/es/costo.md](docs/es/costo.md).
@@ -88,6 +89,7 @@ Reinicia Claude Code y ejecuta `/beltcrew:update` en cada proyecto. Muestra un d
 | `/beltcrew:start [full\|lean\|mvp\|refactor\|squad] <pedido>` | Elige el modo (o usa el tuyo), arma la propuesta de bloque y conduce el bloque aprobado tarea por tarea. Sin pedido, continúa el bloque actual |
 | `/beltcrew:close-block` | Ejecuta la validación completa, reúne el informe de QA, actualiza el plan y sugiere el siguiente bloque |
 | `/beltcrew:refactor` | Audita un proyecto existente y lista hasta 10 deudas técnicas, con evidencia, para que elijas. No cambia código |
+| `/beltcrew:connect [servicio \| check]` | Configura servicios fuera del código (tiendas, cobros, nube, webhooks): apruebas una lista de sitio, campo y valor, y el equipo rellena los paneles en tu navegador y prueba que la conexión funciona |
 | `/beltcrew:usage` | Muestra tokens y costo aproximado por rol y por bloque, a partir de tus logs locales |
 | `/beltcrew:release` | Versión, checklist de producción y notas de "qué cambia para quien lo usa" |
 | `/beltcrew:update` | Actualiza los archivos de Beltcrew del proyecto a la versión instalada, con un diff para aprobar |
@@ -108,7 +110,7 @@ Más detalles en [docs/es/equipo.md](docs/es/equipo.md) y [docs/es/primeros-paso
 
 ## Estado
 
-Versión 0.7. Probado primero en apps móviles con Expo, ahora con perfiles para web, APIs, Python y Go. Comentarios y nuevos perfiles son bienvenidos: consulta [CONTRIBUTING.md](CONTRIBUTING.md).
+Versión 0.8. Probado primero en apps móviles con Expo, ahora con perfiles para web, APIs, Python y Go. Comentarios y nuevos perfiles son bienvenidos: consulta [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## ¿Te gusta? Dale una estrella ⭐
 

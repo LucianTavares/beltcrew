@@ -37,6 +37,11 @@ Toda entrega passa por revisão de código do Tech Lead, que não a escreveu, no
 ## Telas vistas rodando
 Testes de componente não medem o layout. Por isso, um bloco que muda uma tela só fecha depois que alguém a abriu e olhou, em dois tamanhos, ao lado do seu design quando ele existe. A equipe faz isso com o `look.mjs`, que abre o produto num navegador local sem janela (Chrome, Chromium ou Edge; Node 22 ou mais novo), percorre o fluxo tocando nos botões, salva as imagens em `.beltcrew/logs/look/` e lista botões gigantes ou cobertos, página larga demais, imagens quebradas e erros. Quando o produto não abre no navegador, ela pede que você olhe. Num app mobile, isso prova o layout e o fluxo, não o aparelho.
 
+## Serviços fora do código
+O `/beltcrew:connect` configura o que vive em painéis na web: lojas, cobrança, anúncios, nuvem, webhooks. Ele lê o projeto, olha os painéis e compara os nomes entre eles, porque um nome diferente quebra o produto sem mostrar erro. Depois você recebe uma tabela, "site, campo, valor", e aprova uma vez. A equipe preenche usando uma ferramenta de navegador como o [Claude in Chrome](https://code.claude.com/docs/en/chrome), com as contas em que você já entrou, e confere a tela antes e depois de cada salvamento. Sem ferramenta de navegador, você recebe um passo a passo.
+
+Login, códigos, senhas, chaves secretas e dados de cartão ficam com você. Ativar uma venda, publicar, gastar dinheiro, apagar e dar acesso sempre pedem outra aprovação. O estado fica em `docs/ops-status.md`, sem segredos nem IDs de conta, para você parar e continuar depois; `/beltcrew:connect check` só verifica. A primeira receita cobre assinaturas do Google Play com RevenueCat; para outros serviços, a equipe lê a documentação oficial.
+
 ## Tasks
 Depois que você aprova um bloco, o Tech Lead o quebra em tasks. Cada task é um arquivo, que aponta por onde o trabalho começa. A task diz **o quê** entregar e **como verificar**, nunca o passo a passo: a implementação é decisão do Desenvolvedor, como no [modelo full-cycle](https://netflixtechblog.com/full-cycle-developers-at-netflix-a08c31f83249). As tasks rodam uma de cada vez, exceto no modo Squad. O Desenvolvedor pode devolver uma task, e deve fazer isso depois de duas tentativas sem avanço; se isso mudar o escopo aprovado, volta para você.
 

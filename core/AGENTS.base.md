@@ -38,6 +38,7 @@ Take the option you would recommend, do it, and add one line to `.beltcrew/work/
 
 - **Batch the questions.** Put the high-risk questions known while planning into the block proposal, so the user answers them all with the one block approval. Ask in the middle of a block only for what shows up then.
 - **To ask:** show the exact command or decision, its goal, its possible effects and your recommendation; ask with your question tool if you have one, and wait.
+- **External setup in one approval.** A list of site, field and value (`/beltcrew:connect`) may be approved once, and covers exactly its rows. Activating a sale, publishing, spending money, deleting, giving access, turning off a protection and anything that reaches real users still get their own OK.
 - A high-risk approval covers only that command or decision. Running it again, changing it, or trying an alternative after a failure needs a new OK.
 - Assumed decisions are reviewed at the end: the block closing and the PR description list them, so the reviewer can reverse any of them.
 
@@ -177,6 +178,7 @@ For every production build, list **what changes for users** since the last relea
 ## 15. Security baseline
 
 - Never log, track or put in examples any secret or sensitive personal data. Never read or print `.env` files or keys unless the user asks.
+- What is configured outside the code (stores, billing, cloud, webhooks) is recorded in `docs/ops-status.md`, when it exists: state, proof, names that must match and where each key lives, never its value. Read it before changing an integration.
 - Validate external input at runtime, return explicit errors, never fake success.
 - Review dependency changes: new dependencies need a reason; audit them with the profile's tool when available.
 - High-risk changes (identity, billing, data migration, backup, permissions) require a written plan and explicit approval.

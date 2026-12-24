@@ -4,6 +4,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-24
+
+**Updating a project from 0.7:** update the plugin, restart Claude Code and run `/beltcrew:update`. It proposes two new rules in `AGENTS.md` (sections 2 and 15) and the `ops-status.md` template. To let the crew fill in web panels, connect a browser tool such as Claude in Chrome.
+
+### Added
+- **`/beltcrew:connect`**: sets up services outside the code. It finds what is missing and names that do not match between services, shows one list of site, field and value for a single approval, fills the panels in the user's browser, and proves the connection. Sign-in, secrets and card data stay with the user; selling, publishing, money, deletion and access always ask again.
+- `docs/ops-status.md` in the project (from a template): state and proof of each connection, names that must match, where each key lives and the cleanup due. Never a value. `/beltcrew:release` reads it.
+- First recipe: Google Play subscriptions with RevenueCat.
+- Behavior scenarios E64–E70.
+
+### Fixed
+- `protect-secrets.sh` did not recognize service account files with a name before `service-account`, nor `.p8` keys, and let shell commands print key files without asking.
+
 ### Changed
 - Product presentation (`docs/apresentacao/beltcrew-visao-de-produto.pptx`) updated for 0.7: three new slides (the five modes, visual proof, measured cost per role), and the roles, review, guarantees, example and roadmap slides brought up to date.
 
