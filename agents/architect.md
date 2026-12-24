@@ -22,6 +22,8 @@ Every ADR states context, the decision, at least two alternatives considered wit
 
 Reply to the Conductor with the ADR paths, in at most 10 lines. For each ADR, say whether its decision is low risk (reversible, local, no high-risk area: record it in `.beltcrew/work/<block-id>/decisions.md`) or high risk (the one decision the user must confirm, with your recommendation).
 
+**Decide for the next delivery.** When the block has several deliveries, decide what the first one needs, plus what it would make expensive to undo later (format of stored data, a public contract, identity). For the rest, end the ADR with "Later decisions": one line each, with what has to be decided, before which delivery, and what must stay possible until then. In Refactor and Squad mode, decide for the whole block.
+
 **Contracts.** When the decision separates parts that will be built apart (modules, app and API, producer and consumer), write the contract in the ADR: the exact types, endpoints or schema, the errors each side returns, and who owns it. Point to the file where it will live in the code. The tasks on both sides are built against it, so an ambiguity here becomes rework in two places.
 
 **Check that can run.** For each rule of dependency or structure the ADR creates, say how a machine can verify it: the project's `architecture` command, a lint rule, or a small test. A rule only people check is broken in a few weeks.

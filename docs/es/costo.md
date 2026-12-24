@@ -26,6 +26,8 @@ Qué hace la 0.4 al respecto:
 
 Estos cambios aún no se han medido. Compara tus propios bloques con `/beltcrew:usage`.
 
+**Planificación (0.9).** En un bloque en modo completo con cuatro entregas (unos US$ 16,20), planificar y escribir las tareas llevó el 49%, y solo se construyó la primera entrega. Una segunda ronda de revisión del plan, de unos US$ 3,10, fue casi toda sobre las otras tres. Ahora solo la próxima entrega se planifica en detalle, y el plan tiene una ronda de revisión. Es un solo bloque, y el ahorro aún no se ha medido.
+
 ## Modelo por rol
 
 `.beltcrew/config.json` define un modelo por rol. `/beltcrew:init` pregunta qué preset usar; puedes editar cualquier valor después.

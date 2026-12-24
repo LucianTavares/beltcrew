@@ -86,7 +86,7 @@ QA joins full mode, high-risk blocks, and any proof that needs a build, an emula
   - **MVP** (the main conversation is the developer): validating an idea fast. Only the user chooses it. One approved page (`brief.md`) closes the scope and locks the stack; no one else reviews the code, except a mandatory launch check when it touches payment, login, personal data or uploads. The closing says what was not reviewed.
   - **Squad** (full mode with up to 3 developers at the same time): finishing sooner a block with independent parts. Each developer works in a separate copy of the project and owns its files; a contract comes first and an integration task last, and the checks run on the whole. Only the user chooses it.
   - **Refactor** (all roles): paying technical debt chosen from `docs/architecture/tech-debt.md`. What users see does not change: QA writes tests of the current behavior before the first edit, and the Developer does not touch them. Only the user starts it.
-- **Tasks:** after block approval, the Tech Lead splits each delivery into tasks using `{{TEMPLATES_DIR}}/task.md`, one file per task. A task names the files where the work starts and says *what* to deliver and *how to verify it*, never the step-by-step. Tasks run one at a time, except in a wave of Squad mode.
+- **Tasks:** after block approval, the Tech Lead splits the delivery planned in detail into tasks, and each of the others when its turn comes, using `{{TEMPLATES_DIR}}/task.md`, one file per task. A task names the files where the work starts and says *what* to deliver and *how to verify it*, never the step-by-step. Tasks run one at a time, except in a wave of Squad mode.
 - The Developer may send a task back to the Tech Lead with a reason, and does so after two different attempts without progress. If the change alters the approved scope, it is high risk and goes to the user.
 - Each block has a work folder, `.beltcrew/work/<block-id>/`, holding what its mode produces: `story.md`, `block.md` (or `brief.md` in MVP mode), `tasks.md` (index with the status of each task), `tasks/<task-id>.md` (one file per task), `decisions.md`, `reviews.md` and `qa-report.md`. Every role may append to `decisions.md`. ADRs live in `docs/architecture/decisions/`.
 - Only the Tech Lead (the Conductor in lean and MVP mode) writes to the plan file and the tasks. Each role reads the previous role's artifact, not a summary from memory.
@@ -95,11 +95,11 @@ QA joins full mode, high-risk blocks, and any proof that needs a build, an emula
 
 ## 6. Definition of Ready and Definition of Done
 
-- **A block is ready** when it has: value summary, acceptance criteria with concrete examples, out-of-scope list, test scenarios each with a verification means, stop points, and the user's approval.
+- **A block is ready** when it has: value summary, acceptance criteria with concrete examples, out-of-scope list, test scenarios each with a verification means for the delivery built first, stop points, and the user's approval. Later deliveries are a sketch (goal, risks, and the high-risk items they expect) and get their scenarios before their first task. Refactor and Squad blocks are planned whole.
 - **A task is done** when: targeted tests pass; its scenarios have evidence (simulated evidence declared as simulated); release, rollback and monitoring notes exist when relevant; the check its mode requires (section 5) has no open blocking finding; its status is updated in the block's `tasks.md`.
 - **A block is done** when: all tasks are done; the full suite, type check, lint and the architecture check (when configured) pass; every scenario was reported by whoever checks in that mode; changed screens were seen running (section 7); real-environment proof was done if the block closes a milestone.
 
-**Why:** "done" without a shared definition is how unfinished work gets reported as finished.
+**Why:** "done" without a shared definition is how unfinished work gets reported as finished. Planning everything in detail before the first delivery has a price too: in a real block with four deliveries, planning was about half of the cost, most of it for three deliveries the user decided not to build that way.
 
 ## 7. Validation during and at the end
 
