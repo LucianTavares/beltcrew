@@ -61,6 +61,21 @@ class UsageTest(unittest.TestCase):
             self.assertEqual(len(usage.collect(d, since="2026-12-21")), 1)
             self.assertEqual(len(usage.collect(d, only_block="B7")), 2)
 
+    def test_subagent_stays_in_the_block_of_its_prompt(self):
+        reads = lambda block: {"type": "tool_use", "input": {"command": f"cat .beltcrew/work/{block}/tasks.md"}}
+        prompt = lambda text: {"type": "user", "message": {"content": text}}
+        with tempfile.TemporaryDirectory() as d:
+            write(f"{d}/s1/subagents/agent-a.jsonl", [
+                prompt("Plan .beltcrew/work/B3/block.md from .beltcrew/work/B3/story.md, like .beltcrew/work/B2/block.md"),
+                call("m1", input_tokens=1, content=[reads("B2")]), call("m2", input_tokens=1),
+                prompt("Now .beltcrew/work/B4/story.md"), call("m3", input_tokens=1, content=[reads("B2")])])
+            write(f"{d}/s1/subagents/agent-b.jsonl", [prompt("Look around"), call("m4", input_tokens=1, content=[reads("B2")])])
+            write(f"{d}/s1.jsonl", [call("m5", input_tokens=1, content=[reads("B3")]), call("m6", input_tokens=1, content=[reads("B4")])])
+            got = {(r["role"], r["block"]) for r in usage.collect(d)}
+            blocks = [r["block"] for r in usage.collect(d)]
+            self.assertEqual(sorted(blocks), ["B2", "B3", "B3", "B3", "B4", "B4"])
+            self.assertIn(("conductor", "B4"), got)
+
     def test_parallel_time_counts_overlap_once(self):
         row = lambda run, minute, role="developer": {"block": "B1", "run": run, "role": role, "at": minute * 60}
         rows = [row("a", 0), row("a", 10), row("b", 5), row("b", 15), row("b", 60), row("c", 0, "conductor"),

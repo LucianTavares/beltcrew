@@ -73,27 +73,28 @@ def role_of(path):
         return "other"
 
 
-def mentioned_block(entry):
-    """Block whose work folder this entry names in a tool call or, for a subagent, in its prompt."""
+def named_blocks(entry):
+    """Blocks whose work folder this entry names: in what was asked (a prompt), and in its tool calls."""
     content = (entry.get("message") or {}).get("content")
-    texts = []
+    asked, used = [], []
     if isinstance(content, str):
-        texts.append(content)
+        asked.append(content)
     elif isinstance(content, list):
         for part in content:
             if not isinstance(part, dict):
                 continue
             if part.get("type") == "tool_use":
-                texts.append(json.dumps(part.get("input"), ensure_ascii=False))
+                used.append(json.dumps(part.get("input"), ensure_ascii=False))
             elif part.get("type") == "text" and entry.get("type") == "user":
-                texts.append(part.get("text") or "")
-    found = [m for text in texts for m in BLOCK_PATH.findall(text)]
-    return found[-1] if found else None
+                asked.append(part.get("text") or "")
+    find = lambda texts: [m for text in texts for m in BLOCK_PATH.findall(text)]
+    return find(asked), find(used)
 
 
 def read_calls(path):
     """One record per API call. A call spans several log lines with the same message id."""
     calls, block = {}, None
+    subagent, assigned = os.sep + "subagents" + os.sep in path, False
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             try:
@@ -102,7 +103,11 @@ def read_calls(path):
                 continue
             if not isinstance(entry, dict):
                 continue
-            block = mentioned_block(entry) or block
+            asked, used = named_blocks(entry)
+            if subagent and asked:  # works for the block of its prompt, even when it reads files of another one
+                block, assigned = collections.Counter(asked).most_common(1)[0][0], True
+            elif not assigned and asked + used:
+                block = (asked + used)[-1]
             message = entry.get("message") or {}
             if entry.get("type") != "assistant" or not message.get("usage"):
                 continue

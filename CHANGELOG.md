@@ -4,6 +4,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-24
+
+**Updating a project from 0.8:** update the plugin, restart Claude Code and run `/beltcrew:update`. It proposes new text in sections 5 and 6 of `AGENTS.md` and in two templates. Blocks in progress keep their plan. Project copies of `architect.md`, `tech-lead.md` or `qa.md` need the new part.
+
+### Changed
+- **Full mode plans in detail only the next delivery.** The others are a short sketch with the permissions, dependencies and decisions they expect, detailed when their turn comes. Still one approval per block; something high risk it did not name is asked on its own. Choices that are expensive to undo, such as the format of stored data, are still made up front. Refactor and Squad blocks are planned whole.
+- **One round of plan review.** After the fixes, QA rechecks only the points that were open. Behavior scenarios E75–E78.
+
+### Fixed
+- `/beltcrew:usage` counted part of a subagent's work in another block when it read that block's files. It now stays in the block of its prompt.
+
 ## [0.8.0] - 2026-12-24
 
 **Updating a project from 0.7:** update the plugin, restart Claude Code and run `/beltcrew:update`. It proposes two new rules in `AGENTS.md` (sections 2 and 15) and the `ops-status.md` template. To let the crew fill in web panels, connect a browser tool such as Claude in Chrome.

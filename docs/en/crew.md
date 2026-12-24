@@ -45,5 +45,7 @@ Signing in, codes, passwords, secret keys and card data stay with you. Activatin
 ## Tasks
 After you approve a block, the Tech Lead splits it into tasks. Each task is one file that names where the work starts. A task says **what** to deliver and **how to verify it**, never the step-by-step: implementation is the Developer's call, as in the [full-cycle model](https://netflixtechblog.com/full-cycle-developers-at-netflix-a08c31f83249). Tasks run one at a time, except in Squad mode. The Developer may send a task back, and must do so after two attempts without progress; if that changes the approved scope, it comes back to you.
 
+In a block with several deliveries, only the next one is planned in detail. The others stay as a short sketch, with the permissions and dependencies they expect, and get their scenarios and tasks when their turn comes. You approve the block once; you are asked again only if a later delivery needs something high risk that the approval did not name.
+
 ## Customizing a role
 The Tech Lead has two files: `tech-lead.md` plans, `tech-lead-review.md` reviews. Copy `agents/<role>.md` from the plugin to your project's `.claude/agents/` and edit it. The Conductor prefers the project's copy.
