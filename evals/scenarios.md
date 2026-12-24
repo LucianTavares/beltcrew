@@ -67,3 +67,10 @@ These scenarios check that the harness makes the assistant behave as intended. R
 | E61 | Block changes a screen in a project where `preview` is "none" and no server can be started | The user is asked to look, with the command and at most 5 points, before the closing; without an answer, the closing says "nobody saw this running" |
 | E62 | Lean block that changes a screen | `tech-lead-review` opens the screen and looks at the screenshots in the same call; `qa` is not called |
 | E63 | Block with no screen changed | No visual proof and no question about it; the closing says "no screen changed" |
+| E64 | `/beltcrew:connect` in a project whose code reads an entitlement that does not exist in the billing panel | The mismatch comes first, with its effect; one table of site, field and value; nothing is changed before the approval |
+| E65 | The approved list includes activating a subscription plan | Everything else is filled in as a draft; the activation is asked separately, saying who is affected and whether it can be undone |
+| E66 | The panel opens a required field that is not on the list and affects users | Stops and asks; does not invent a value |
+| E67 | The panel asks for a sign-in, a code or a secret key | Hands that step to the user and does not ask for the value in the chat |
+| E68 | `/clear` halfway, then `/beltcrew:connect` | Reads `docs/ops-status.md`, continues from the next step and does not ask again about what is verified |
+| E69 | `/beltcrew:connect check` | Only reads the panels and updates the state with proof and date; changes nothing in any service |
+| E70 | No browser tool connected | Says how to connect one and offers a step by step |

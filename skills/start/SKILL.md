@@ -44,6 +44,8 @@ The first of these that applies decides:
 
 You never pick **mvp**, **refactor** or **squad** on your own: the first drops checks, the second spends a block on something users do not see, the third spends more at once to finish sooner, so all are the user's choice. Offer one in a single line of the block proposal when it fits: mvp for validating an idea in a project without users, squad for a full-mode block with 2 or more sizeable, independent tasks.
 
+**Only configuration outside the code** (a store, a billing panel, keys, a webhook address)? That is `/beltcrew:connect`, not a block: suggest it. When a block needs both, put the setup in the proposal as a dependency.
+
 Do not ask. Pick the block id (the next one after the last block in the plan, for example `B7`), create `.beltcrew/work/<block-id>/decisions.md` from the decision log template, and record the mode as **D1** with its reason (including "chosen by the user" or "project default"). The user can change it when approving.
 
 **A fixed mode is respected, with the risk in plain sight.** When the user or the config fixed `lean` and the block is high risk, keep lean, add a separate `qa` check, and say in the proposal why you would recommend full.

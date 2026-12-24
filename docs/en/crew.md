@@ -37,6 +37,11 @@ Every delivery gets a code review from the Tech Lead, who did not write it, in f
 ## Screens seen running
 Tests of components do not measure layout. So a block that changes a screen closes only after someone opened it and looked, at two sizes, next to your design when there is one. The crew does it with `look.mjs`, which opens the product in a local headless browser (Chrome, Chromium or Edge; Node 22 or newer), taps through the flow, saves the screenshots in `.beltcrew/logs/look/` and lists controls that are giant or covered, pages that are too wide, broken images and errors. When the product does not open in a browser, you are asked to look. For a mobile app this proves layout and flow, not the device.
 
+## Services outside the code
+`/beltcrew:connect` configures what lives in web panels: stores, billing, ads, cloud, webhooks. It reads the project, looks at the panels and compares the names between them, because a name that differs breaks the product without an error. Then you get one table, "site, field, value", and approve it once. The crew fills it in using a browser tool such as [Claude in Chrome](https://code.claude.com/docs/en/chrome), with the accounts you are already signed in to, and checks the screen before and after each save. Without a browser tool, you get a step by step.
+
+Signing in, codes, passwords, secret keys and card data stay with you. Activating a sale, publishing, spending money, deleting and giving access always ask again. The state is kept in `docs/ops-status.md`, without secrets or account IDs, so you can stop and continue later; `/beltcrew:connect check` only verifies. The first recipe covers Google Play subscriptions with RevenueCat; for other services, the crew reads the official documentation.
+
 ## Tasks
 After you approve a block, the Tech Lead splits it into tasks. Each task is one file that names where the work starts. A task says **what** to deliver and **how to verify it**, never the step-by-step: implementation is the Developer's call, as in the [full-cycle model](https://netflixtechblog.com/full-cycle-developers-at-netflix-a08c31f83249). Tasks run one at a time, except in Squad mode. The Developer may send a task back, and must do so after two attempts without progress; if that changes the approved scope, it comes back to you.
 

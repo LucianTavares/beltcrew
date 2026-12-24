@@ -28,6 +28,11 @@ check "read .env.example ok"   "$P" protect-secrets.sh '{"tool_name":"Read","too
 check "write key denied"       "$P" protect-secrets.sh '{"tool_name":"Write","tool_input":{"file_path":"/a/server.key"}}' '"deny"' 0
 check "cat .env asks"          "$P" protect-secrets.sh '{"tool_name":"Bash","tool_input":{"command":"cat .env"}}' '"ask"' 0
 check "cat .env.example ok"    "$P" protect-secrets.sh '{"tool_name":"Bash","tool_input":{"command":"cat .env.example"}}' '' 0
+check "named service account"  "$P" protect-secrets.sh '{"tool_name":"Read","tool_input":{"file_path":"/a/myapp-service-account.json"}}' '"deny"' 0
+check "cat service account asks" "$P" protect-secrets.sh '{"tool_name":"Bash","tool_input":{"command":"cat ~/Downloads/myapp-service-account.json"}}' '"ask"' 0
+check "jq key file asks"       "$P" protect-secrets.sh '{"tool_name":"Bash","tool_input":{"command":"cd x && head -5 AuthKey.p8"}}' '"ask"' 0
+check "cat package.json ok"    "$P" protect-secrets.sh '{"tool_name":"Bash","tool_input":{"command":"cat package.json src/keyboard.ts i18n.keys.json"}}' '' 0
+check "env names only ok"      "$P" protect-secrets.sh '{"tool_name":"Bash","tool_input":{"command":"sed -n s/=.*//p .env"}}' '' 0
 check "session context"        "$P" session-start.sh '{}' 'additionalContext' 0
 check "plain project: no-op"   "$TMP/plain" guard-bash.sh '{"tool_input":{"command":"sed -i x f"}}' '' 0
 check "plain project: secrets" "$TMP/plain" protect-secrets.sh '{"tool_name":"Read","tool_input":{"file_path":"/a/.env"}}' '' 0
