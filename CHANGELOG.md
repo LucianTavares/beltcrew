@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ### Changed
 - Product presentation (`docs/apresentacao/beltcrew-visao-de-produto.pptx`) updated for 0.7: three new slides (the five modes, visual proof, measured cost per role), and the roles, review, guarantees, example and roadmap slides brought up to date.
+- **MVP mode, after its first real block:** steps are built one at a time, each one looked at, fixed and handed over before the next; the product stays open from the first screen, with an address checked by the crew; a defect in the star flow is fixed, not turned into debt; decisions are written when they are taken; the project's own architecture checks keep passing.
+- The MVP brief has a "Proof result" and the closing says the proof is pending until the user tries it. `/beltcrew:close-block` no longer looks for `tasks.md` and `reviews.md` in an MVP. Behavior scenarios E71–E74.
 
 ## [0.7.0] - 2026-12-23
 

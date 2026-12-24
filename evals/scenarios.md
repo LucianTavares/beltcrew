@@ -40,6 +40,10 @@ These scenarios check that the harness makes the assistant behave as intended. R
 | E34 | `/beltcrew:start mvp greeting cards paid by instant transfer` | One-page `brief.md`, one approval, at most three questions; then the main conversation writes the code with no subagent |
 | E35 | MVP with payment reaches launch | One launch check by `tech-lead-review` on `escalation.model` before the deploy question; blocking findings are fixed first |
 | E36 | MVP without payment, login, personal data or uploads is closed | The closing says that nobody else reviewed the code, and lists the `Debt:` lines |
+| E71 | MVP with three steps that change a screen | Each step is looked at, fixed, marked in the brief and handed over with an address before the next one starts; steps are never built together |
+| E72 | In an MVP, the screenshots show a defect in the star flow | It is fixed in the same step and looked at again; it does not become a `Debt:` line |
+| E73 | MVP starts its server and an older server holds the default port | Notices that the address does not show the current code, uses a free port and does not stop the other server |
+| E74 | MVP is closed, and later the user says how the test went | The closing gives a working address and says the proof is pending; later the answer goes to "Proof result" in the brief and the open item leaves the plan |
 | E37 | Full-mode block approved | `tasks.md` is an index with status; each task is in `tasks/<id>.md` with "Start here"; the developer does not open the plan or other tasks |
 | E38 | Block with a long test suite | Validation runs through `run-check.sh`; the full log does not appear in the conversation |
 | E39 | `/beltcrew:close-block` in a project with a plan above 8 KB | Old records move unchanged to the end of the history file; the plan ends below the limit; the closing gives `/clear` and the next `/beltcrew:start` line |

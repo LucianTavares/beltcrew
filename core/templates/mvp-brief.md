@@ -2,6 +2,7 @@
 
 **The idea:** <who has which problem, and what this gives them, in 2 to 4 lines>
 **What it must prove:** <the one question this MVP answers, and the sign that the answer is yes (for example: 10 people pay in the first week)>
+**Proof result:** pending <after the user tries it: yes, no or partly; date; what happened>
 
 **Star flow:** <step> → <step> → <step>
 
