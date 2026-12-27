@@ -5,7 +5,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 ## [Unreleased]
 
 ### Changed
-- New product presentation in Portuguese, rebuilt from scratch for 0.8 (`docs/apresentacao/beltcrew-apresentacao.pdf`). It replaces `beltcrew-visao-de-produto.pptx`, which was removed.
+- New product presentation in Portuguese, rebuilt from scratch and up to date with 0.9 (`docs/apresentacao/beltcrew-apresentacao.pdf`). It replaces `beltcrew-visao-de-produto.pptx`, which was removed.
 
 ## [0.9.0] - 2026-12-24
 
