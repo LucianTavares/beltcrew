@@ -45,5 +45,7 @@ Login, códigos, senhas, chaves secretas e dados de cartão ficam com você. Ati
 ## Tasks
 Depois que você aprova um bloco, o Tech Lead o quebra em tasks. Cada task é um arquivo, que aponta por onde o trabalho começa. A task diz **o quê** entregar e **como verificar**, nunca o passo a passo: a implementação é decisão do Desenvolvedor, como no [modelo full-cycle](https://netflixtechblog.com/full-cycle-developers-at-netflix-a08c31f83249). As tasks rodam uma de cada vez, exceto no modo Squad. O Desenvolvedor pode devolver uma task, e deve fazer isso depois de duas tentativas sem avanço; se isso mudar o escopo aprovado, volta para você.
 
+Num bloco com várias entregas, só a próxima é planejada em detalhe. As outras ficam em um esboço curto, com as permissões e dependências que devem precisar, e ganham cenários e tasks quando chega a vez delas. Você aprova o bloco uma vez; só há nova pergunta se uma entrega seguinte precisar de algo de alto risco que a aprovação não citou.
+
 ## Personalizar um papel
 O Tech Lead tem dois arquivos: `tech-lead.md` planeja, `tech-lead-review.md` revisa. Copie `agents/<papel>.md` do plugin para `.claude/agents/` do seu projeto e edite. O Condutor prefere a cópia do projeto.

@@ -26,6 +26,8 @@ What 0.4 does about it:
 
 These changes have not been measured yet. Compare your own blocks with `/beltcrew:usage`.
 
+**Planning (0.9).** In one full-mode block with four deliveries (about $16.20), planning and writing tasks took 49%, and only the first delivery was built. A second round of plan review, about $3.10, was mostly about the other three. Now only the next delivery is planned in detail, and the plan gets one round of review. This is one block, and the saving has not been measured.
+
 ## Model per role
 
 `.beltcrew/config.json` sets one model per role. `/beltcrew:init` asks for a preset; edit any value later.

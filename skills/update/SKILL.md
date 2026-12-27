@@ -13,5 +13,6 @@ disable-model-invocation: true
    For 0.6: `squad.maxDevelopers` (3) and `squad.setup` (see `{{SQUAD_SETUP}}` in `/beltcrew:init`), plus the permission for `squad.sh`. A project copy of `.claude/agents/developer.md` or `tech-lead.md` needs the new Squad part; without it, Squad mode must not be used.
    For 0.7, in projects with screens: `commands.preview` and `previewDir` (see `{{CMD_PREVIEW}}` in `/beltcrew:init`; run the command once to prove it), the permission for `look.mjs` and rule U13. Project copies of `qa.md` or `tech-lead-review.md` need the new visual proof part.
    For 0.8: the two new rules in `AGENTS.md` (sections 2 and 15) and the template `ops-status.md`. When the plan holds setup steps of external services, say that `/beltcrew:connect` can move them to `docs/ops-status.md`; do not move them here.
+   For 0.9: sections 5 and 6 of `AGENTS.md` and the templates `block-proposal.md` and `tasks-index.md`. Project copies of `architect.md`, `tech-lead.md` or `qa.md` need the new part about planning only the next delivery. A block in progress keeps the plan and the tasks it already has.
 4. Show the user a summary per file and the diffs, with the changelog entries that explain them. Ask once for approval; the user may accept per file.
 5. Apply the approved changes, bump `beltcrewVersion` in the config, and list what changed. Do not commit.

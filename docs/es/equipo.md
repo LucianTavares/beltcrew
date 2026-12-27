@@ -45,5 +45,7 @@ El inicio de sesión, los códigos, las contraseñas, las claves secretas y los 
 ## Tareas
 Cuando apruebas un bloque, el Tech Lead lo divide en tareas. Cada tarea es un archivo que indica por dónde empieza el trabajo. Una tarea dice **qué** entregar y **cómo verificarlo**, nunca el paso a paso: la implementación la decide el Desarrollador, como en el [modelo full-cycle](https://netflixtechblog.com/full-cycle-developers-at-netflix-a08c31f83249). Las tareas corren de una en una, excepto en el modo Squad. El Desarrollador puede devolver una tarea, y debe hacerlo tras dos intentos sin avance; si eso cambia el alcance aprobado, vuelve a ti.
 
+En un bloque con varias entregas, solo la próxima se planifica en detalle. Las demás quedan como un esbozo corto, con los permisos y dependencias que se espera que necesiten, y reciben sus escenarios y tareas cuando llega su turno. Apruebas el bloque una vez; solo hay otra pregunta si una entrega posterior necesita algo de alto riesgo que la aprobación no mencionó.
+
 ## Personalizar un rol
 El Tech Lead tiene dos archivos: `tech-lead.md` planifica, `tech-lead-review.md` revisa. Copia `agents/<rol>.md` del plugin a `.claude/agents/` de tu proyecto y edítalo. El Conductor prefiere la copia del proyecto.
