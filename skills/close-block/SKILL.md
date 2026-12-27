@@ -9,6 +9,7 @@ Close block $ARGUMENTS (if empty, the block in progress in the plan). The mode i
 1. Read `.beltcrew/config.json`, the plan, and from `.beltcrew/work/<block-id>/`: `block.md`, `tasks.md`, `decisions.md` and `reviews.md` (MVP: only `brief.md` and `decisions.md`; the mode does not produce the others). Open a task file or `qa-report.md` only for what those leave unclear.
 2. **Everything finished?**
    - Full, lean, refactor and squad: every task is **done** and has an approved review in `reviews.md` with no open blocking finding (accepted findings must have their line in `decisions.md`).
+   - A delivery still written as a sketch in `block.md` was not built: it is open. When the user closes without it, move it to the plan's open items in one line, as the suggestion for a next block.
    - Squad: also `sh .beltcrew/bin/squad.sh status` says that no copy is open.
    - MVP: every step of the brief's build order is done, and the launch check exists when the brief requires it.
    If not, list what is open and ask the user whether to finish it or close with it pending.

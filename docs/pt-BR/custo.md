@@ -26,6 +26,8 @@ O que a 0.4 faz a respeito:
 
 Estas mudanças ainda não foram medidas. Compare os seus próprios blocos com `/beltcrew:usage`.
 
+**Planejamento (0.9).** Num bloco em modo completo com quatro entregas (cerca de US$ 16,20), planejar e escrever as tasks levou 49%, e só a primeira entrega foi construída. Uma segunda rodada de revisão do plano, de cerca de US$ 3,10, foi quase toda sobre as outras três. Agora só a próxima entrega é planejada em detalhe, e o plano tem uma rodada de revisão. É um único bloco, e a economia ainda não foi medida.
+
 ## Modelo por papel
 
 O `.beltcrew/config.json` define um modelo por papel. O `/beltcrew:init` pergunta qual preset usar; você pode editar qualquer valor depois.

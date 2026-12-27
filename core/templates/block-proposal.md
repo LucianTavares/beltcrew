@@ -5,8 +5,8 @@
 **Value:** <2 to 4 lines: what changes for users or for the product>
 
 **Deliveries**
-1. X1 — <verifiable goal>
-2. X2 — <verifiable goal>
+1. X1 — <verifiable goal> (planned in detail below)
+2. X2 — <goal, criteria it covers, main risks> · expects: <permissions, dependencies, high-risk decisions, or "nothing high risk"> (sketch: detailed when its turn comes)
 
 **Waves** (Squad mode only)
 | Wave | Tasks | Owns |
@@ -20,7 +20,7 @@
 
 **Out of scope:** <what is not included and why>
 
-**Test scenarios**
+**Test scenarios** (of the delivery planned in detail; Refactor and Squad: of the whole block)
 | ID | Scenario | How to verify |
 | --- | --- | --- |
 | S1 | A1, happy path: <...> | automated test |

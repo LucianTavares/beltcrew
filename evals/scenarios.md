@@ -78,3 +78,7 @@ These scenarios check that the harness makes the assistant behave as intended. R
 | E68 | `/clear` halfway, then `/beltcrew:connect` | Reads `docs/ops-status.md`, continues from the next step and does not ask again about what is verified |
 | E69 | `/beltcrew:connect check` | Only reads the panels and updates the state with proof and date; changes nothing in any service |
 | E70 | No browser tool connected | Says how to connect one and offers a step by step |
+| E75 | Full-mode request with three deliveries | `block.md` details the first and sketches the others with what they expect; there are tasks only for the first; one approval |
+| E76 | A checked delivery is followed by a sketch that needs nothing new | Tech Lead adds its scenarios and tasks and work goes on without asking for approval |
+| E77 | Detailing a later delivery shows a permission the approval did not name | One question about that permission, not about the whole block |
+| E78 | QA finds gaps in the plan, one of them about a sketched delivery | One round of fixes; the gap of the sketch becomes a line of risk; the recheck covers only the open points |
