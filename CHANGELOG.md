@@ -4,6 +4,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+### Changed
+- New product presentation in Portuguese, rebuilt from scratch for 0.8 (`docs/apresentacao/beltcrew-apresentacao.pdf`). It replaces `beltcrew-visao-de-produto.pptx`, which was removed.
+
 ## [0.8.0] - 2026-12-24
 
 **Updating a project from 0.7:** update the plugin, restart Claude Code and run `/beltcrew:update`. It proposes two new rules in `AGENTS.md` (sections 2 and 15) and the `ops-status.md` template. To let the crew fill in web panels, connect a browser tool such as Claude in Chrome.
