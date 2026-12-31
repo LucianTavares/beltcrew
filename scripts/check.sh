@@ -76,6 +76,7 @@ n_en=$(ls docs/en | wc -l); n_pt=$(ls docs/pt-BR | wc -l); n_es=$(ls docs/es | w
 sh tests/hooks.test.sh || err "hook tests"
 sh tests/look.test.sh || err "look tests"
 python3 -I tests/usage_test.py || err "usage tests"
+python3 -I tests/panel_test.py || err "panel tests"
 
 [ $fail -eq 0 ] && echo "All checks passed."
 exit $fail

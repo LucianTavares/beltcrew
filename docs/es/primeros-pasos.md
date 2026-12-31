@@ -36,5 +36,7 @@ El Conductor elige el modo **completo** o **ligero** (o usa el que indiques: `/b
 
 Cuando un bloque se cierre, usa `/clear` antes del siguiente: todo lo necesario está en disco, y una conversación larga es lo que más cuesta. Para continuar un bloque más tarde, ejecuta `/beltcrew:start` sin pedido.
 
+Para seguir el trabajo en el navegador, ejecuta `/beltcrew:panel`. Abre una página de solo lectura, en tu propia máquina, con el agente activo y lo que está haciendo, las tareas, la revisión, las pruebas y un aviso cuando la conversación te espera. Sigues respondiendo en la conversación. La página sigue a los agentes por los logs de Claude Code; los bloques hechos en otras herramientas de IA muestran solo sus archivos.
+
 ## Otras herramientas de IA
 Codex y Cursor leen `AGENTS.md` directamente. `/beltcrew:init` crea `GEMINI.md` para Gemini CLI y `.github/copilot-instructions.md` para GitHub Copilot cuando los eliges. En esas herramientas no hay subagentes: el asistente asume cada rol por turnos, siguiendo la sección 5 de `AGENTS.md`.
