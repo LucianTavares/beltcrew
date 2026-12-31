@@ -56,8 +56,9 @@ main>div{display:grid;gap:36px;align-content:start}#left{flex:1 1 540px}#right{f
 {
 const WORDS = {
   en: {
-    role: {'product-owner':'Product Owner', architect:'Architect', 'tech-lead':'Tech Lead', you:'You', developer:'Developer', 'tech-lead-review':'Review', qa:'QA', closing:'Closing', conductor:'Conductor'},
+    role: {'product-owner':'Product Owner', architect:'Architect', 'tech-lead':'Tech Lead', you:'You', developer:'Developer', 'tech-lead-review':'Tech Lead', qa:'QA', closing:'Closing', conductor:'Conductor'},
     step: {done:'Done', working:'Working', waiting:'Your turn', returned:'Sent back', started:'Started', optional:'If needed', todo:'Later'},
+    own: {'tech-lead': {name:'planning', done:'Planned', working:'Planning', todo:'Plans later'}, 'tech-lead-review': {name:'review', done:'Approved', working:'Reviewing', started:'Reviewed part', todo:'Reviews later'}},
     task: {todo:'To do', progress:'In progress', review:'In review', returned:'Returned', done:'Done'},
     proof: {proven:'Proven', failed:'Failed', pending:'Not yet'},
     kind: {step:'', read:'Reading', edit:'Editing', run:'Running', search:'Searching for', delegate:'Calling an agent:', web:'Searching the web', tool:'Using', think:'Thinking'},
@@ -67,8 +68,9 @@ const WORDS = {
     ask:'Waiting for you', answer:'Answer in the Claude Code conversation', tasks:'Tasks', depends:'Depends on', findings:'What the review sent back', proofs:'Proofs', decisions:'Decided without asking', undo:'To undo:', last:'Latest agents',
     noTasks:'No tasks yet. They appear when the block is approved.', noBlock:'No block yet. Start one with /beltcrew:start.', lost:'The panel stopped. Run /beltcrew:panel again.', bad:'The panel could not read the project:', took:'took', ago:t=>t+' ago', stopped:'no sign'},
   pt: {
-    role: {'product-owner':'Product Owner', architect:'Arquiteto', 'tech-lead':'Tech Lead', you:'Você', developer:'Desenvolvedor', 'tech-lead-review':'Revisão', qa:'QA', closing:'Fechamento', conductor:'Condutor'},
+    role: {'product-owner':'Product Owner', architect:'Arquiteto', 'tech-lead':'Tech Lead', you:'Você', developer:'Desenvolvedor', 'tech-lead-review':'Tech Lead', qa:'QA', closing:'Fechamento', conductor:'Condutor'},
     step: {done:'Pronto', working:'Trabalhando', waiting:'Sua vez', returned:'Devolveu', started:'Começou', optional:'Se precisar', todo:'Depois'},
+    own: {'tech-lead': {name:'plano', done:'Planejou', working:'Planejando', todo:'Planeja depois'}, 'tech-lead-review': {name:'revisão', done:'Aprovou', working:'Revisando', started:'Revisou parte', todo:'Revisa depois'}},
     task: {todo:'A fazer', progress:'Em andamento', review:'Em revisão', returned:'Devolvida', done:'Pronta'},
     proof: {proven:'Provado', failed:'Falhou', pending:'Ainda não'},
     kind: {step:'', read:'Lendo', edit:'Editando', run:'Rodando', search:'Procurando', delegate:'Chamando um agente:', web:'Pesquisando na web', tool:'Usando', think:'Pensando'},
@@ -78,8 +80,9 @@ const WORDS = {
     ask:'Esperando você', answer:'Responda na conversa do Claude Code', tasks:'Tasks', depends:'Depende de', findings:'O que a revisão devolveu', proofs:'Provas', decisions:'Decidido sem perguntar', undo:'Para desfazer:', last:'Últimos agentes',
     noTasks:'Ainda não há tasks. Elas aparecem quando o bloco é aprovado.', noBlock:'Ainda não há bloco. Comece um com /beltcrew:start.', lost:'O painel parou. Rode /beltcrew:panel de novo.', bad:'O painel não conseguiu ler o projeto:', took:'levou', ago:t=>'há '+t, stopped:'sem sinal'},
   es: {
-    role: {'product-owner':'Product Owner', architect:'Arquitecto', 'tech-lead':'Tech Lead', you:'Tú', developer:'Desarrollador', 'tech-lead-review':'Revisión', qa:'QA', closing:'Cierre', conductor:'Conductor'},
+    role: {'product-owner':'Product Owner', architect:'Arquitecto', 'tech-lead':'Tech Lead', you:'Tú', developer:'Desarrollador', 'tech-lead-review':'Tech Lead', qa:'QA', closing:'Cierre', conductor:'Conductor'},
     step: {done:'Listo', working:'Trabajando', waiting:'Tu turno', returned:'Devolvió', started:'Empezó', optional:'Si hace falta', todo:'Después'},
+    own: {'tech-lead': {name:'plan', done:'Planificó', working:'Planificando', todo:'Planifica después'}, 'tech-lead-review': {name:'revisión', done:'Aprobó', working:'Revisando', started:'Revisó una parte', todo:'Revisa después'}},
     task: {todo:'Por hacer', progress:'En curso', review:'En revisión', returned:'Devuelta', done:'Lista'},
     proof: {proven:'Probado', failed:'Falló', pending:'Aún no'},
     kind: {step:'', read:'Leyendo', edit:'Editando', run:'Ejecutando', search:'Buscando', delegate:'Llamando a un agente:', web:'Buscando en la web', tool:'Usando', think:'Pensando'},
@@ -101,7 +104,8 @@ let w = WORDS.en, wanted = null, cost = null, skew = 0, misses = 0, shown = -1;
 const span = (s) => { s = Math.max(0, Math.round(s)); return s < 60 ? s + ' s' : s < 3600 ? Math.floor(s / 60) + ' min' : Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min'; };
 const ago = (at) => `<span data-at="${Number(at)}"></span>`;
 const tick = () => { for (const e of document.querySelectorAll('[data-at]')) e.textContent = w.ago(span(Date.now() / 1000 + skew - e.dataset.at)); };
-const name = (role) => w.role[role] || role;
+const own = (role) => w.own[role] || {};  // the Tech Lead has two seats: planning and review
+const name = (role) => (w.role[role] || role) + (own(role).name ? ` (${own(role).name})` : '');
 const act = (d) => d ? `${w.kind[d.kind]} ${esc(d.target)}` : w.kind.think;
 const tag = (kind, text) => `<span class="tag ${kind}">${text}</span>`;
 const section = (title, body) => body ? `<section><h2>${title}</h2>${body}</section>` : '';
@@ -110,9 +114,9 @@ const BOX = '<svg width="38" height="38" viewBox="0 0 42 42" aria-hidden="true">
 const step = ({role, state}) => {
   const here = state === 'working' || state === 'waiting', off = state === 'todo' || state === 'optional';
   const fill = off ? '#4B5563' : role === 'you' && here ? '#111827' : COLOR[role], line = off ? '#E5E7EB' : role === 'you' && here ? '#FFFFFF' : '#111827';
-  return `<div class="step ${state}"><b>${name(role)}</b><span>${w.step[state]}</span><div><svg width="52" height="125" viewBox="0 0 104 250" aria-hidden="true"><g fill="${fill}"><circle cx="52" cy="42" r="42"/><rect y="100" width="104" height="150" rx="44"/></g><path d="${ICON[role]}" stroke="${line}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${here ? BOX : ''}</div></div>`;
+  return `<div class="step ${state}"><b>${w.role[role]}</b><span>${own(role)[state] || w.step[state]}</span><div><svg width="52" height="125" viewBox="0 0 104 250" aria-hidden="true"><g fill="${fill}"><circle cx="52" cy="42" r="42"/><rect y="100" width="104" height="150" rx="44"/></g><path d="${ICON[role]}" stroke="${line}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${here ? BOX : ''}</div></div>`;
 };
-const active = (role, task, doing, since, now) => `<div><p><b>${esc(name(role))}${task ? ' · ' + esc(task) : ''}</b><br>${act(doing)}${doing && doing.kind !== 'delegate' && now - doing.since > SLOW ? `<small>${w.slow}</small>` : ''}</p>${ago(since)}</div>`;
+const active = (role, task, doing, since, now, other) => `<div><p><b>${esc(name(role))}${task ? ' · ' + esc(task) : ''}${other ? ` · ${w.block} ${esc(other)}` : ''}</b><br>${act(doing)}${doing && doing.kind !== 'delegate' && now - doing.since > SLOW ? `<small>${w.slow}</small>` : ''}</p>${ago(since)}</div>`;
 
 function draw(s) {
   const l = s.language.toLowerCase();
@@ -130,7 +134,7 @@ function draw(s) {
   $('track').hidden = !b;
 
   const work = s.agents.filter((a) => a.state === 'working');
-  const rows = work.map((a) => active(a.role, a.task, a.doing, a.since, s.now));
+  const rows = work.map((a) => active(a.role, a.task, a.doing, a.since, s.now, b && a.block !== b.id && a.block));
   if (!work.length && c && c.state === 'working') rows.push(active('conductor', '', c.doing, c.since, s.now));
   if (!rows.length) rows.push(`<div><p><b>${w.idle}</b>${c && c.state === 'quiet' ? '<br>' + w.quiet : ''}</p></div>`);
   put('now', rows.join(''));

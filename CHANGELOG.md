@@ -4,6 +4,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-31
+
+**Updating a project from 0.10.0:** update the plugin, restart Claude Code and run `/beltcrew:panel` again: it replaces a panel left open by the older version. No project file changes.
+
+### Fixed
+- `/beltcrew:panel` did not always show who was working, the Tech Lead above all: a new block was hidden until the plan named it, an agent whose prompt cited another block as an example was left out, and a role the mode does not foresee had no step. The panel now follows the block where the work is, and work in another block stays in sight.
+
+### Changed
+- The two seats of the Tech Lead, planning and review, both carry the name in the panel, with what each one is doing.
+
 ## [0.10.0] - 2026-12-31
 
 **Updating a project from 0.9:** update the plugin and restart Claude Code; `/beltcrew:panel` is ready to use, also in the middle of a block. No project file changes: `/beltcrew:update` only records the new version.
