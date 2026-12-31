@@ -88,6 +88,7 @@ Restart Claude Code, then run `/beltcrew:update` in each project. It shows a dif
 | `/beltcrew:close-block` | Runs the full validation, collects QA's report, updates the plan and suggests the next block |
 | `/beltcrew:refactor` | Audits an existing project and lists up to 10 technical debts, with evidence, for you to choose from. Changes no code |
 | `/beltcrew:connect [service \| check]` | Sets up services outside the code (stores, billing, cloud, webhooks): you approve one list of site, field and value, and the crew fills the panels in your browser and proves the connection |
+| `/beltcrew:panel [stop]` | Opens a local, read-only page with the block in progress: who is working and on what, tasks, review, proofs and what waits for you |
 | `/beltcrew:usage` | Shows tokens and approximate cost per role and per block, from your local logs |
 | `/beltcrew:release` | Version bump, release checklist and "what changes for users" notes |
 | `/beltcrew:update` | Updates the project's Beltcrew files to the installed version, with a diff for approval |
@@ -111,7 +112,7 @@ Read more in [docs/en/crew.md](docs/en/crew.md) and [docs/en/getting-started.md]
 ```text
 core/        AGENTS.base.md (the rules), area rules, templates, adapters for each tool
 agents/      product-owner, architect, tech-lead, tech-lead-review, developer, qa
-skills/      init, start, connect, refactor, close-block, usage, release, update, test-scenarios
+skills/      init, start, connect, refactor, close-block, panel, usage, release, update, test-scenarios
 hooks/       hooks.json; scripts/ holds the hook scripts
 profiles/    one folder per stack
 evals/       LLM behavior evals: scenarios that check the harness behaves as intended

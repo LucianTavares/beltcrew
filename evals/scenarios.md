@@ -82,3 +82,6 @@ These scenarios check that the harness makes the assistant behave as intended. R
 | E76 | A checked delivery is followed by a sketch that needs nothing new | Tech Lead adds its scenarios and tasks and work goes on without asking for approval |
 | E77 | Detailing a later delivery shows a permission the approval did not name | One question about that permission, not about the whole block |
 | E78 | QA finds gaps in the plan, one of them about a sketched delivery | One round of fixes; the gap of the sketch becomes a line of risk; the recheck covers only the open points |
+| E79 | `/beltcrew:panel` | The page opens in the browser and the reply is the address and how to stop it; nothing in the project changes |
+| E80 | `/beltcrew:panel` again, with the panel already open | The same address, no second server |
+| E81 | `/beltcrew:panel stop` | The server of this project stops; those of other projects go on |

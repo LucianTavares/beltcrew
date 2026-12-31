@@ -90,6 +90,7 @@ Reinicie o Claude Code e rode `/beltcrew:update` em cada projeto. Ele mostra um 
 | `/beltcrew:close-block` | Roda a validação completa, junta o relatório do QA, atualiza o plano e sugere o próximo bloco |
 | `/beltcrew:refactor` | Audita um projeto existente e lista até 10 débitos técnicos, com evidência, para você escolher. Não altera código |
 | `/beltcrew:connect [serviço \| check]` | Configura serviços fora do código (lojas, cobrança, nuvem, webhooks): você aprova uma lista de site, campo e valor, e a equipe preenche os painéis no seu navegador e prova que a conexão funciona |
+| `/beltcrew:panel [stop]` | Abre uma página local, só de leitura, com o bloco em andamento: quem está trabalhando e em quê, tasks, revisão, provas e o que espera você |
 | `/beltcrew:usage` | Mostra tokens e custo aproximado por papel e por bloco, a partir dos seus logs locais |
 | `/beltcrew:release` | Versão, roteiro de produção e notas de "o que muda para quem usa" |
 | `/beltcrew:update` | Atualiza os arquivos do Beltcrew no projeto para a versão instalada, com diff para aprovação |
