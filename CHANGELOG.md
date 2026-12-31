@@ -4,6 +4,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-31
+
+**Updating a project from 0.9:** update the plugin and restart Claude Code; `/beltcrew:panel` is ready to use, also in the middle of a block. No project file changes: `/beltcrew:update` only records the new version.
+
 ### Added
 - **`/beltcrew:panel`**: a page on your own machine that follows the block while the crew works: which agent is active and what it is doing now, the tasks, what the review sent back, which scenarios are proven, the decisions taken without asking, the approximate cost, and a highlight when the conversation waits for you. Read only: it changes nothing, calls no model, and answers only to this machine. It needs Python 3. Behavior scenarios E79–E81.
 
