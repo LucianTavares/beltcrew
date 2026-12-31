@@ -6,6 +6,7 @@ the project, calls no model, and answers only to this machine.
 Usage: python3 -I panel.py [--project DIR] [--port N] [--no-open] [--foreground] | --stop | --json
 """
 import argparse
+import collections
 import glob
 import http.server
 import importlib.util
@@ -271,7 +272,8 @@ class Log:
             self.start, self.last = self.start or at, at
         asked, used = usage.named_blocks(entry)
         if asked or (used and not self.subagent):
-            self.block = (asked or used)[-1]
+            # a prompt may cite another block as an example: the one it names most is its own
+            self.block = collections.Counter(asked).most_common(1)[0][0] if asked else used[-1]
         if entry["type"] == "assistant":
             for p in parts:
                 if p.get("type") == "tool_use":
@@ -356,13 +358,16 @@ class Crew:
         ids = block_ids(self.project)
         named = usage.BLOCK_PATH.findall(current[0]) if current else []
         planned = next((b for b in named if b in ids), None)
-        chosen = wanted if wanted in ids else planned or (ids[0] if ids else None)
+        # The plan names a block only after the approval, so whoever works comes first: planning is work too.
+        at_work = [a["block"] for a in agents if a["state"] == "working"]
+        if conductor and conductor["block"] in ids[:1]:
+            at_work.append(conductor["block"])
+        chosen = next((b for b in [wanted] + at_work + [planned] + ids if b in ids), None)
         block = read_block(self.project, chosen, planned) if chosen else None
         if block:
-            agents = [a for a in agents if a["block"] in (chosen, None)]
-            if conductor and conductor["block"] not in (chosen, None):
-                conductor = None
-            block["stages"] = stages(block, agents, conductor)
+            here = lambda work: work["block"] in (chosen, None)
+            block["stages"] = stages(block, [a for a in agents if here(a)], conductor if conductor and here(conductor) else None)
+            agents = [a for a in agents if here(a) or a["state"] == "working"]  # work in another block stays in sight
         return {"now": now, "project": os.path.basename(self.project), "language": str(config.get("language") or ""), "blocks": ids,
                 "block": block, "agents": agents[:40], "conductor": conductor}
 
@@ -410,7 +415,14 @@ def stages(block, agents, conductor):
     working = {a["role"] for a in agents if a["state"] == "working"}
     if conductor and conductor["state"] == "working" and not working:
         working.add("conductor")
-    return [{"role": role, "state": "working" if role in working else known[role]} for role in LINE[block["mode"]]]
+    everyone = LINE["full"][:3] + ["conductor"] + LINE["full"][3:]
+    shown = LINE[block["mode"]]
+    for role in everyone:  # a role the mode does not foresee gets its step while it works, next to its neighbours
+        if role in working and role not in shown and (role != "conductor" or not planned):
+            before = [r for r in everyone[:everyone.index(role)] if r in shown]
+            at = shown.index(before[-1]) + 1 if before else 0
+            shown = shown[:at] + [role] + shown[at:]
+    return [{"role": role, "state": "working" if role in working else known[role]} for role in shown]
 
 
 # --- the local server
@@ -435,7 +447,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send(403, {"error": "local only"})
         url = urllib.parse.urlsplit(self.path)
         if url.path == "/ping":
-            return self.send(200, {"panel": self.server.crew.project, "pid": os.getpid()})
+            return self.send(200, {"panel": self.server.crew.project, "pid": os.getpid(), "from": HERE})
         self.server.seen = time.time()
         try:
             if url.path == "/state":
@@ -474,8 +486,8 @@ def running(project, first):
     for port in range(first, first + PORTS):
         found = ping(port)
         if found and found["panel"] == project:
-            return port, found["pid"]
-    return None, None
+            return port, found
+    return None, {}
 
 
 def serve(project, first):
@@ -517,10 +529,14 @@ def main():
     if args.json:
         print(json.dumps(Crew(project).state(), ensure_ascii=False, indent=2))
         return
-    port, pid = running(project, args.port)
+    port, found = running(project, args.port)
+    if port and not args.stop and found.get("from") != HERE:  # left open by another version of the plugin
+        os.kill(found["pid"], signal.SIGTERM)
+        time.sleep(0.5)
+        port = None
     if args.stop:
         if port:
-            os.kill(pid, signal.SIGTERM)
+            os.kill(found["pid"], signal.SIGTERM)
         print("Panel stopped." if port else "No panel was running for this project.")
         return
     if not port and args.foreground:
@@ -533,7 +549,7 @@ def main():
                          cwd=project, **quiet, **apart)
         for _ in range(50):
             time.sleep(0.1)
-            port, pid = running(project, args.port)
+            port, _ = running(project, args.port)
             if port:
                 break
         else:

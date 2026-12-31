@@ -145,6 +145,28 @@ class PanelTest(unittest.TestCase):
         self.assertEqual((state["conductor"]["state"], state["conductor"]["text"]), ("waiting", "May I run it?"))
         self.assertEqual(self.stage(state, "you"), "waiting")
 
+    def test_shows_who_works_on_a_block_the_plan_does_not_name_yet(self):
+        self.file("story.md", "## Story B8: Refund", "B8")
+        os.utime(f"{self.project}/.beltcrew/work/B8/story.md", (1, 1))  # not the last one touched
+        self.log([asked(self.now, "Plan .beltcrew/work/B8/story.md")], "a", "beltcrew:tech-lead")
+        state = self.crew.state()
+        self.assertEqual((state["block"]["id"], self.stage(state, "tech-lead")), ("B8", "working"))
+        chosen = self.crew.state("B7")  # another block chosen by hand: the work is still in sight
+        self.assertEqual([(a["role"], a["block"]) for a in chosen["agents"]], [("tech-lead", "B8")])
+        self.assertNotEqual(self.stage(chosen, "tech-lead"), "working")
+
+    def test_a_prompt_that_cites_another_block_stays_in_its_own(self):
+        self.file("story.md", "x", "B6")
+        self.log([asked(self.now, "Plan .beltcrew/work/B7/block.md from .beltcrew/work/B7/story.md, like .beltcrew/work/B6/block.md")],
+                 "a", "beltcrew:tech-lead")
+        state = self.crew.state()
+        self.assertEqual((state["block"]["id"], self.stage(state, "tech-lead")), ("B7", "working"))
+
+    def test_a_role_outside_the_mode_gets_its_step_while_it_works(self):
+        self.file("block.md", BLOCK.replace("completo", "enxuto"))
+        self.log([asked(self.now, "Look at .beltcrew/work/B7/block.md")], "a", "beltcrew:tech-lead")
+        self.assertEqual(self.stage(self.crew.state(), "tech-lead"), "working")
+
     def test_an_agent_without_news_is_not_shown_as_working(self):
         t = self.now - panel.QUIET - 60
         self.log([asked(t, "Do .beltcrew/work/B7/tasks/X1.2.md"), used(t, "Bash", command="x")], "a")
