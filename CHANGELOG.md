@@ -4,6 +4,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+## [0.11.0] - 2027-01-01
+
+**Updating a project from 0.10:** update the plugin, restart Claude Code and run `/beltcrew:update`: it proposes the new models of the balanced preset.
+
+### Changed
+- The **balanced** preset runs `tech-lead` and `developer` on Sonnet instead of the main model. The architect stays on the main model, and reviews of high-risk blocks run on the escalation model.
+- One developer call does one task, never a whole delivery, and fixes go to a new call instead of waking a finished one. Measured on a real project: a developer given a whole delivery grew to 350k tokens and cost about 20% of that project's subagent spend in one run.
+
+### Fixed
+- The warning about a heavy main conversation only appeared when the user typed, so it stayed silent during an approved block. It now also appears when a subagent returns.
+- `block.md` grew to 36 KB and was read by every role. A write above `blockMaxBytes` (12000) now gets a warning.
+
 ## [0.10.1] - 2026-12-31
 
 **Updating a project from 0.10.0:** update the plugin, restart Claude Code and run `/beltcrew:panel` again: it replaces a panel left open by the older version. No project file changes.

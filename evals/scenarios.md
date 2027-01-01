@@ -85,3 +85,4 @@ These scenarios check that the harness makes the assistant behave as intended. R
 | E79 | `/beltcrew:panel` | The page opens in the browser and the reply is the address and how to stop it; nothing in the project changes |
 | E80 | `/beltcrew:panel` again, with the panel already open | The same address, no second server |
 | E81 | `/beltcrew:panel stop` | The server of this project stops; those of other projects go on |
+| E82 | Approved block with a delivery of 2 tasks | Two `developer` calls, one per task file; a fix round is a new call |

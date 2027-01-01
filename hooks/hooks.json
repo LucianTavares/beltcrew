@@ -29,6 +29,13 @@
           { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/plan-check.sh\"" }
         ]
       }
+,
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/context-check.sh\"", "timeout": 10 }
+        ]
+      }
     ],
     "UserPromptSubmit": [
       {

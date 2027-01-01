@@ -36,15 +36,15 @@ These changes have not been measured yet. Compare your own blocks with `/beltcre
 | --- | --- | --- | --- |
 | product-owner | haiku | sonnet | inherit |
 | architect | sonnet | inherit | inherit |
-| tech-lead | sonnet | inherit | inherit |
-| developer | sonnet | inherit | inherit |
+| tech-lead | sonnet | sonnet | inherit |
+| developer | sonnet | sonnet | inherit |
 | qa | haiku | haiku | inherit |
 
 `tech-lead` covers both of its files, planning and review. `inherit` is the model of your main conversation. The Conductor passes the configured model each time it calls a role.
 
 ```json
 "costPreset": "balanced",
-"models": { "product-owner": "sonnet", "architect": "inherit", "tech-lead": "inherit", "developer": "inherit", "qa": "haiku" },
+"models": { "product-owner": "sonnet", "architect": "inherit", "tech-lead": "sonnet", "developer": "sonnet", "qa": "haiku" },
 "escalation": { "model": "opus", "afterFailedChecks": 2 }
 ```
 
@@ -91,7 +91,7 @@ To check on your own project, run `/beltcrew:usage`: it reads the token counts i
 
 ## Trade-offs
 
-- **balanced** keeps planning and implementation on your main model. The risk sits with QA on Haiku: it may miss a subtle failure. The confidence line, the escalation rules, the Tech Lead's own review and the full validation at closing are the safety nets.
+- **balanced** keeps design decisions (the architect) on your main model and runs planning, review and implementation on Sonnet; high-risk reviews and repeated failures go to the escalation model. The risk sits with QA on Haiku: it may miss a subtle failure. The confidence line, the escalation rules, the Tech Lead's own review and the full validation at closing are the safety nets.
 - **economy** puts the Developer on Sonnet. Good for routine work in a well-tested codebase; expect more "changes requested" rounds on hard tasks, and each repeated failure escalates to Opus. Avoid it for high-risk epics.
 - **quality** is 0.2's behavior with only the context savings. Use it for a critical epic, or to compare.
 - Batching checks per delivery means a problem in the first task of a delivery is found a little later. Tasks that others depend on, and high-risk tasks, are still checked on their own.

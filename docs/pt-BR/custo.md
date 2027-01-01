@@ -36,15 +36,15 @@ O `.beltcrew/config.json` define um modelo por papel. O `/beltcrew:init` pergunt
 | --- | --- | --- | --- |
 | product-owner | haiku | sonnet | inherit |
 | architect | sonnet | inherit | inherit |
-| tech-lead | sonnet | inherit | inherit |
-| developer | sonnet | inherit | inherit |
+| tech-lead | sonnet | sonnet | inherit |
+| developer | sonnet | sonnet | inherit |
 | qa | haiku | haiku | inherit |
 
 `tech-lead` vale para os dois arquivos do papel, planejamento e revisão. `inherit` é o modelo da sua conversa principal. O Condutor passa o modelo configurado toda vez que chama um papel.
 
 ```json
 "costPreset": "balanced",
-"models": { "product-owner": "sonnet", "architect": "inherit", "tech-lead": "inherit", "developer": "inherit", "qa": "haiku" },
+"models": { "product-owner": "sonnet", "architect": "inherit", "tech-lead": "sonnet", "developer": "sonnet", "qa": "haiku" },
 "escalation": { "model": "opus", "afterFailedChecks": 2 }
 ```
 
@@ -91,7 +91,7 @@ Para conferir no seu projeto, rode `/beltcrew:usage`: ele lê as contagens de to
 
 ## Trade-offs
 
-- **balanced** mantém planejamento e implementação no seu modelo principal. O risco fica com o QA no Haiku: ele pode deixar passar uma falha sutil. A linha de confiança, as regras de escalonamento, a própria revisão do Tech Lead e a validação completa no fechamento são as redes de segurança.
+- **balanced** mantém as decisões de design (architect) no seu modelo principal e roda planejamento, revisão e implementação no Sonnet; revisões de alto risco e falhas repetidas sobem para o modelo de escalonamento. O risco fica com o QA no Haiku: ele pode deixar passar uma falha sutil. A linha de confiança, as regras de escalonamento, a própria revisão do Tech Lead e a validação completa no fechamento são as redes de segurança.
 - **economy** coloca o Desenvolvedor no Sonnet. Bom para trabalho de rotina numa base bem testada; espere mais rodadas de "changes requested" em tasks difíceis, e cada falha repetida escala para o Opus. Evite em épicos de alto risco.
 - **quality** é o comportamento da 0.2 só com a economia de contexto. Use num épico crítico, ou para comparar.
 - Verificar por entrega significa que um problema na primeira task de uma entrega aparece um pouco depois. Tasks das quais outras dependem, e tasks de alto risco, continuam sendo verificadas sozinhas.

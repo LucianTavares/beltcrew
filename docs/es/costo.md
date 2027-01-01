@@ -36,15 +36,15 @@ Estos cambios aún no se han medido. Compara tus propios bloques con `/beltcrew:
 | --- | --- | --- | --- |
 | product-owner | haiku | sonnet | inherit |
 | architect | sonnet | inherit | inherit |
-| tech-lead | sonnet | inherit | inherit |
-| developer | sonnet | inherit | inherit |
+| tech-lead | sonnet | sonnet | inherit |
+| developer | sonnet | sonnet | inherit |
 | qa | haiku | haiku | inherit |
 
 `tech-lead` vale para los dos archivos del rol, planificación y revisión. `inherit` es el modelo de tu conversación principal. El Conductor pasa el modelo configurado cada vez que llama a un rol.
 
 ```json
 "costPreset": "balanced",
-"models": { "product-owner": "sonnet", "architect": "inherit", "tech-lead": "inherit", "developer": "inherit", "qa": "haiku" },
+"models": { "product-owner": "sonnet", "architect": "inherit", "tech-lead": "sonnet", "developer": "sonnet", "qa": "haiku" },
 "escalation": { "model": "opus", "afterFailedChecks": 2 }
 ```
 
@@ -91,7 +91,7 @@ Para comprobarlo en tu proyecto, ejecuta `/beltcrew:usage`: lee los conteos de t
 
 ## Compromisos
 
-- **balanced** mantiene la planificación y la implementación en tu modelo principal. El riesgo está en QA con Haiku: puede dejar pasar un fallo sutil. La línea de confianza, las reglas de escalado, la propia revisión del Tech Lead y la validación completa al cierre son las redes de seguridad.
+- **balanced** mantiene las decisiones de diseño (architect) en tu modelo principal y ejecuta planificación, revisión e implementación en Sonnet; las revisiones de alto riesgo y los fallos repetidos suben al modelo de escalado. El riesgo está en QA con Haiku: puede dejar pasar un fallo sutil. La línea de confianza, las reglas de escalado, la propia revisión del Tech Lead y la validación completa al cierre son las redes de seguridad.
 - **economy** pone al Desarrollador en Sonnet. Bueno para trabajo rutinario en una base bien probada; espera más rondas de "changes requested" en tareas difíciles, y cada fallo repetido escala a Opus. Evítalo en épicas de alto riesgo.
 - **quality** es el comportamiento de la 0.2 solo con el ahorro de contexto. Úsalo en una épica crítica, o para comparar.
 - Verificar por entrega significa que un problema en la primera tarea de una entrega aparece un poco después. Las tareas de las que dependen otras, y las de alto riesgo, se siguen verificando solas.
