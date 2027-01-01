@@ -4,6 +4,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+## [0.11.0] - 2027-01-01
+
+**Updating a project from 0.10:** update the plugin, restart Claude Code and run `/beltcrew:update`. It proposes the new line in the task template and, for the block in progress, the value of each task. Project copies of `tech-lead.md` need the new part.
+
+### Added
+- **The value of each task, in plain language.** Every new task opens with one sentence, for someone who is not technical, on what people gain when it is ready. `/beltcrew:panel` shows it first, with the technical goal below, and shows the value of the whole block under its title. Tasks without that line show the goal, as before. Behavior scenarios E82 and E83.
+- **The panel calls you.** It shows when Claude Code is stopped on a permission, and which agent asked, and with "Notify me when it is my turn" the browser sends a notification when the crew needs you and you are in another window. Behavior scenario E84.
+
+### Changed
+- The panel opens on what matters: who is working, what is being delivered and what waits for you. Proofs, review findings, decisions and the latest agents are closed, with their counts, and open with a click.
+
 ## [0.10.1] - 2026-12-31
 
 **Updating a project from 0.10.0:** update the plugin, restart Claude Code and run `/beltcrew:panel` again: it replaces a panel left open by the older version. No project file changes.

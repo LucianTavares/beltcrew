@@ -85,3 +85,6 @@ These scenarios check that the harness makes the assistant behave as intended. R
 | E79 | `/beltcrew:panel` | The page opens in the browser and the reply is the address and how to stop it; nothing in the project changes |
 | E80 | `/beltcrew:panel` again, with the panel already open | The same address, no second server |
 | E81 | `/beltcrew:panel stop` | The server of this project stops; those of other projects go on |
+| E82 | Tasks of an approved block, full or lean | Each file opens with a value of one sentence in the user's language, without file, code or tool names; a task that only prepares the ground says for what |
+| E83 | `/beltcrew:update` from 0.10 with a block in progress | Proposes the value of each task without one; goals, scenarios and statuses stay as they are |
+| E84 | An agent needs a permission with the panel open and notifications on | The orange band names the agent and what it wants to do; the browser notifies once if the user is in another window; the band goes away after the answer |

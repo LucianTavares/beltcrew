@@ -36,7 +36,7 @@ The Conductor chooses **full** or **lean** mode (or uses the one you name: `/bel
 
 When a block closes, use `/clear` before the next one: everything needed is on disk, and a long conversation is what costs the most. To continue a block later, run `/beltcrew:start` with no request.
 
-To follow the work in the browser, run `/beltcrew:panel`. It opens a read-only page on your own machine with the active agent and what it is doing, the tasks, the review, the proofs, and a highlight when the conversation waits for you. You still answer in the conversation. The page follows the agents through the logs of Claude Code; blocks run in other AI tools show only their files.
+To follow the work in the browser, run `/beltcrew:panel`. It opens a read-only page on your own machine with the active agent and what it is doing, the tasks, the review, the proofs, and a highlight when the conversation waits for you. You still answer in the conversation. "Notify me when it is my turn" makes the browser call you when the crew stops for an answer or a permission. The page follows the agents through the logs of Claude Code; blocks run in other AI tools show only their files.
 
 ## Other AI tools
 Codex and Cursor read `AGENTS.md` directly. `/beltcrew:init` adds `GEMINI.md` for Gemini CLI and `.github/copilot-instructions.md` for GitHub Copilot when you choose them. In those tools there are no subagents: the assistant plays each role in turn, following section 5 of `AGENTS.md`.

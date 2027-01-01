@@ -1,6 +1,7 @@
 ### Task X1.2: <short title>
 <!-- One file per task: .beltcrew/work/<block-id>/tasks/X1.2.md. The Developer reads only this file and what it points to. -->
 
+**Value:** <one sentence for someone who is not technical: what people can do, or stop suffering, once this is ready; no file, code or tool names>
 **Goal:** <verifiable result; one complete vertical slice>
 **Start here:** <the 2 to 6 files or symbols where the work begins, as `path` or `path:symbol`>
 **Area:** <modules or folders, and the layer when the architecture ADR says it>  ·  **Depends on:** <X1.1 or none>

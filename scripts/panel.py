@@ -89,6 +89,13 @@ def task_status(text):
     return "todo"
 
 
+def value_of(text):
+    """What people gain, in plain language: the line the crew writes for who is not technical."""
+    said = re.search(r"^\*\*(?:Value|Valor|The idea|A ideia|La idea)\b[^*\n]*\*\*:?[ \t]*(.+(?:\n(?![\s*#|-]).+)*)", text, re.M | re.I)
+    value = plain(" ".join(said[1].split())) if said else ""
+    return "" if value.startswith("<") else value[:TEXT_LIMIT]
+
+
 def read_tasks(folder):
     found = []
     for header, rows in tables(read(folder, "tasks.md")):
@@ -96,10 +103,10 @@ def read_tasks(folder):
         if status is None:
             continue
         goal, depends = column(header, r"goal|objetivo|meta", 2), column(header, r"depend", 3)
-        found += [{"id": cell(r, 0), "goal": cell(r, goal), "depends": cell(r, depends), "status": task_status(cell(r, status))}
-                  for r in rows if re.match(r"\w", cell(r, 0))]
+        found += [{"id": cell(r, 0), "goal": cell(r, goal), "value": value_of(read(folder, "tasks", cell(r, 0) + ".md")), "depends": cell(r, depends), "status": task_status(cell(r, status))}
+                  for r in rows if re.fullmatch(r"\w[\w.-]*", cell(r, 0))]
     if not found:  # MVP: the build order of the brief
-        found = [{"id": n, "goal": plain(goal), "depends": "", "status": "done" if mark in "xX" else "todo"}
+        found = [{"id": n, "goal": plain(goal), "value": "", "depends": "", "status": "done" if mark in "xX" else "todo"}
                  for mark, n, goal in re.findall(r"^\s*- \[([ xX])\] (\d+)\. (.+)$", read(folder, "brief.md"), re.M)]
     return found
 
@@ -196,7 +203,7 @@ def read_block(project, block, planned):
     folder = os.path.join(project, ".beltcrew", "work", block)
     head = re.search(r"^#+ [^:\n]*:\s*(.+)$", read(folder, "block.md") or read(folder, "brief.md") or read(folder, "story.md"), re.M)
     decisions = read_decisions(folder)
-    return {"id": block, "title": plain(head[1]) if head else "", "mode": read_mode(folder, decisions), "in_progress": block == planned,
+    return {"id": block, "title": plain(head[1]) if head else "", "value": value_of(read(folder, "block.md") or read(folder, "brief.md")), "mode": read_mode(folder, decisions), "in_progress": block == planned,
             "files": sorted(f for f in os.listdir(folder) if f.endswith(".md")), "tasks": read_tasks(folder),
             "scenarios": read_scenarios(folder), "findings": read_findings(folder), "decisions": decisions}
 
@@ -231,6 +238,32 @@ def doing(tool, project):
     if name in ("WebSearch", "WebFetch"):
         return {"kind": "web", "target": ""}
     return {"kind": "tool", "target": name}
+
+
+def alive(pid):
+    if os.name == "nt":  # there, asking would end the process
+        return True
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except PermissionError:
+        return True
+    except (OSError, TypeError, ValueError):
+        return False
+
+
+def open_sessions():
+    """What Claude Code says of each conversation open now: busy, idle, or waiting (and since when)."""
+    base, found = os.path.dirname(os.path.dirname(usage.log_dir("."))), {}
+    for path in glob.glob(os.path.join(glob.escape(base), "sessions", "*.json")):
+        try:
+            entry = json.loads(read(path))
+        except ValueError:
+            continue
+        if isinstance(entry, dict) and alive(entry.get("pid")):
+            found[entry.get("sessionId")] = {"status": entry.get("status"), "for": str(entry.get("waitingFor") or ""),
+                                             "since": (entry.get("statusUpdatedAt") or 0) / 1000}
+    return found
 
 
 class Log:
@@ -315,34 +348,48 @@ class Crew:
                     continue
 
     def conversations(self, now):
-        agents, mains = [], []
+        agents, mains, calls, sessions = [], [], {}, open_sessions()
         for log in self.recent(now):
             if log.last is None:
                 continue
+            session = os.path.basename(log.path.split(os.sep + "subagents" + os.sep)[0]).removesuffix(".jsonl")
+            role = usage.role_of(log.path)
+            for tool, _ in log.pending.values():
+                if tool.get("name") not in ("Agent", "Task"):
+                    calls.setdefault(session, []).append({"role": role, "task": log.task, "doing": doing(tool, self.project), "last": log.last})
             if not log.subagent:
-                mains.append(log)
+                mains.append((session, log))
                 continue
             state = "done" if log.ended else "quiet" if now - log.last > QUIET else "working"
-            agents.append({"role": usage.role_of(log.path), "state": state, "block": log.block, "task": log.task, "since": log.start,
+            agents.append({"role": role, "state": state, "block": log.block, "task": log.task, "since": log.start,
                            "last": log.last, "doing": log.now(self.project) if state == "working" else None,
-                           "session": os.path.basename(log.path.split(os.sep + "subagents" + os.sep)[0])})
+                           "session": session})
         agents.sort(key=lambda a: -a["last"])
         if not mains:
             return agents, None
-        main = max(mains, key=lambda log: max([log.last] + [a["last"] for a in agents if a["session"] == os.path.basename(log.path)[:-6]]))
-        busy = any(a["state"] == "working" for a in agents if a["session"] == os.path.basename(main.path)[:-6])
+        asks = lambda session: sessions.get(session, {}).get("status") == "waiting"
+        mine, main = max(mains, key=lambda m: (asks(m[0]), max([m[1].last] + [a["last"] for a in agents if a["session"] == m[0]])))
+        busy = any(a["state"] == "working" for a in agents if a["session"] == mine)
         question = next((t for t, _ in main.pending.values() if t.get("name") in ("AskUserQuestion", "ExitPlanMode")), None)
         text = main.text
         if question:
             asked = (question.get("input") or {}).get("questions") or []
             text = "\n".join(str(q.get("question") or "") for q in asked if isinstance(q, dict)) or str((question.get("input") or {}).get("plan") or text)
+        if asks(mine) and not question:  # a dialog is open: a permission, almost always
+            call = calls.get(mine, [])
+            for a in agents:
+                if len(call) == 1 and a["session"] == mine and (a["role"], a["last"]) == (call[0]["role"], call[0]["last"]):
+                    a["state"] = "held"
+            return agents, {"state": "waiting", "why": "permission" if "permission" in sessions[mine]["for"] else "dialog", "text": "",
+                            "since": sessions[mine]["since"] or main.last, "block": main.block, "doing": None, "known": True,
+                            "call": call[0] if len(call) == 1 else None}  # with more than one open, the logs do not say which
         if question or (main.ended and not busy):
             state = "waiting"
         elif main.ended or now - main.last <= QUIET or busy:
             state = "working"
         else:
             state = "quiet"
-        return agents, {"state": state, "since": main.last, "block": main.block, "text": plain(text)[-TEXT_LIMIT:] if state == "waiting" else "",
+        return agents, {"state": state, "why": "answer", "call": None, "known": mine in sessions, "since": main.last, "block": main.block, "text": plain(text)[-TEXT_LIMIT:] if state == "waiting" else "",
                         "doing": main.now(self.project) if state == "working" else None}
 
     def state(self, wanted=None):
@@ -390,7 +437,8 @@ LINE["squad"] = LINE["full"]
 
 
 def stages(block, agents, conductor):
-    """State of each step: done, working, waiting (for the user), returned, started, optional or todo."""
+    """State of each step: done, working, waiting (for the user), returned, held (until the
+    user answers), started, optional or todo."""
     files, tasks, scenarios = block["files"], block["tasks"], block["scenarios"]
     finished = bool(tasks) and all(t["status"] == "done" for t in tasks)
     begun = any(t["status"] != "todo" for t in tasks)
@@ -412,13 +460,14 @@ def stages(block, agents, conductor):
         "closing": pick(finished and not block["in_progress"])}
     if waiting and (block["in_progress"] or not finished):
         known["you"] = "waiting"
+    known.update({a["role"]: "held" for a in agents if a["state"] == "held"})
     working = {a["role"] for a in agents if a["state"] == "working"}
     if conductor and conductor["state"] == "working" and not working:
         working.add("conductor")
     everyone = LINE["full"][:3] + ["conductor"] + LINE["full"][3:]
     shown = LINE[block["mode"]]
     for role in everyone:  # a role the mode does not foresee gets its step while it works, next to its neighbours
-        if role in working and role not in shown and (role != "conductor" or not planned):
+        if (role in working or known[role] == "held") and role not in shown and (role != "conductor" or not planned):
             before = [r for r in everyone[:everyone.index(role)] if r in shown]
             at = shown.index(before[-1]) + 1 if before else 0
             shown = shown[:at] + [role] + shown[at:]
@@ -463,7 +512,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         nonce = secrets.token_urlsafe(16)
         with open(os.path.join(HERE, "panel.html"), encoding="utf-8") as f:
             page = f.read().replace("__NONCE__", nonce)
-        policy = f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        policy = f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; connect-src 'self'; worker-src blob:; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
         return self.send(200, page.encode(), "text/html", {"Content-Security-Policy": policy})
 
 

@@ -16,8 +16,9 @@ header{background:var(--ink);color:#fff;padding-top:26px}
 .top{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-end}
 .top>div:first-child{flex:1 1 420px}
 .sub{font-size:15px;color:#CBD5E1;margin-bottom:6px}
+.worth{margin:12px 0 0;max-width:72ch;font-size:17px;color:#E5E7EB}
 .facts{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:15px;color:#CBD5E1}.facts b{display:block;font-size:18px;color:#fff}
-select{font:inherit;font-size:16px;min-height:44px;max-width:180px;color:#fff;background:#1F2937;border:1px solid #6B7280;border-radius:8px;padding:0 10px}
+button,select{font:inherit;font-size:16px;min-height:44px;color:#fff;background:#1F2937;border:1px solid #6B7280;border-radius:8px;padding:0 10px}
 :focus-visible{outline:3px solid #FDBA8C;outline-offset:2px}
 .scroll{overflow-x:auto;margin-top:26px}
 .line{display:flex;gap:4px;min-width:max-content}
@@ -29,10 +30,12 @@ select{font:inherit;font-size:16px;min-height:44px;max-width:180px;color:#fff;ba
 .now{padding-top:20px;padding-bottom:26px;display:grid;gap:14px}
 .now>div{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:baseline}
 .now p{margin:0;flex:1 1 420px}.now b{font-size:19px}.now span{color:#CBD5E1}.now small{display:block;font-size:14px;color:#FDBA8C}
+button{cursor:pointer;padding:0 16px}button[aria-pressed=true]{background:#86E5A9;color:var(--ink);border-color:#86E5A9}
 .ask{background:#F97316;color:var(--ink)}.ask .in{padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;gap:14px 48px;justify-content:space-between;align-items:center}
 .ask .in>div{flex:1 1 480px}.ask p{margin:0;white-space:pre-line;max-width:76ch}.ask strong{background:var(--ink);color:#fff;border-radius:12px;padding:14px 20px}
 main.in{display:flex;flex-wrap:wrap;gap:36px 56px;padding-top:34px;padding-bottom:44px}
-main>div{display:grid;gap:36px;align-content:start}#left{flex:1 1 540px}#right{flex:1 1 380px}
+main>div{display:grid;gap:36px;align-content:start}#right{gap:0}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:52px;padding:13px 0;font-weight:700;font-size:17px}summary .tag{float:right}details[open]{padding-bottom:16px}#left{flex:1 1 600px}#right{flex:1 1 380px}
 .row{display:flex;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
 .row>div{flex:1}.row .tag,.row .id,.row>small{flex:none}.row .id{font-weight:700;min-width:44px}small,.soft{font-size:15px;color:var(--soft)}
 .tag{font-size:14px;font-weight:700;padding:4px 11px;border-radius:8px;color:var(--ink);background:#DDE1E7}
@@ -45,7 +48,7 @@ main>div{display:grid;gap:36px;align-content:start}#left{flex:1 1 540px}#right{f
 <body>
 <div id="lost" role="alert" hidden></div>
 <header>
-<div class="in top"><div><div class="sub" id="project"></div><h1 id="title">Beltcrew</h1></div><div class="facts"><div id="facts" class="facts"></div><label id="pick" hidden><span id="pickname"></span><br><select id="blocks"></select></label></div></div>
+<div class="in top"><div><div class="sub" id="project"></div><h1 id="title">Beltcrew</h1><p class="worth" id="worth" hidden></p></div><div class="facts"><button id="alert" type="button" aria-pressed="false" hidden></button><div id="facts" class="facts"></div><label id="pick" hidden><span id="pickname"></span><br><select id="blocks"></select></label></div></div>
 <div class="scroll" id="track" hidden><div class="in"><div class="line" id="line"></div></div>
 <svg class="belt" aria-hidden="true"><defs><pattern id="p" width="52" height="44" patternUnits="userSpaceOnUse"><rect y="5" width="52" height="34" fill="#1F2937"/><path d="M20 14l8 8l-8 8" stroke="#6B7280" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></pattern></defs><rect width="100%" height="44" fill="url(#p)"/></svg></div>
 <div class="in now" id="now"></div>
@@ -57,7 +60,7 @@ main>div{display:grid;gap:36px;align-content:start}#left{flex:1 1 540px}#right{f
 const WORDS = {
   en: {
     role: {'product-owner':'Product Owner', architect:'Architect', 'tech-lead':'Tech Lead', you:'You', developer:'Developer', 'tech-lead-review':'Tech Lead', qa:'QA', closing:'Closing', conductor:'Conductor'},
-    step: {done:'Done', working:'Working', waiting:'Your turn', returned:'Sent back', started:'Started', optional:'If needed', todo:'Later'},
+    step: {done:'Done', working:'Working', waiting:'Your turn', returned:'Sent back', held:'Stopped', started:'Started', optional:'If needed', todo:'Later'},
     own: {'tech-lead': {name:'planning', done:'Planned', working:'Planning', todo:'Plans later'}, 'tech-lead-review': {name:'review', done:'Approved', working:'Reviewing', started:'Reviewed part', todo:'Reviews later'}},
     task: {todo:'To do', progress:'In progress', review:'In review', returned:'Returned', done:'Done'},
     proof: {proven:'Proven', failed:'Failed', pending:'Not yet'},
@@ -65,11 +68,11 @@ const WORDS = {
     mode: {full:'Full', lean:'Lean', mvp:'MVP', refactor:'Refactor', squad:'Squad'},
     project:'project', readonly:'read only', modeName:'Mode', tasksDone:'Tasks done', of:'of', cost:'Approximate cost', block:'Block',
     idle:'Nobody is working right now', quiet:'No sign for a while. It may have been interrupted.', slow:'If it takes too long, see whether the conversation is asking for a permission.',
-    ask:'Waiting for you', answer:'Answer in the Claude Code conversation', tasks:'Tasks', depends:'Depends on', findings:'What the review sent back', proofs:'Proofs', decisions:'Decided without asking', undo:'To undo:', last:'Latest agents',
+    permission:'needs your permission', wants:(n) => `${n} is stopped until you answer:`, generic:'The conversation has an open question and is stopped until you answer.', alert:'Notify me when it is my turn', alerts:'Notifications on', blocked:'Notifications are blocked in this browser', details:'Details', ask:'Waiting for you', answer:'Answer in the Claude Code conversation', tasks:'Tasks', depends:'Depends on', findings:'What the review sent back', proofs:'Proofs', decisions:'Decided without asking', undo:'To undo:', last:'Latest agents',
     noTasks:'No tasks yet. They appear when the block is approved.', noBlock:'No block yet. Start one with /beltcrew:start.', lost:'The panel stopped. Run /beltcrew:panel again.', bad:'The panel could not read the project:', took:'took', ago:t=>t+' ago', stopped:'no sign'},
   pt: {
     role: {'product-owner':'Product Owner', architect:'Arquiteto', 'tech-lead':'Tech Lead', you:'Você', developer:'Desenvolvedor', 'tech-lead-review':'Tech Lead', qa:'QA', closing:'Fechamento', conductor:'Condutor'},
-    step: {done:'Pronto', working:'Trabalhando', waiting:'Sua vez', returned:'Devolveu', started:'Começou', optional:'Se precisar', todo:'Depois'},
+    step: {done:'Pronto', working:'Trabalhando', waiting:'Sua vez', returned:'Devolveu', held:'Parado', started:'Começou', optional:'Se precisar', todo:'Depois'},
     own: {'tech-lead': {name:'plano', done:'Planejou', working:'Planejando', todo:'Planeja depois'}, 'tech-lead-review': {name:'revisão', done:'Aprovou', working:'Revisando', started:'Revisou parte', todo:'Revisa depois'}},
     task: {todo:'A fazer', progress:'Em andamento', review:'Em revisão', returned:'Devolvida', done:'Pronta'},
     proof: {proven:'Provado', failed:'Falhou', pending:'Ainda não'},
@@ -77,11 +80,11 @@ const WORDS = {
     mode: {full:'Completo', lean:'Enxuto', mvp:'MVP', refactor:'Refactor', squad:'Squad'},
     project:'projeto', readonly:'somente leitura', modeName:'Modo', tasksDone:'Tasks prontas', of:'de', cost:'Custo aproximado', block:'Bloco',
     idle:'Ninguém está trabalhando agora', quiet:'Sem sinal há algum tempo. Pode ter sido interrompido.', slow:'Se demorar muito, veja se a conversa está pedindo uma permissão.',
-    ask:'Esperando você', answer:'Responda na conversa do Claude Code', tasks:'Tasks', depends:'Depende de', findings:'O que a revisão devolveu', proofs:'Provas', decisions:'Decidido sem perguntar', undo:'Para desfazer:', last:'Últimos agentes',
+    permission:'pedido de permissão', wants:(n) => `${n} está parado até você responder:`, generic:'A conversa tem uma pergunta aberta e está parada até você responder.', alert:'Avisar quando for a minha vez', alerts:'Avisos ligados', blocked:'Os avisos estão bloqueados neste navegador', details:'Detalhes', ask:'Esperando você', answer:'Responda na conversa do Claude Code', tasks:'Tasks', depends:'Depende de', findings:'O que a revisão devolveu', proofs:'Provas', decisions:'Decidido sem perguntar', undo:'Para desfazer:', last:'Últimos agentes',
     noTasks:'Ainda não há tasks. Elas aparecem quando o bloco é aprovado.', noBlock:'Ainda não há bloco. Comece um com /beltcrew:start.', lost:'O painel parou. Rode /beltcrew:panel de novo.', bad:'O painel não conseguiu ler o projeto:', took:'levou', ago:t=>'há '+t, stopped:'sem sinal'},
   es: {
     role: {'product-owner':'Product Owner', architect:'Arquitecto', 'tech-lead':'Tech Lead', you:'Tú', developer:'Desarrollador', 'tech-lead-review':'Tech Lead', qa:'QA', closing:'Cierre', conductor:'Conductor'},
-    step: {done:'Listo', working:'Trabajando', waiting:'Tu turno', returned:'Devolvió', started:'Empezó', optional:'Si hace falta', todo:'Después'},
+    step: {done:'Listo', working:'Trabajando', waiting:'Tu turno', returned:'Devolvió', held:'Detenido', started:'Empezó', optional:'Si hace falta', todo:'Después'},
     own: {'tech-lead': {name:'plan', done:'Planificó', working:'Planificando', todo:'Planifica después'}, 'tech-lead-review': {name:'revisión', done:'Aprobó', working:'Revisando', started:'Revisó una parte', todo:'Revisa después'}},
     task: {todo:'Por hacer', progress:'En curso', review:'En revisión', returned:'Devuelta', done:'Lista'},
     proof: {proven:'Probado', failed:'Falló', pending:'Aún no'},
@@ -89,7 +92,7 @@ const WORDS = {
     mode: {full:'Completo', lean:'Ligero', mvp:'MVP', refactor:'Refactor', squad:'Squad'},
     project:'proyecto', readonly:'solo lectura', modeName:'Modo', tasksDone:'Tareas listas', of:'de', cost:'Costo aproximado', block:'Bloque',
     idle:'Nadie está trabajando ahora', quiet:'Sin señal desde hace un rato. Puede haberse interrumpido.', slow:'Si tarda mucho, mira si la conversación está pidiendo un permiso.',
-    ask:'Esperándote', answer:'Responde en la conversación de Claude Code', tasks:'Tareas', depends:'Depende de', findings:'Lo que devolvió la revisión', proofs:'Pruebas', decisions:'Decidido sin preguntar', undo:'Para deshacer:', last:'Últimos agentes',
+    permission:'pedido de permiso', wants:(n) => `${n} está parado hasta que respondas:`, generic:'La conversación tiene una pregunta abierta y está parada hasta que respondas.', alert:'Avisarme cuando sea mi turno', alerts:'Avisos activados', blocked:'Los avisos están bloqueados en este navegador', details:'Detalles', ask:'Esperándote', answer:'Responde en la conversación de Claude Code', tasks:'Tareas', depends:'Depende de', findings:'Lo que devolvió la revisión', proofs:'Pruebas', decisions:'Decidido sin preguntar', undo:'Para deshacer:', last:'Últimos agentes',
     noTasks:'Aún no hay tareas. Aparecen cuando se aprueba el bloque.', noBlock:'Aún no hay bloque. Empieza uno con /beltcrew:start.', lost:'El panel se detuvo. Ejecuta /beltcrew:panel otra vez.', bad:'El panel no pudo leer el proyecto:', took:'tardó', ago:t=>'hace '+t, stopped:'sin señal'}};
 const COLOR = {'product-owner':'#A855F7', architect:'#3B82F6', 'tech-lead':'#F97316', developer:'#22C55E', 'tech-lead-review':'#F97316', qa:'#EF4444', conductor:'#FACC15', you:'#FFFFFF', closing:'#F3C98B'};
 const LIST = 'M28 160l7 7 12-14M58 160h20M28 190l7 7 12-14M58 190h20';
@@ -99,7 +102,8 @@ const SLOW = 60;
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const put = (id, html) => { if ($(id).shown !== html) { $(id).innerHTML = html; $(id).shown = html; } };
-let w = WORDS.en, wanted = null, cost = null, skew = 0, misses = 0, shown = -1;
+let w = WORDS.en, wanted = null, cost = null, skew = 0, misses = 0, shown = -1, turn = null;
+const open = new Set();  // the details the person opened stay open when the page updates
 
 const span = (s) => { s = Math.max(0, Math.round(s)); return s < 60 ? s + ' s' : s < 3600 ? Math.floor(s / 60) + ' min' : Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min'; };
 const ago = (at) => `<span data-at="${Number(at)}"></span>`;
@@ -109,6 +113,7 @@ const name = (role) => (w.role[role] || role) + (own(role).name ? ` (${own(role)
 const act = (d) => d ? `${w.kind[d.kind]} ${esc(d.target)}` : w.kind.think;
 const tag = (kind, text) => `<span class="tag ${kind}">${text}</span>`;
 const section = (title, body) => body ? `<section><h2>${title}</h2>${body}</section>` : '';
+const more = (id, title, count, alarm, body) => body ? `<details id="${id}"${open.has(id) ? ' open' : ''}><summary>${title} ${tag(alarm ? 'failed' : '', count)}</summary>${body}</details>` : '';
 const BOX = '<svg width="38" height="38" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="3" fill="#F3C98B"/><rect x="16" width="10" height="42" fill="#DDA45C"/></svg>';
 
 const step = ({role, state}) => {
@@ -116,7 +121,31 @@ const step = ({role, state}) => {
   const fill = off ? '#4B5563' : role === 'you' && here ? '#111827' : COLOR[role], line = off ? '#E5E7EB' : role === 'you' && here ? '#FFFFFF' : '#111827';
   return `<div class="step ${state}"><b>${w.role[role]}</b><span>${own(role)[state] || w.step[state]}</span><div><svg width="52" height="125" viewBox="0 0 104 250" aria-hidden="true"><g fill="${fill}"><circle cx="52" cy="42" r="42"/><rect y="100" width="104" height="150" rx="44"/></g><path d="${ICON[role]}" stroke="${line}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${here ? BOX : ''}</div></div>`;
 };
-const active = (role, task, doing, since, now, other) => `<div><p><b>${esc(name(role))}${task ? ' · ' + esc(task) : ''}${other ? ` · ${w.block} ${esc(other)}` : ''}</b><br>${act(doing)}${doing && doing.kind !== 'delegate' && now - doing.since > SLOW ? `<small>${w.slow}</small>` : ''}</p>${ago(since)}</div>`;
+const active = (role, task, doing, since, now, other, known) => `<div><p><b>${esc(name(role))}${task ? ' · ' + esc(task) : ''}${other ? ` · ${w.block} ${esc(other)}` : ''}</b><br>${act(doing)}${!known && doing && doing.kind !== 'delegate' && now - doing.since > SLOW ? `<small>${w.slow}</small>` : ''}</p>${ago(since)}</div>`;
+
+const reason = (c) => c.why === 'answer' ? c.text : c.call ? `${w.wants(name(c.call.role) + (c.call.task ? ' · ' + c.call.task : ''))} ${w.kind[c.call.doing.kind]} ${c.call.doing.target}` : w.generic;
+
+const canAlert = 'Notification' in window;
+let alerts = false;
+try { alerts = localStorage.getItem('beltcrew-alerts') === 'on'; } catch { /* storage may be off */ }
+function alertButton() {
+  const on = alerts && canAlert && Notification.permission === 'granted';
+  $('alert').hidden = !canAlert;
+  $('alert').textContent = canAlert && Notification.permission === 'denied' ? w.blocked : on ? w.alerts : w.alert;
+  $('alert').setAttribute('aria-pressed', on);
+}
+// Once per turn, only when the person is elsewhere, and after a few seconds: between two agents the conversation stops for a moment.
+function callUser(c, b) {
+  const key = c && c.state === 'waiting' ? `${c.why} ${c.since}` : null;
+  if (!key) { turn = null; return; }
+  if (!turn || turn.key !== key) turn = {key, at: Date.now(), told: false};
+  if (document.hasFocus()) turn.told = true;
+  if (turn.told || Date.now() - turn.at < 3000) return;
+  turn.told = true;
+  if (!alerts || !canAlert || Notification.permission !== 'granted') return;
+  const note = new Notification(`${w.ask}${b ? ' · ' + b.id : ''}${c.why === 'permission' ? ': ' + w.permission : ''}`, {body: reason(c).slice(-200), tag: 'beltcrew'});
+  note.onclick = () => { window.focus(); note.close(); };
+}
 
 function draw(s) {
   const l = s.language.toLowerCase();
@@ -126,7 +155,11 @@ function draw(s) {
   const b = s.block, c = s.conductor, waiting = c && c.state === 'waiting';
   $('project').textContent = `Beltcrew · ${w.project} ${s.project} · ${w.readonly}`;
   $('title').textContent = b ? b.title ? `${b.id}: ${b.title}` : b.id : w.noBlock;
+  $('worth').textContent = b ? b.value : '';
+  $('worth').hidden = !b || !b.value;
   document.title = (waiting ? `(!) ${w.ask} · ` : '') + (b ? b.id + ' · ' : '') + s.project;
+  alertButton();
+  callUser(c, b);
   $('pick').hidden = s.blocks.length < 2;
   $('pickname').textContent = w.block;
   put('blocks', s.blocks.map((id) => `<option>${esc(id)}</option>`).join(''));
@@ -134,12 +167,12 @@ function draw(s) {
   $('track').hidden = !b;
 
   const work = s.agents.filter((a) => a.state === 'working');
-  const rows = work.map((a) => active(a.role, a.task, a.doing, a.since, s.now, b && a.block !== b.id && a.block));
-  if (!work.length && c && c.state === 'working') rows.push(active('conductor', '', c.doing, c.since, s.now));
+  const rows = work.map((a) => active(a.role, a.task, a.doing, a.since, s.now, b && a.block !== b.id && a.block, c && c.known));
+  if (!work.length && c && c.state === 'working') rows.push(active('conductor', '', c.doing, c.since, s.now, '', c.known));
   if (!rows.length) rows.push(`<div><p><b>${w.idle}</b>${c && c.state === 'quiet' ? '<br>' + w.quiet : ''}</p></div>`);
   put('now', rows.join(''));
   $('ask').hidden = !waiting;
-  put('ask', waiting ? `<div class="in"><div><h2>${w.ask} ${ago(c.since)}</h2><p>${esc(c.text)}</p></div><strong>${w.answer}</strong></div>` : '');
+  put('ask', waiting ? `<div class="in"><div><h2>${w.ask}${c.why === 'permission' ? `: ${w.permission}` : ''}, ${ago(c.since)}</h2><p>${esc(reason(c))}</p></div><strong>${w.answer}</strong></div>` : '');
   if (!b) { put('left', ''); put('right', ''); return tick(); }
 
   const done = b.tasks.filter((t) => t.status === 'done').length, usd = cost && cost[b.id];
@@ -149,12 +182,13 @@ function draw(s) {
   const here = b.stages.findIndex((x) => x.state === 'working' || x.state === 'waiting');
   if (here >= 0 && here !== shown) { const e = $('line').children[here]; $('track').scrollLeft = e.offsetLeft - ($('track').clientWidth - e.offsetWidth) / 2; }
   shown = here;
-  const past = s.agents.filter((a) => a.state !== 'working').slice(0, 8), proven = b.scenarios.filter((p) => p.state === 'proven').length;
-  put('left', section(w.tasks, b.tasks.map((t) => `<div class="row"><span class="id">${esc(t.id)}</span><div><b>${esc(t.goal)}</b>${/\d/.test(t.depends) ? `<br><small>${w.depends} ${esc(t.depends)}</small>` : ''}</div>${tag(t.status, w.task[t.status])}</div>`).join('') || `<p class="soft">${w.noTasks}</p>`) +
-    section(w.findings, b.findings.map((f) => `<div class="card">${tag('returned', esc(f.rule))} <b>${esc(f.task)}</b> <code>${esc(f.where)}</code><p>${esc(f.problem)}</p>${f.why ? `<p class="soft">${esc(f.why)}</p>` : ''}</div>`).join('')) +
-    section(w.last, past.map((a) => `<div class="row"><div><b>${esc(name(a.role))}</b>${a.task ? ' · ' + esc(a.task) : ''}<br><small>${a.state === 'quiet' ? w.stopped : w.took + ' ' + span(a.last - a.since)}</small></div><small>${ago(a.last)}</small></div>`).join('')));
-  put('right', section(`${w.proofs}: ${proven} ${w.of} ${b.scenarios.length}`, b.scenarios.map((p) => `<div class="row"><span class="id">${esc(p.id)}</span><div>${esc(p.what)}<br><small>${esc(p.how)}</small></div>${tag(p.state, w.proof[p.state])}</div>`).join('')) +
-    section(w.decisions, b.decisions.map((d) => `<div class="row"><span class="id">${esc(d.id)}</span><div><b>${esc(d.what)}</b><br><small>${esc(d.why)}${d.undo ? `. ${w.undo} ${esc(d.undo)}` : ''}</small></div></div>`).join('')));
+  const past = s.agents.filter((a) => a.state !== 'working' && a.state !== 'held').slice(0, 8), proven = b.scenarios.filter((p) => p.state === 'proven').length;
+  put('left', section(w.tasks, b.tasks.map((t) => `<div class="row"><span class="id">${esc(t.id)}</span><div><b>${esc(t.value || t.goal)}</b>${t.value ? `<br><small>${esc(t.goal)}</small>` : ''}${/\d/.test(t.depends) ? `<br><small>${w.depends} ${esc(t.depends)}</small>` : ''}</div>${tag(t.status, w.task[t.status])}</div>`).join('') || `<p class="soft">${w.noTasks}</p>`));
+  const details = more('proofs', w.proofs, `${proven} ${w.of} ${b.scenarios.length}`, b.scenarios.some((p) => p.state === 'failed'), b.scenarios.map((p) => `<div class="row"><span class="id">${esc(p.id)}</span><div>${esc(p.what)}<br><small>${esc(p.how)}</small></div>${tag(p.state, w.proof[p.state])}</div>`).join('')) +
+    more('findings', w.findings, b.findings.length, true, b.findings.map((f) => `<div class="card">${tag('returned', esc(f.rule))} <b>${esc(f.task)}</b> <code>${esc(f.where)}</code><p>${esc(f.problem)}</p>${f.why ? `<p class="soft">${esc(f.why)}</p>` : ''}</div>`).join('')) +
+    more('decisions', w.decisions, b.decisions.length, false, b.decisions.map((d) => `<div class="row"><span class="id">${esc(d.id)}</span><div><b>${esc(d.what)}</b><br><small>${esc(d.why)}${d.undo ? `. ${w.undo} ${esc(d.undo)}` : ''}</small></div></div>`).join('')) +
+    more('last', w.last, past.length, false, past.map((a) => `<div class="row"><div><b>${esc(name(a.role))}</b>${a.task ? ' · ' + esc(a.task) : ''}<br><small>${a.state === 'quiet' ? w.stopped : w.took + ' ' + span(a.last - a.since)}</small></div><small>${ago(a.last)}</small></div>`).join(''));
+  put('right', details ? `<h2>${w.details}</h2>${details}` : '');
   tick();
 }
 
@@ -164,11 +198,22 @@ async function refresh() {
   try { draw(await get('/state' + (wanted ? '?block=' + encodeURIComponent(wanted) : ''))); misses = 0; lost(''); }
   catch (e) { if (e.read) lost(w.bad + ' ' + e.message); else if (++misses > 2) lost(w.lost); }
 }
-async function loop() { await refresh(); setTimeout(loop, 2000); }
+// Browsers slow the timers of a page in the background down to one a minute; those of a worker keep the pace.
+let reading = false;
+const beat = async () => { if (reading) return; reading = true; await refresh(); reading = false; };
+try { new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 2000)']))).onmessage = beat; }
+catch { setInterval(beat, 2000); }
 async function costs() { try { cost = await get('/cost'); } catch { /* the panel works without it */ } setTimeout(costs, 60000); }
 $('blocks').addEventListener('change', (e) => { wanted = e.target.value; refresh(); });
+$('right').addEventListener('toggle', (e) => { if (e.target.open) open.add(e.target.id); else open.delete(e.target.id); }, true);
+$('alert').addEventListener('click', async () => {
+  const on = alerts && Notification.permission === 'granted';
+  alerts = !on && await Notification.requestPermission() === 'granted';
+  try { localStorage.setItem('beltcrew-alerts', alerts ? 'on' : 'off'); } catch { /* lasts while the page is open */ }
+  alertButton();
+});
 setInterval(tick, 1000);
-loop(); costs();
+beat(); costs();
 }
 </script>
 </body>
