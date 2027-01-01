@@ -51,6 +51,8 @@ check "small plan: quiet"        "$P" plan-check.sh "$plan_input" '' 0
 head -c 9000 /dev/zero | tr '\0' 'x' > "$P/PLAN.md"
 check "large plan warns"         "$P" plan-check.sh "$plan_input" '"PostToolUse".*9000 bytes' 0
 check "other file: quiet"        "$P" plan-check.sh '{"tool_input":{"file_path":"/a/README.md"}}' '' 0
+mkdir -p "$P/.beltcrew/work/B1"; head -c 13000 /dev/zero | tr '\0' 'x' > "$P/.beltcrew/work/B1/block.md"
+check "large block warns"        "$P" plan-check.sh '{"tool_input":{"file_path":"'"$P"'/.beltcrew/work/B1/block.md"}}' 'block.md has 13000 bytes' 0
 check "session start warns"      "$P" session-start.sh '{}' 'limit 8000' 0
 printf '{"planMaxBytes":0}' > "$P/.beltcrew/config.json"
 check "plan limit off"           "$P" plan-check.sh "$plan_input" '' 0
@@ -67,6 +69,8 @@ check "large context warns"      "$P" context-check.sh "$ctx_input" 'cerca de 16
 check "same band: warns once"    "$P" context-check.sh "$ctx_input" '' 0
 call 210000 false >> "$TMP/log.jsonl"
 check "next band warns again"    "$P" context-check.sh "$ctx_input" 'cerca de 211 mil' 0
+call 260000 false >> "$TMP/log.jsonl"
+check "warns after a subagent too" "$P" context-check.sh '{"hook_event_name":"PostToolUse","session_id":"s1","transcript_path":"'$TMP'/log.jsonl"}' '"hookEventName":"PostToolUse"' 0
 check "no transcript: quiet"     "$P" context-check.sh '{"session_id":"s2"}' '' 0
 
 # run-check, from the project's own copy

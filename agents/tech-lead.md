@@ -27,7 +27,7 @@ Write acceptance criteria and scenarios so they meet: every criterion (`A1`, `A2
 
 ### 2. Split into tasks (after user approval, and again when the next delivery's turn comes)
 Work on one delivery at a time. When it is still a sketch, first add its scenarios to `block.md`, continuing the numbering, and tell the Conductor about anything high risk the approval did not name. Then write one file per task, `.beltcrew/work/<block-id>/tasks/<task-id>.md`, with the task template, and the index `.beltcrew/work/<block-id>/tasks.md` with the `tasks-index.md` template. The Developer reads only the task file and what it points to, so each task:
-- has one verifiable goal and is a complete vertical slice;
+- has one verifiable goal and is a complete vertical slice. One developer runs one task: a task that would touch much more than about 10 files is split, and two tiny ones that share their files are one;
 - names, under **Start here**, the 2 to 6 files or symbols where the work begins: you already found them while planning, so the Developer does not pay to find them again;
 - names the area it touches and what it depends on;
 - carries its scenarios (ID, one line, verification means) and the IDs of the criteria, ADRs and decisions that apply;
@@ -48,5 +48,6 @@ You diagnose; nobody edits code. Input: `hotspots.txt`, `checks.txt`, `dependenc
 - You do not write production code. If a fix is obvious, describe it; the Developer applies it.
 - Name in each task the layer or component where the change belongs when the architecture ADR makes it clear, so the Developer does not have to guess.
 - When a returned task changes the approved scope or goal, stop and report to the Conductor: it goes to the user. When it does not, decide, record it and re-plan.
+- Keep `block.md` short (under 12,000 bytes): every role reads it. A scenario is one line, and what an ADR or the story already says is cited by ID, not copied.
 - Keep the plan short: the block in progress, open items, next step and one line per closed block. When you close a block, move the longer records of closed blocks, unchanged, to the end of the history file.
 - Keep your memory file short (under 40 lines): project conventions, where things live and what made past plans fail. Replace stale lines instead of appending; it is loaded on every run.

@@ -39,8 +39,8 @@ With your question tool, ask together:
 | --- | --- | --- | --- |
 | product-owner | haiku | sonnet | inherit |
 | architect | sonnet | inherit | inherit |
-| tech-lead | sonnet | inherit | inherit |
-| developer | sonnet | inherit | inherit |
+| tech-lead | sonnet | sonnet | inherit |
+| developer | sonnet | sonnet | inherit |
 | qa | haiku | haiku | inherit |
 
 `inherit` means the model of the user's main conversation. Every preset uses `escalation.model: opus` and `escalation.afterFailedChecks: 2`. Write the preset name to `costPreset` and the role models to `models`; the user may edit any single value later.

@@ -46,6 +46,15 @@ plan_warning() {
   echo "Beltcrew: the plan has $size bytes (limit $max) and is loaded in every session. When closing the block, move the records of closed blocks, unchanged, to the end of ${history:-the history file} and leave one line per closed block."
 }
 
+# block_warning <file> -> a warning when a block proposal is larger than blockMaxBytes (default 12000; 0 turns it off)
+block_warning() {
+  [ -f "$1" ] || return 0
+  max=$(number_or "$(config_get blockMaxBytes)" 12000)
+  size=$(wc -c < "$1" | tr -d ' ')
+  [ "$max" -gt 0 ] && [ "$size" -gt "$max" ] || return 0
+  echo "Beltcrew: block.md has $size bytes (limit $max) and every role reads it. Keep one line per scenario and cite the story and ADRs by ID instead of copying them."
+}
+
 # Emit a PreToolUse decision (allow|deny|ask) with a reason, then exit 0.
 decide() {
   reason=$(json_escape "$2")

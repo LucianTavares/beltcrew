@@ -1,5 +1,6 @@
 #!/bin/sh
-# UserPromptSubmit: warn when the main conversation carries too much context. Every step re-reads all of it.
+# UserPromptSubmit and PostToolUse(Agent): warn when the main conversation carries too much context. Every step re-reads all of it.
+# The second event covers an approved block, which runs for hours without a new prompt.
 # Warns once per 50k tokens above contextWarnTokens (default 150000; 0 turns it off).
 . "$(dirname "$0")/lib.sh"
 is_beltcrew_project || exit 0
@@ -8,6 +9,8 @@ limit=$(number_or "$(config_get contextWarnTokens)" 150000)
 
 input=$(cat)
 transcript=$(json_get "$input" "transcript_path")
+event=$(json_get "$input" "hook_event_name" | tr -cd 'A-Za-z')
+[ -n "$event" ] || event=UserPromptSubmit
 session=$(json_get "$input" "session_id" | tr -cd 'A-Za-z0-9-')
 [ -f "$transcript" ] && [ -n "$session" ] || exit 0
 
@@ -29,5 +32,5 @@ case "$(config_get language)" in
   *)   msg="Beltcrew: this conversation already carries about ${k}k tokens, re-read at every step. When the current delivery ends, use /clear and then /beltcrew:start to continue from the saved point." ;;
 esac
 ctx="The main conversation carries about ${k}k tokens. Finish what the user asked. At the next delivery boundary, make sure the block's files are up to date and suggest /clear followed by /beltcrew:start."
-printf '{"systemMessage":"%s","hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"%s"}}\n' "$(json_escape "$msg")" "$(json_escape "$ctx")"
+printf '{"systemMessage":"%s","hookSpecificOutput":{"hookEventName":"%s","additionalContext":"%s"}}\n' "$(json_escape "$msg")" "$event" "$(json_escape "$ctx")"
 exit 0
