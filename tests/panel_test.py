@@ -1,6 +1,8 @@
 """Tests for scripts/panel.py. Usage: python3 -I tests/panel_test.py"""
+import contextlib
 import http.client
 import importlib.util
+import io
 import json
 import os
 import sys
@@ -8,9 +10,11 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 
 sys.dont_write_bytecode = True  # leave no __pycache__ in scripts/
 HERE = os.path.dirname(os.path.abspath(__file__))
+
 spec = importlib.util.spec_from_file_location("panel", os.path.join(HERE, "..", "scripts", "panel.py"))
 panel = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(panel)
@@ -201,6 +205,38 @@ class PanelTest(unittest.TestCase):
         status, page, headers = ask("/")
         self.assertEqual((status, "__NONCE__" in page), (200, False))
         self.assertIn("default-src 'none'", headers["Content-Security-Policy"])
+
+    def serve(self):
+        server = panel.Server(("127.0.0.1", 0), panel.Handler)
+        server.crew, server.seen = self.crew, 0
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        return server
+
+    def test_the_server_knows_when_a_page_is_watching(self):
+        server = self.serve()
+        self.assertFalse(panel.ping(server.server_port)["watching"])
+        connection = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=5)
+        connection.request("GET", "/state", headers={"Host": f"localhost:{server.server_port}"})
+        connection.getresponse().read()
+        self.assertTrue(panel.ping(server.server_port)["watching"])
+
+    def test_a_block_opens_the_page_only_when_nobody_has_it_open(self):
+        def run(watching, screen=True):
+            found = (4321, {"from": panel.HERE, "watching": watching})
+            with mock.patch.object(panel, "running", return_value=found), \
+                    mock.patch.object(panel, "has_screen", return_value=screen), \
+                    mock.patch.object(panel.webbrowser, "open") as opened, \
+                    mock.patch.object(sys, "argv", ["panel.py", "--project", self.project, "--auto"]), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                panel.main()
+            return opened.called, out.getvalue().strip()
+        self.assertEqual(run(False), (True, "http://localhost:4321"))
+        self.assertEqual(run(True), (False, "http://localhost:4321"))
+        self.assertEqual(run(False, screen=False), (False, "http://localhost:4321"))
+        write(f"{self.project}/.beltcrew/config.json", '{"panel": false}')
+        self.assertEqual(run(False), (False, ""))
 
 
 if __name__ == "__main__":

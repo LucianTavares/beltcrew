@@ -7,6 +7,8 @@ argument-hint: "[stop]"
 
 Request: $ARGUMENTS (empty: open the panel)
 
+`/beltcrew:start` already opens the panel when a block begins; this command opens it again or stops it. To turn the automatic opening off, set `"panel": false` in `.beltcrew/config.json`.
+
 1. From the project root, run `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/panel.py" --project .`, adding `--stop` when the user asked to stop it. The command returns at once: the page is served by a process of its own, and running it again gives the address of the one already open. It needs Python 3; if it is missing, or the command fails, show its message and stop.
 2. Reply in the user's language, in at most three lines: the address; that the page only reads and the answers are still given here in the conversation; that it stops by itself 30 minutes after the page is closed, or with `/beltcrew:panel stop`.
 3. Do not open, read or check the page yourself, and do not keep track of it afterwards: following the block there costs no tokens.

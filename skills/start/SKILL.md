@@ -69,6 +69,13 @@ Write `.beltcrew/work/<block-id>/block.md` yourself with the block proposal temp
 
 Present the proposal to the user, opening with the 2 to 4 lines of value, then the mode, the questions for the user with your recommendation, and the assumed decisions so far. Ask once: "Do you approve block <id>?" This is the only approval for the whole block, and it answers the questions too: when the user approves without commenting on a question, your recommendation stands.
 
+## The panel
+The user follows the block in a local page, without asking for it. Once in a session, when the work starts (right after the approval, or when you continue an approved block), run from the project root:
+
+`python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/panel.py" --project . --auto`
+
+Give the address it prints in one line, and say nothing when it prints nothing (the project set `panel` to `false`). It opens no second tab when the page is already open. Do not open, read or check the page: following the block there costs no tokens. When the command fails, say so in one line and go on: the panel never holds the block.
+
 ## 3. Drive the approved block
 1. **Tasks.** Full mode: delegate to `tech-lead` (moment 2), for the delivery planned in detail only. Lean mode: write them yourself with the task template: one file per task, `.beltcrew/work/<block-id>/tasks/<task-id>.md`, plus the index `tasks.md`, and mark the block as in progress in the plan.
 2. **For each task that is ready** (dependencies done):
