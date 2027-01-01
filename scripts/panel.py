@@ -3,7 +3,7 @@
 
 Reads the block's files in .beltcrew/work/ and the logs Claude Code keeps on this machine. It writes nothing to
 the project, calls no model, and answers only to this machine.
-Usage: python3 -I panel.py [--project DIR] [--port N] [--no-open] [--foreground] | --stop | --json
+Usage: python3 -I panel.py [--project DIR] [--port N] [--auto] [--no-open] [--foreground] | --stop | --json
 """
 import argparse
 import collections
@@ -28,6 +28,7 @@ PORT, PORTS = 4777, 20           # the first free port from 4777 on
 QUIET = 15 * 60                  # seconds without a new log line before an unfinished agent counts as silent
 RECENT = 24 * 3600               # older logs are not read
 IDLE_EXIT = 30 * 60              # a panel nobody has open stops by itself
+WATCHING = 90                    # an open page asked this recently; a browser slows a hidden tab to once a minute
 COST_EVERY = 60                  # seconds between two readings of the cost
 TEXT_LIMIT = 700
 PAGE_HEADERS = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer"}
@@ -447,8 +448,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send(403, {"error": "local only"})
         url = urllib.parse.urlsplit(self.path)
         if url.path == "/ping":
-            return self.send(200, {"panel": self.server.crew.project, "pid": os.getpid(), "from": HERE})
+            return self.send(200, {"panel": self.server.crew.project, "pid": os.getpid(), "from": HERE,
+                                   "watching": time.time() - self.server.viewed < WATCHING})
         self.server.seen = time.time()
+        if url.path == "/state":
+            self.server.viewed = self.server.seen
         try:
             if url.path == "/state":
                 return self.send(200, self.server.crew.state(urllib.parse.parse_qs(url.query).get("block", [None])[0]))
@@ -469,6 +473,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 class Server(http.server.ThreadingHTTPServer):
     daemon_threads = True
+    viewed = 0  # when an open page last asked for the state
     allow_reuse_address = os.name != "nt"  # on Windows it would let two panels share a port
 
 
@@ -513,10 +518,25 @@ def serve(project, first):
         pass
 
 
+def wanted(project):
+    """False when the project turned off the panel that opens with a block."""
+    try:
+        with open(os.path.join(project, ".beltcrew", "config.json"), encoding="utf-8") as f:
+            return json.load(f).get("panel") is not False
+    except (OSError, ValueError, AttributeError):
+        return True
+
+
+def has_screen():
+    """Without one, webbrowser may start a text browser inside the command."""
+    return sys.platform in ("win32", "darwin") or bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Local, read-only panel of a Beltcrew project")
     parser.add_argument("--project", default=".")
     parser.add_argument("--port", type=int, default=PORT)
+    parser.add_argument("--auto", action="store_true", help="called by a block: obey the config, and open no second page")
     parser.add_argument("--no-open", action="store_true", help="do not open the browser")
     parser.add_argument("--foreground", action="store_true", help="stay in this terminal")
     parser.add_argument("--stop", action="store_true")
@@ -528,6 +548,8 @@ def main():
         sys.exit("panel: this project is not set up with Beltcrew. Run /beltcrew:init first.")
     if args.json:
         print(json.dumps(Crew(project).state(), ensure_ascii=False, indent=2))
+        return
+    if args.auto and not wanted(project):
         return
     port, found = running(project, args.port)
     if port and not args.stop and found.get("from") != HERE:  # left open by another version of the plugin
@@ -556,7 +578,7 @@ def main():
             sys.exit("panel: it did not start. Run it again with --foreground to see why.")
     address = f"http://localhost:{port}"
     print(address)
-    if not args.no_open:
+    if not args.no_open and not (args.auto and (found.get("watching") or not has_screen())):
         webbrowser.open(address)
 
 

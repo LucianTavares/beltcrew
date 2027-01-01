@@ -4,6 +4,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+**Updating a project from 0.11:** update the plugin and restart Claude Code. `/beltcrew:update` adds `"panel": true` to the config; without the key the panel opens too.
+
+### Changed
+- The panel opens by itself: `/beltcrew:start` opens it when a block begins or continues, so it no longer has to be called. It opens no second tab while the page is open, and `"panel": false` in `.beltcrew/config.json` turns this off. `/beltcrew:panel` still opens it again or stops it.
+
 ## [0.11.0] - 2027-01-01
 
 **Updating a project from 0.10:** update the plugin, restart Claude Code and run `/beltcrew:update`: it proposes the new models of the balanced preset.

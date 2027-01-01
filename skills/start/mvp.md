@@ -15,6 +15,8 @@ Present it and ask once: "Do you approve this MVP?" Put in it at most three ques
 When the project already has real users, say so in the proposal: MVP mode has fewer checks and a mistake reaches them. Recommend lean or full, and follow what the user decides.
 
 ## 2. Build
+First open the panel, as "The panel" in `SKILL.md` says.
+
 You write the code in this conversation, without subagents: an MVP changes with every look the user takes at it.
 - Follow the build order of the brief: a thin foundation, then the star flow with fake data until it feels right, then real data, then money, then launch. Skip a step that does not apply and say why in the brief.
 - **One step at a time, never two together,** even when the next one is easy. Going on without waiting for an answer does not mean joining steps: the user can only correct early what they can open early. A step ends when all of this is done, in this order:

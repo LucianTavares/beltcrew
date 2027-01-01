@@ -18,6 +18,7 @@
   "defaultMode": "{{DEFAULT_MODE}}",
   "planMaxBytes": 8000,
   "contextWarnTokens": 150000,
+  "panel": true,
   "costPreset": "{{COST_PRESET}}",
   "models": {
     "product-owner": "{{MODEL_PRODUCT_OWNER}}",
