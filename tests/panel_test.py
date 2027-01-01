@@ -180,6 +180,25 @@ class PanelTest(unittest.TestCase):
         self.log([asked(t, "Do .beltcrew/work/B7/tasks/X1.2.md"), used(t, "Bash", command="x")], "a")
         self.assertEqual(self.crew.state()["agents"][0]["state"], "quiet")
 
+    def session(self, **given):
+        write(os.path.join(os.environ["CLAUDE_CONFIG_DIR"], "sessions", "1.json"), json.dumps({"pid": os.getpid(), "sessionId": "s1", **given}))
+
+    def test_a_permission_waits_until_it_is_answered(self):
+        self.log([asked(self.now, "go"), said(self.now, "Agent running.")])
+        self.log([asked(self.now, "Do .beltcrew/work/B7/tasks/X1.2.md"), used(self.now, "Bash", command="npm i x", description="Install x")], "a")
+        self.session(status="waiting", waitingFor="permission prompt", statusUpdatedAt=self.now * 1000)
+        state = self.crew.state()
+        conductor = state["conductor"]
+        self.assertEqual((conductor["state"], conductor["why"], conductor["since"]), ("waiting", "permission", self.now))
+        self.assertEqual((conductor["call"]["role"], conductor["call"]["task"], conductor["call"]["doing"]["target"]), ("developer", "X1.2", "Install x"))
+        self.assertEqual((self.stage(state, "you"), self.stage(state, "developer")), ("waiting", "held"))
+        self.log([asked(self.now, "Do .beltcrew/work/B7/tasks/X1.3.md"), used(self.now, "Edit", file_path="/x")], "b")
+        self.assertIsNone(self.crew.state()["conductor"]["call"])  # two calls open: it does not guess
+        self.session(status="busy", statusUpdatedAt=self.now * 1000)
+        self.assertEqual(self.crew.state()["conductor"]["state"], "working")
+        self.session(status="waiting", waitingFor="permission prompt", pid=2 ** 30)  # left by a process that is gone
+        self.assertEqual(self.crew.state()["conductor"]["state"], "working")
+
     def test_a_question_waits_even_with_the_turn_open(self):
         self.log([asked(self.now, "go"), used(self.now, "AskUserQuestion", questions=[{"question": "Which one?"}])])
         self.assertEqual(self.crew.state()["conductor"]["text"], "Which one?")

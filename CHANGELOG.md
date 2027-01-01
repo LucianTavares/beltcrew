@@ -10,6 +10,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ### Added
 - **The value of each task, in plain language.** Every new task opens with one sentence, for someone who is not technical, on what people gain when it is ready. `/beltcrew:panel` shows it first, with the technical goal below, and shows the value of the whole block under its title. Tasks without that line show the goal, as before. Behavior scenarios E82 and E83.
+- **The panel calls you.** It shows when Claude Code is stopped on a permission, and which agent asked, and with "Notify me when it is my turn" the browser sends a notification when the crew needs you and you are in another window. Behavior scenario E84.
+
+### Changed
+- The panel opens on what matters: who is working, what is being delivered and what waits for you. Proofs, review findings, decisions and the latest agents are closed, with their counts, and open with a click.
 
 ## [0.10.1] - 2026-12-31
 
