@@ -89,6 +89,13 @@ def task_status(text):
     return "todo"
 
 
+def value_of(text):
+    """What people gain, in plain language: the line the crew writes for who is not technical."""
+    said = re.search(r"^\*\*(?:Value|Valor|The idea|A ideia|La idea)\b[^*\n]*\*\*:?[ \t]*(.+(?:\n(?![\s*#|-]).+)*)", text, re.M | re.I)
+    value = plain(" ".join(said[1].split())) if said else ""
+    return "" if value.startswith("<") else value[:TEXT_LIMIT]
+
+
 def read_tasks(folder):
     found = []
     for header, rows in tables(read(folder, "tasks.md")):
@@ -96,10 +103,10 @@ def read_tasks(folder):
         if status is None:
             continue
         goal, depends = column(header, r"goal|objetivo|meta", 2), column(header, r"depend", 3)
-        found += [{"id": cell(r, 0), "goal": cell(r, goal), "depends": cell(r, depends), "status": task_status(cell(r, status))}
-                  for r in rows if re.match(r"\w", cell(r, 0))]
+        found += [{"id": cell(r, 0), "goal": cell(r, goal), "value": value_of(read(folder, "tasks", cell(r, 0) + ".md")), "depends": cell(r, depends), "status": task_status(cell(r, status))}
+                  for r in rows if re.fullmatch(r"\w[\w.-]*", cell(r, 0))]
     if not found:  # MVP: the build order of the brief
-        found = [{"id": n, "goal": plain(goal), "depends": "", "status": "done" if mark in "xX" else "todo"}
+        found = [{"id": n, "goal": plain(goal), "value": "", "depends": "", "status": "done" if mark in "xX" else "todo"}
                  for mark, n, goal in re.findall(r"^\s*- \[([ xX])\] (\d+)\. (.+)$", read(folder, "brief.md"), re.M)]
     return found
 
@@ -196,7 +203,7 @@ def read_block(project, block, planned):
     folder = os.path.join(project, ".beltcrew", "work", block)
     head = re.search(r"^#+ [^:\n]*:\s*(.+)$", read(folder, "block.md") or read(folder, "brief.md") or read(folder, "story.md"), re.M)
     decisions = read_decisions(folder)
-    return {"id": block, "title": plain(head[1]) if head else "", "mode": read_mode(folder, decisions), "in_progress": block == planned,
+    return {"id": block, "title": plain(head[1]) if head else "", "value": value_of(read(folder, "block.md") or read(folder, "brief.md")), "mode": read_mode(folder, decisions), "in_progress": block == planned,
             "files": sorted(f for f in os.listdir(folder) if f.endswith(".md")), "tasks": read_tasks(folder),
             "scenarios": read_scenarios(folder), "findings": read_findings(folder), "decisions": decisions}
 

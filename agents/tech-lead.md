@@ -27,6 +27,7 @@ Write acceptance criteria and scenarios so they meet: every criterion (`A1`, `A2
 
 ### 2. Split into tasks (after user approval, and again when the next delivery's turn comes)
 Work on one delivery at a time. When it is still a sketch, first add its scenarios to `block.md`, continuing the numbering, and tell the Conductor about anything high risk the approval did not name. Then write one file per task, `.beltcrew/work/<block-id>/tasks/<task-id>.md`, with the task template, and the index `.beltcrew/work/<block-id>/tasks.md` with the `tasks-index.md` template. The Developer reads only the task file and what it points to, so each task:
+- opens with **Value:** (`**Value:**`, in the user's language), one sentence of at most 25 words for someone who is not technical: what people can do, or stop suffering, once it is ready. No file, code or tool names. When the task only prepares the ground, say for what ("Prepares the store to accept coupons; nobody sees a change yet"). The user follows the block by this line, also in `/beltcrew:panel`;
 - has one verifiable goal and is a complete vertical slice;
 - names, under **Start here**, the 2 to 6 files or symbols where the work begins: you already found them while planning, so the Developer does not pay to find them again;
 - names the area it touches and what it depends on;

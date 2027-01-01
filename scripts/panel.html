@@ -16,6 +16,7 @@ header{background:var(--ink);color:#fff;padding-top:26px}
 .top{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-end}
 .top>div:first-child{flex:1 1 420px}
 .sub{font-size:15px;color:#CBD5E1;margin-bottom:6px}
+.worth{margin:12px 0 0;max-width:72ch;font-size:17px;color:#E5E7EB}
 .facts{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:15px;color:#CBD5E1}.facts b{display:block;font-size:18px;color:#fff}
 select{font:inherit;font-size:16px;min-height:44px;max-width:180px;color:#fff;background:#1F2937;border:1px solid #6B7280;border-radius:8px;padding:0 10px}
 :focus-visible{outline:3px solid #FDBA8C;outline-offset:2px}
@@ -45,7 +46,7 @@ main>div{display:grid;gap:36px;align-content:start}#left{flex:1 1 540px}#right{f
 <body>
 <div id="lost" role="alert" hidden></div>
 <header>
-<div class="in top"><div><div class="sub" id="project"></div><h1 id="title">Beltcrew</h1></div><div class="facts"><div id="facts" class="facts"></div><label id="pick" hidden><span id="pickname"></span><br><select id="blocks"></select></label></div></div>
+<div class="in top"><div><div class="sub" id="project"></div><h1 id="title">Beltcrew</h1><p class="worth" id="worth" hidden></p></div><div class="facts"><div id="facts" class="facts"></div><label id="pick" hidden><span id="pickname"></span><br><select id="blocks"></select></label></div></div>
 <div class="scroll" id="track" hidden><div class="in"><div class="line" id="line"></div></div>
 <svg class="belt" aria-hidden="true"><defs><pattern id="p" width="52" height="44" patternUnits="userSpaceOnUse"><rect y="5" width="52" height="34" fill="#1F2937"/><path d="M20 14l8 8l-8 8" stroke="#6B7280" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></pattern></defs><rect width="100%" height="44" fill="url(#p)"/></svg></div>
 <div class="in now" id="now"></div>
@@ -126,6 +127,8 @@ function draw(s) {
   const b = s.block, c = s.conductor, waiting = c && c.state === 'waiting';
   $('project').textContent = `Beltcrew · ${w.project} ${s.project} · ${w.readonly}`;
   $('title').textContent = b ? b.title ? `${b.id}: ${b.title}` : b.id : w.noBlock;
+  $('worth').textContent = b ? b.value : '';
+  $('worth').hidden = !b || !b.value;
   document.title = (waiting ? `(!) ${w.ask} · ` : '') + (b ? b.id + ' · ' : '') + s.project;
   $('pick').hidden = s.blocks.length < 2;
   $('pickname').textContent = w.block;
@@ -150,7 +153,7 @@ function draw(s) {
   if (here >= 0 && here !== shown) { const e = $('line').children[here]; $('track').scrollLeft = e.offsetLeft - ($('track').clientWidth - e.offsetWidth) / 2; }
   shown = here;
   const past = s.agents.filter((a) => a.state !== 'working').slice(0, 8), proven = b.scenarios.filter((p) => p.state === 'proven').length;
-  put('left', section(w.tasks, b.tasks.map((t) => `<div class="row"><span class="id">${esc(t.id)}</span><div><b>${esc(t.goal)}</b>${/\d/.test(t.depends) ? `<br><small>${w.depends} ${esc(t.depends)}</small>` : ''}</div>${tag(t.status, w.task[t.status])}</div>`).join('') || `<p class="soft">${w.noTasks}</p>`) +
+  put('left', section(w.tasks, b.tasks.map((t) => `<div class="row"><span class="id">${esc(t.id)}</span><div><b>${esc(t.value || t.goal)}</b>${t.value ? `<br><small>${esc(t.goal)}</small>` : ''}${/\d/.test(t.depends) ? `<br><small>${w.depends} ${esc(t.depends)}</small>` : ''}</div>${tag(t.status, w.task[t.status])}</div>`).join('') || `<p class="soft">${w.noTasks}</p>`) +
     section(w.findings, b.findings.map((f) => `<div class="card">${tag('returned', esc(f.rule))} <b>${esc(f.task)}</b> <code>${esc(f.where)}</code><p>${esc(f.problem)}</p>${f.why ? `<p class="soft">${esc(f.why)}</p>` : ''}</div>`).join('')) +
     section(w.last, past.map((a) => `<div class="row"><div><b>${esc(name(a.role))}</b>${a.task ? ' · ' + esc(a.task) : ''}<br><small>${a.state === 'quiet' ? w.stopped : w.took + ' ' + span(a.last - a.since)}</small></div><small>${ago(a.last)}</small></div>`).join('')));
   put('right', section(`${w.proofs}: ${proven} ${w.of} ${b.scenarios.length}`, b.scenarios.map((p) => `<div class="row"><span class="id">${esc(p.id)}</span><div>${esc(p.what)}<br><small>${esc(p.how)}</small></div>${tag(p.state, w.proof[p.state])}</div>`).join('')) +

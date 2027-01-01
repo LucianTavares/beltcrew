@@ -122,6 +122,14 @@ class PanelTest(unittest.TestCase):
         self.assertEqual([(f["task"], f["where"]) for f in state["block"]["findings"]], [("X1.2", "a.ts:3")])
         self.assertEqual(self.stage(state, "tech-lead-review"), "returned")
 
+    def test_the_value_comes_in_plain_language(self):
+        self.file("block.md", BLOCK.replace("**Modo", "**Valor:** Quem compra usa cupom\nsem chamar o suporte.\n\n**Modo"))
+        self.file("tasks/X1.1.md", "### Task X1.1\n\n**Valor:** Cupom vencido não passa.\n**Objetivo:** `validate()`\n")
+        self.file("tasks/X1.2.md", "**Value:** <one sentence>\n**Goal:** x\n")
+        block = self.crew.state()["block"]
+        self.assertEqual(block["value"], "Quem compra usa cupom sem chamar o suporte.")
+        self.assertEqual([t["value"] for t in block["tasks"]], ["Cupom vencido não passa.", "", ""])
+
     def test_mvp_shows_the_build_order(self):
         self.file("brief.md", "## MVP M1: Idea\n\n- [x] 1. Foundation\n- [ ] 2. Star flow\n", "M1")
         block = self.crew.state("M1")["block"]

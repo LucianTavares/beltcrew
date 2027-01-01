@@ -15,5 +15,6 @@ disable-model-invocation: true
    For 0.8: the two new rules in `AGENTS.md` (sections 2 and 15) and the template `ops-status.md`. When the plan holds setup steps of external services, say that `/beltcrew:connect` can move them to `docs/ops-status.md`; do not move them here.
    For 0.9: sections 5 and 6 of `AGENTS.md` and the templates `block-proposal.md` and `tasks-index.md`. Project copies of `architect.md`, `tech-lead.md` or `qa.md` need the new part about planning only the next delivery. A block in progress keeps the plan and the tasks it already has.
    For 0.10: nothing changes in the project; `/beltcrew:panel` comes with the plugin.
+   For 0.11: the line **Value:** in the template `task.md`, and in project copies of `tech-lead.md` the part about it. When a block is in progress, also propose that line, in the user's language, for each of its tasks that does not have one: one sentence for someone who is not technical, taken from the task and the story, added above its goal and changing nothing else.
 4. Show the user a summary per file and the diffs, with the changelog entries that explain them. Ask once for approval; the user may accept per file.
 5. Apply the approved changes, bump `beltcrewVersion` in the config, and list what changed. Do not commit.
