@@ -4,6 +4,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 
 ## [Unreleased]
 
+## [0.12.0] - 2027-01-01
+
 **Updating a project from 0.11:** update the plugin and restart Claude Code. `/beltcrew:update` adds `"panel": true` to the config; without the key the panel opens too.
 
 ### Changed
